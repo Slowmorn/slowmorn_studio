@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>슬로우모닝 도서관 · 책장에서 한 권 꺼내 읽기</title>
+<meta name="description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요. 저작권이 끝난 한국과 세계의 고전을 모은 작은 도서관이에요.">
+<link rel="canonical" href="https://slowmorn.com/book/">
+<meta property="og:url" content="https://slowmorn.com/book/">
+<meta property="og:site_name" content="슬로우모닝 도서관">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="슬로우모닝 도서관">
+<meta property="og:description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요.">
+<link rel="icon" href="../assets/slowmorn-32.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="top">
+  <h1 class="brand">slowmorn <span>library</span></h1>
+  <p class="hint">책등만 보고, 마음 가는 책을 한 권 꺼내 보세요.</p>
+  <p class="count" id="count" aria-live="polite"></p>
+</header>
+
+<main>
+  <div class="case" id="case" aria-label="책장"></div>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <form method="dialog" class="sheet-x-wrap">
+    <button class="sheet-x" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </form>
+  <div class="sheet-body">
+    <div class="sheet-cover" id="sheet-cover" aria-hidden="true"></div>
+    <div class="sheet-info">
+      <p class="sheet-origin" id="sheet-origin"></p>
+      <h2 class="sheet-title" id="sheet-title"></h2>
+      <p class="sheet-author" id="sheet-author"></p>
+      <ul class="sheet-meta" id="sheet-meta"></ul>
+      <p class="sheet-line" id="sheet-line"></p>
+      <button type="button" class="sheet-toggle" id="sheet-toggle" aria-expanded="false" aria-controls="sheet-summary">
+        요약 보기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="sheet-summary" id="sheet-summary" hidden>
+        <p id="sheet-summary-text"></p>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-read" disabled>읽기 · 곧 열려요</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+
+<script src="assets/app.js" type="module"></script>
+</body>
+</html>
