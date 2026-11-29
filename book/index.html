@@ -15,9 +15,6 @@
 <meta property="og:description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요.">
 <link rel="icon" href="../assets/slowmorn-32.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
@@ -32,9 +29,10 @@
   <div class="case" id="case" aria-label="책장"></div>
 </main>
 
+<!-- 책 정보 -->
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <form method="dialog" class="sheet-x-wrap">
-    <button class="sheet-x" aria-label="닫기">
+  <form method="dialog" class="x-wrap">
+    <button class="x" aria-label="닫기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </form>
@@ -46,18 +44,47 @@
       <p class="sheet-author" id="sheet-author"></p>
       <ul class="sheet-meta" id="sheet-meta"></ul>
       <p class="sheet-line" id="sheet-line"></p>
-      <button type="button" class="sheet-toggle" id="sheet-toggle" aria-expanded="false" aria-controls="sheet-summary">
-        요약 보기
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="sheet-summary" id="sheet-summary" hidden>
-        <p id="sheet-summary-text"></p>
-      </div>
+      <p class="sheet-blurb" id="sheet-blurb"></p>
       <div class="sheet-actions">
-        <button type="button" class="btn-read" disabled>읽기 · 곧 열려요</button>
+        <button type="button" class="btn-primary" id="sheet-abridged">요약본 보기</button>
+        <button type="button" class="btn-ghost" disabled>원문 읽기 · 곧 열려요</button>
       </div>
     </div>
   </div>
+</dialog>
+
+<!-- 요약본 리더 -->
+<dialog class="reader" id="reader" aria-labelledby="rd-title">
+  <header class="rd-head">
+    <div class="rd-titles">
+      <p class="rd-kicker" id="rd-kicker"></p>
+      <h2 class="rd-title" id="rd-title"></h2>
+    </div>
+    <div class="rd-tools">
+      <button type="button" class="rd-fs" id="rd-smaller" aria-label="글씨 작게">가<span>−</span></button>
+      <button type="button" class="rd-fs" id="rd-bigger" aria-label="글씨 크게">가<span>+</span></button>
+      <form method="dialog" class="x-wrap-inline">
+        <button class="x" aria-label="요약본 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
+  <div class="rd-viewport" id="rd-viewport">
+    <div class="rd-flow" id="rd-flow"></div>
+  </div>
+  <footer class="rd-foot">
+    <button type="button" class="rd-nav" id="rd-prev" aria-label="이전 쪽">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="rd-pager">
+      <span class="rd-page" id="rd-page">1 / 1</span>
+      <span class="rd-track"><span class="rd-progress" id="rd-progress"></span></span>
+    </div>
+    <button type="button" class="rd-nav" id="rd-next" aria-label="다음 쪽">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </footer>
 </dialog>
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
