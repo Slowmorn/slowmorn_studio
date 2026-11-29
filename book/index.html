@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#efece6">
 <title>슬로우모닝 도서관 · 책장에서 한 권 꺼내 읽기</title>
 <meta name="description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요. 저작권이 끝난 한국과 세계의 고전을 모은 작은 도서관이에요.">
 <link rel="canonical" href="https://slowmorn.com/book/">
@@ -15,19 +16,27 @@
 <meta property="og:description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요.">
 <link rel="icon" href="../assets/slowmorn-32.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=20261129n">
 </head>
 <body>
 
-<header class="top">
-  <h1 class="brand">slowmorn <span>library</span></h1>
-  <p class="hint">책등만 보고, 마음 가는 책을 한 권 꺼내 보세요.</p>
-  <p class="count" id="count" aria-live="polite"></p>
-</header>
+<div class="page">
+  <header class="top">
+    <div class="bar">
+      <span class="logo">slowmorn</span>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <h1 class="brand"><span>Slowmorn</span> <span>Library</span></h1>
+    <p class="hint-line">책등만 보고, 마음 가는 책을 한 권 꺼내 보세요.</p>
+  </header>
 
-<main>
-  <div class="case" id="case" aria-label="책장"></div>
-</main>
+  <main class="shelves" id="shelves" aria-label="책장"></main>
+
+  <p class="swipe" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+    옆으로 넘겨 보세요
+  </p>
+</div>
 
 <!-- 책 정보 -->
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
@@ -89,6 +98,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js" type="module"></script>
+<script src="assets/app.js?v=20261129n" type="module"></script>
 </body>
 </html>
