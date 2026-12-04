@@ -3,3 +3,8 @@
 
 # Local Claude Code preview config
 .claude/
+
+# The Classics 책장 편집 페이지: 로컬에서만 사용 (사이트에 공개하지 않음)
+book/editor.html
+book/assets/editor.js
+book/assets/editor.css
