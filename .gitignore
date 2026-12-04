@@ -8,3 +8,6 @@
 book/editor.html
 book/assets/editor.js
 book/assets/editor.css
+
+# The Classics 원본 보관함: 전체 표지·원문·다운로드 목록 (로컬에만 두고, 올릴 주의 책만 assets로 복사)
+book/library/
