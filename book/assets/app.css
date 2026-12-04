@@ -1,10 +1,12 @@
 /* ───────────── 슬로우모닝 도서관 · 책장 (모바일 우선) ───────────── */
 
 :root {
-  --bg: #efece6;
+  --bg: #fdfdfe;   /* 흰색에 아주 살짝 차갑게 */
   --ink: #1f1d24;
   --ink-soft: #7b7684;
   --line: rgba(31, 29, 36, .14);
+  --gold: #b8964a;
+  --serif: "Noto Serif KR", "Pretendard Variable", serif;
   --paper: #fbf8f2;
   --paper-ink: #2a2638;
   --paper-soft: #6d6680;
@@ -35,6 +37,11 @@ img { -webkit-user-drag: none; }
   min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* 남는 세로 공간을 위(카드 자리)와 아래로 나눠서, 책장이 화면 가운데보다 조금 아래에 오게 */
+.page::after {
+  content: "";
+  flex: 3.4;
+}
 
 /* ───── 상단 ───── */
 
@@ -55,59 +62,60 @@ img { -webkit-user-drag: none; }
 .count span { margin-left: 1px; }
 
 .brand {
-  margin: 18px 0 6px;
-  font-size: clamp(30px, 9.5vw, 64px);
-  font-weight: 300;
+  margin: 44px 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 10.5vw, 68px);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
 .brand span { display: inline-block; }
 .hint-line {
   margin: 0;
-  font-size: 13px;
+  font-size: 12.5px;
+  letter-spacing: .02em;
   color: var(--ink-soft);
 }
 
 /* ───── 책장 세 줄 ───── */
 
 .shelves {
-  flex: 1;
+  flex: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  justify-content: center;
   padding: 4px 0;
 }
 
 .shelf {
   position: relative;
-  padding-bottom: 46px;        /* 아래쪽 힌트 자리 */
 }
 /* 선반 바닥선 (책 바로 아래) */
 .shelf::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 46px;
+  left: 0; right: 0; bottom: 0;
   height: 1px;
   background: var(--line);
   pointer-events: none;
 }
 
 .track {
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;            /* 기본 스크롤 대신 한 권씩 넘기기 (app.js) */
+  touch-action: pan-y;
   padding-top: 22px;          /* 기운 책·북마크가 잘리지 않게 */
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
 .track::-webkit-scrollbar { display: none; }
+@media (hover: hover) { .track { cursor: grab; } }
 .dragging .track { cursor: grabbing; }
 
 .lane {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: var(--lane-gap, 12px);
   width: max-content;
   padding-inline: calc(50vw - 24px);
 }
@@ -207,36 +215,87 @@ img { -webkit-user-drag: none; }
 .cv-stripe i { left: 0; right: 0; top: 30%; height: 12%; background: var(--a); box-shadow: 0 calc(var(--h, 100px) * 0) 0 0 transparent; }
 .cv-frame i { inset: 9% 10%; border: 1.5px solid var(--a); border-radius: 2px; opacity: .85; }
 
-/* ───── 힌트 단어: 줄 위 가운데 고정 ───── */
-
-.hint {
+/* 구절이 있는 앞표지: 무늬는 작게 위로, 구절은 가운데 */
+.has-q i { transform: translateX(-50%) scale(.42) !important; transform-origin: top center; top: 9% !important; }
+.has-q.cv-stripe i, .has-q.cv-frame i { transform: none !important; }
+.has-q.cv-stripe i { top: 10% !important; height: 4%; }
+.has-q.cv-frame i { inset: 6% 7%; }
+.q {
   position: absolute;
-  bottom: 4px;
-  left: 50%;
-  z-index: 3;
-  margin: 0;
-  transform: translateX(-50%);
+  left: 13%; right: 11%;
+  top: 34%; bottom: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.hint::before {
-  content: "HINT";
-  display: block;
-  margin-bottom: 3px;
-  font-size: 9.5px;
+  color: var(--a);
+  font-size: max(9px, calc(var(--cw) * .062));
   font-weight: 600;
-  letter-spacing: .16em;
-  color: var(--ink-soft);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
-.hint.swap { animation: hint-swap .32s ease; }
-@keyframes hint-swap {
-  from { opacity: 0; transform: translate(-50%, 4px); }
+
+/* 그림이 있는 앞표지: 위에 그림, 아래에 책 속 구절 */
+.has-art {
+  display: flex;
+  flex-direction: column;
+  /* %는 감싸는 상자 기준이라, 표지 너비(--cw) 기준으로 여백을 줌 */
+  padding: calc(var(--cw) * .1) calc(var(--cw) * .09) calc(var(--cw) * .08) calc(var(--cw) * .12);
 }
+.has-art .art {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+  background: rgba(0, 0, 0, .06);
+}
+.has-art .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.has-art .q {
+  position: static;
+  flex: 1;
+  min-height: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  margin-top: calc(var(--cw) * .07);
+  font-size: max(8px, calc(var(--cw) * .056));
+  line-height: 1.5;
+}
+
+/* 꺼낼 수 없을 때 책이 살짝 고개를 젓기 */
+.bk.nope { animation: nope .45s ease; }
+@keyframes nope {
+  20%, 60% { translate: -5px 0; }
+  40%, 80% { translate: 5px 0; }
+}
+
+/* ───── 안내 메시지 ───── */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+  word-break: keep-all;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ───── 읽어 본 책: 북마크 ───── */
 
@@ -250,20 +309,6 @@ img { -webkit-user-drag: none; }
 }
 .sp .mark { left: 50%; height: 40%; min-height: 40px; transform: translateX(-50%); }
 .cv .mark { right: 14%; height: 34%; }
-
-/* ───── 아래 안내 ───── */
-
-.swipe {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  padding: 6px 0 16px;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-.swipe svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ───── 팝업 공통 ───── */
 
@@ -331,9 +376,12 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
     rgba(42, 38, 56, .04);
 }
 .big-cover {
+  --cw: calc(170px * var(--ar, .7));
   position: relative;
   display: block;
-  height: 88%;
+  flex: none;
+  height: 170px;
+  width: var(--cw);
   aspect-ratio: var(--ar, .7);
   border-radius: 2px 6px 6px 2px;
   box-shadow:
@@ -342,6 +390,7 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
   animation: cover-in .5s var(--ease-pop) .05s both;
 }
 .big-cover .mark { display: none; }
+.big-cover.has-art { display: flex; }
 @keyframes cover-in {
   from { transform: translateY(14px) rotate(-4deg); opacity: 0; }
 }
@@ -581,13 +630,12 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
 /* ───── 화면 크기 ───── */
 
 @media (min-width: 760px) {
-  .lane { gap: 16px; }
   .top { padding: 22px 32px 8px; }
   .bar { font-size: 13px; }
   .brand { margin-top: 10px; }
-  .hint { font-size: 18px; }
   .sheet-body { grid-template-columns: 170px 1fr; gap: 28px; padding: 32px; }
   .sheet-cover { height: 270px; }
+  .big-cover { height: 240px; --cw: calc(240px * var(--ar, .7)); }
   .sheet-title { font-size: 28px; }
 }
 
@@ -610,5 +658,316 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .bk, .rd-flow, .rd-progress { transition: none; }
-  dialog[open], dialog[open]::backdrop, .big-cover, .hint.swap { animation: none; }
+  dialog[open], dialog[open]::backdrop, .big-cover, .bk.nope { animation: none; }
+  .toast { transition: none; }
 }
+
+/* ───── 책 정보: 비행기 탑승권 같은 대출증 ───── */
+
+.sheet {
+  background: transparent;
+  box-shadow: none;
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+.sheet .x-wrap { top: 10px; right: 22px; }
+.ticket {
+  --tk-paper: #fbf6ec;
+  --tk-ink: #2a2638;
+  --tk-soft: #8a8296;
+  --tk-red: #c8553d;
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: var(--tk-paper);
+  color: var(--tk-ink);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+.tk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 54px 12px 20px;
+  background: var(--tk-ink);
+  color: #fff;
+}
+.tk-brand { font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.tk-kind { font-size: 10px; font-weight: 600; letter-spacing: .06em; opacity: .65; }
+.sheet .x { background: rgba(255, 255, 255, .14); color: #fff; width: 30px; height: 30px; }
+.sheet .x:hover { background: rgba(255, 255, 255, .26); }
+
+.tk-main {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: end;
+  padding: 18px 20px 4px;
+}
+.ticket .sheet-cover {
+  height: auto;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+.ticket .big-cover { height: 132px; --cw: calc(132px * var(--ar, .7)); }
+.tk-title { min-width: 0; padding-bottom: 4px; }
+.ticket .sheet-origin { margin: 0 0 4px; font-size: 11px; color: var(--tk-soft); letter-spacing: .02em; }
+.ticket .sheet-title { margin: 0; padding: 0; font-size: 24px; line-height: 1.2; word-break: keep-all; }
+.ticket .sheet-author { margin: 4px 0 0; font-size: 13px; color: var(--tk-soft); }
+
+.tk-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 20px 0;
+}
+.tk-end { display: flex; flex-direction: column; }
+.tk-end:last-child { text-align: right; }
+.tk-end small { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: var(--tk-soft); }
+.tk-end b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.tk-path {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.tk-path::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  border-top: 1.5px dashed rgba(42, 38, 56, .25);
+}
+.tk-path svg {
+  position: relative;
+  width: 22px; height: 22px;
+  padding: 0 4px;
+  background: var(--tk-paper);
+  fill: none;
+  stroke: var(--tk-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  box-sizing: content-box;
+}
+
+.tk-fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 20px 0;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(42, 38, 56, .08);
+}
+.tk-fields div { min-width: 0; }
+.tk-fields dt { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: var(--tk-soft); }
+.tk-fields dd { margin: 3px 0 0; font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+/* 대출 도장 */
+.tk-stamp {
+  position: absolute;
+  right: 16px;
+  top: 58px;
+  width: 88px; height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px solid var(--tk-red);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px var(--tk-paper), inset 0 0 0 5.5px var(--tk-red);
+  color: var(--tk-red);
+  text-align: center;
+  transform: rotate(-14deg);
+  opacity: .82;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.tk-stamp span { font-size: 7.5px; font-weight: 800; letter-spacing: .12em; }
+.tk-stamp b { font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+.tk-stamp.stamped { animation: stamp .5s cubic-bezier(.2, 1.6, .4, 1) .25s both; }
+@keyframes stamp {
+  from { opacity: 0; transform: rotate(-14deg) scale(1.6); }
+  to { opacity: .82; transform: rotate(-14deg) scale(1); }
+}
+
+/* 절취선: 양옆 반원 홈 + 점선 */
+.tk-perf {
+  position: relative;
+  height: 22px;
+  margin-top: 16px;
+}
+.tk-perf::before {
+  content: "";
+  position: absolute;
+  left: 16px; right: 16px; top: 50%;
+  border-top: 2px dashed rgba(42, 38, 56, .16);
+}
+.tk-perf::after {
+  content: "";
+  position: absolute;
+  inset: 0 -11px;
+  background:
+    radial-gradient(circle at 0 50%, rgba(14, 15, 28, .62) 10px, transparent 10.5px) left / 50% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, rgba(14, 15, 28, .62) 10px, transparent 10.5px) right / 50% 100% no-repeat;
+}
+
+.tk-stub { padding: 4px 20px 18px; }
+.ticket .sheet-line { margin: 0 0 10px; font-size: 15px; border-left-color: var(--accent); }
+.ticket .sheet-blurb { font-size: 13.5px; line-height: 1.7; color: #4f4960; }
+.ticket .sheet-actions { margin-top: 16px; }
+.ticket .btn-primary { flex: 1; border-radius: 12px; background: var(--tk-ink); }
+.ticket .btn-ghost { border-radius: 12px; }
+.tk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+.tk-barcode {
+  flex: 1;
+  max-width: 190px;
+  height: 30px;
+  background: repeating-linear-gradient(90deg,
+    var(--tk-ink) 0 2px, transparent 2px 4px, var(--tk-ink) 4px 5px, transparent 5px 8px,
+    var(--tk-ink) 8px 11px, transparent 11px 12px, var(--tk-ink) 12px 13px, transparent 13px 16px);
+  opacity: .85;
+}
+.tk-no { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tk-soft); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 759px) {
+  .sheet { padding: 0 10px max(10px, env(safe-area-inset-bottom)); background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .tk-stamp.stamped { animation: none; }
+}
+
+/* ───── 오늘 꺼낸 책: 세로 카드 (신용카드 비율) ───── */
+
+.today {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+}
+.card {
+  position: relative;
+  flex: none;
+  width: 86px;
+  aspect-ratio: 54 / 86;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--c, #2a2638);
+  box-shadow:
+    0 8px 16px -8px rgba(40, 25, 5, .55),
+    inset 0 0 0 1px rgba(255, 255, 255, .12);
+  cursor: pointer;
+  animation: card-in .5s var(--ease-pop);
+}
+.card-art { position: absolute; inset: 0; }
+.card-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, transparent 28%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+.card-brand {
+  position: absolute;
+  left: 8px; top: 8px;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: #f3e3b6;
+}
+.card-title {
+  position: absolute;
+  right: 6px; top: 10px; bottom: 22px;
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+.card-no {
+  position: absolute;
+  left: 8px; bottom: 7px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .85);
+  font-variant-numeric: tabular-nums;
+}
+.card.empty {
+  background: rgba(31, 29, 36, .03);
+  box-shadow:
+    inset 1px 1px 3px rgba(31, 29, 36, .18),
+    inset -1px -1px 1px rgba(255, 255, 255, .7);
+  cursor: default;
+  animation: none;
+}
+.card.empty .card-no { color: rgba(31, 29, 36, .28); }
+@keyframes card-in { from { opacity: 0; transform: translateY(-10px) rotate(-4deg); } }
+
+/* ───── 책장 아래 내비게이션: 표시만 있는 화살표 + 1/20 ───── */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+}
+.nav-btn {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  filter: drop-shadow(0 2px 1.5px rgba(31, 29, 36, .28)) drop-shadow(0 -1px 0 rgba(255, 255, 255, .8));
+  transition: transform .15s ease, opacity .2s ease;
+}
+.nav-btn:active:not(:disabled) { transform: translateY(1px); filter: drop-shadow(0 1px 1px rgba(31, 29, 36, .3)); }
+.nav-btn:disabled { opacity: .22; cursor: default; }
+.nav-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nav-count {
+  min-width: 64px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 꺼내 본 책: 책 위 작은 역삼각형 */
+.tri {
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  width: 0; height: 0;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--ink);
+  pointer-events: none;
+}
+
+/* 탑승권 제목도 세리프로 */
+.ticket .sheet-title, .ticket .tk-brand { font-family: var(--serif); }

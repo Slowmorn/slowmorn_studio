@@ -1,16 +1,18 @@
 // 슬로우모닝 도서관 · 책장
-// 모바일 우선: 옆으로 넘기는 책장 세 줄.
-// 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지를 보여 주고, 줄 위 가운데에 힌트 단어가 떠요.
+// 모바일 우선: 옆으로 넘기는 책장 한 줄 + 아래 원형 다이얼.
+// 책장은 일주일마다 바뀌어요(원문이 있는 책 중 20권). 하루에 꺼내 볼 수 있는 책은 3권.
+// 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
-// 책 순서와 모양은 고정된 씨앗(seed)으로 정해져서, 다시 들어와도 같은 자리에 같은 책이 있어요.
 
-import { setupReader } from './reader.js?v=20261129n';
+import { setupReader } from './reader.js?v=20261204n';
 
 const SEED = 20261129;
+const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
 const STORE_KEY = 'slowmorn-library:read';
-const MARK_SRC = 'assets/art/mark.webp';   // 읽은 책에 꽂히는 북마크 (Higgsfield 그림)
-const ROWS = 3;
-const PER_ROW = 6;   // 한 줄에 진짜 책 6권 (나머지는 장식용 책)
+const TODAY_KEY = 'slowmorn-library:today';
+const ROWS = 1;      // 책장 한 줄
+const WEEKLY = 20;   // 이번 주 책장에 꽂히는 진짜 책 (사이사이는 장식용 책)
+const DAILY = 3;     // 하루에 꺼내 볼 수 있는 책
 
 // 단색 팔레트 [책 색, 무늬 색]
 const PALETTE = [
@@ -70,10 +72,10 @@ function saveRead(set) {
 
 // 분량이 길수록 두꺼운 책 (책 높이 대비 책등 두께)
 function thickness(rng, mins) {
-  if (mins <= 30) return between(rng, 0.12, 0.16);
-  if (mins <= 120) return between(rng, 0.16, 0.2);
-  if (mins <= 300) return between(rng, 0.2, 0.25);
-  return between(rng, 0.25, 0.31);
+  if (mins <= 30) return between(rng, 0.09, 0.12);
+  if (mins <= 120) return between(rng, 0.12, 0.15);
+  if (mins <= 300) return between(rng, 0.15, 0.18);
+  return between(rng, 0.18, 0.22);
 }
 
 function lookOf(rng, t) {
@@ -89,19 +91,48 @@ function lookOf(rng, t) {
   };
 }
 
-// 책장에 꽂을 진짜 책 고르기: 요약본이 있는 책을 먼저, 줄마다 6권씩.
-function pickShown(books) {
-  const rng = mulberry32(SEED + 7);
-  const ready = shuffle(rng, books.filter(b => b.abridged));
-  const rest = shuffle(rng, books.filter(b => !b.abridged));
-  return [...ready, ...rest].slice(0, ROWS * PER_ROW);
+// ───── 이번 주 책장 / 오늘 꺼낸 책 ─────
+
+const pad = n => String(n).padStart(2, '0');
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+// 이번 주 월요일(0시)
+function weekStart(now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
+}
+
+// 원문이 있는 책 중에서, 주마다 다른 20권 (같은 주에는 누구나 같은 책장)
+function pickWeek(books) {
+  const mon = weekStart();
+  const seed = mon.getFullYear() * 10000 + (mon.getMonth() + 1) * 100 + mon.getDate();
+  return shuffle(mulberry32(seed), books.filter(b => b.orig)).slice(0, WEEKLY);
+}
+
+function weekLabel() {
+  const mon = weekStart();
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  return `${mon.getMonth() + 1}.${mon.getDate()} – ${sun.getMonth() + 1}.${sun.getDate()}`;
+}
+
+function loadToday() {
+  const today = dayKey(new Date());
+  try {
+    const v = JSON.parse(localStorage.getItem(TODAY_KEY) || 'null');
+    if (v && v.d === today && Array.isArray(v.ids)) return v;
+  } catch { /* 저장된 값이 없거나 깨졌으면 새로 */ }
+  return { d: today, ids: [] };
+}
+function saveToday(v) {
+  try { localStorage.setItem(TODAY_KEY, JSON.stringify(v)); } catch { /* 저장이 안 돼도 화면은 그대로 */ }
 }
 
 // 진짜 책 사이사이에 장식용 책을 3~4권씩 끼워 책장을 채움.
 // 장식용 책은 누를 수 없고 돌아가지도 않아요. 가운데에서 돌아가는 건 진짜 책뿐.
 function buildRows(books) {
-  const rng = mulberry32(SEED);
-  const order = shuffle(rng, books);
+  const rng = mulberry32(SEED + Math.round(weekStart().getTime() / 86400000));   // 책 모양도 주마다 새로
+  const order = books;                                                          // pickWeek에서 이미 섞음
   const real = Array.from({ length: ROWS }, () => []);
   order.forEach((book, i) => real[i % ROWS].push(book));
 
@@ -112,7 +143,7 @@ function buildRows(books) {
       for (let k = 0; k < n; k++) {
         const lean = sinceLean > 5 && rng() < 0.2 ? between(rng, 5, 10) : 0;
         sinceLean = lean ? 0 : sinceLean + 1;
-        row.push({ deco: true, lean, ...lookOf(rng, between(rng, 0.1, 0.26)) });
+        row.push({ deco: true, lean, ...lookOf(rng, between(rng, 0.075, 0.17)) });
       }
     };
     filler(3 + Math.floor(rng() * 2));
@@ -135,10 +166,25 @@ function spineFace(look) {
   f.innerHTML = '<i></i><i></i>';
   return f;
 }
-function coverFace(look, cls = 'face cv') {
+// 앞표지: 책에 어울리는 그림(Higgsfield) + 책 속 유명한 구절
+function coverFace(look, cls = 'face cv', book = null) {
   const f = document.createElement('span');
-  f.className = `${cls} cv-${look.cover}`;
-  f.innerHTML = '<i></i>';
+  if (!book) {
+    f.className = `${cls} cv-${look.cover}`;
+    f.innerHTML = '<i></i>';
+    return f;
+  }
+  f.className = `${cls} has-art`;
+  const art = document.createElement('span');
+  art.className = 'art';
+  art.appendChild(img(`assets/covers/${book.id}.webp`));
+  f.appendChild(art);
+  if (book.quote) {
+    const q = document.createElement('span');
+    q.className = 'q';
+    q.textContent = book.quote;
+    f.appendChild(q);
+  }
   return f;
 }
 
@@ -174,7 +220,7 @@ function bookButton(item, H, readSet) {
   const box = document.createElement('span');
   box.className = 'box';
   box.appendChild(spineFace(item));
-  if (!item.deco) box.appendChild(coverFace(item));
+  if (!item.deco) box.appendChild(coverFace(item, 'face cv', item.book));
   b.appendChild(box);
   if (!item.deco) setReadState(b, readSet.has(item.book.id));
   return b;
@@ -183,23 +229,17 @@ function bookButton(item, H, readSet) {
 function setReadState(b, isRead) {
   b.classList.toggle('is-read', isRead);
   // 화면에는 제목을 보여 주지 않지만, 화면 읽기 프로그램에는 힌트와 함께 알려 줌
-  b.setAttribute('aria-label', isRead ? `${b._book.title} · 읽어 본 책` : `힌트: ${b._book.hint}`);
-  const has = b.querySelector('.mark');
-  if (isRead && !has) {
-    b.querySelector('.sp').appendChild(img(MARK_SRC, 'mark'));
-    b.querySelector('.cv').appendChild(img(MARK_SRC, 'mark'));
-  }
-  if (!isRead && has) b.querySelectorAll('.mark').forEach(m => m.remove());
+  b.setAttribute('aria-label', isRead ? `${b._book.title} · 읽어 본 책` : `표지 글귀: ${b._book.quote || b._book.hint}`);
+  // 꺼내 본 책은 책 위에 작은 역삼각형 (책등·앞표지 양쪽에 달아서 돌아가도 보이게)
+  const has = b.querySelector('.tri');
+  if (isRead && !has) b.querySelectorAll('.sp, .cv').forEach(f => f.insertAdjacentHTML('beforeend', '<i class="tri" aria-hidden="true"></i>'));
+  if (!isRead && has) b.querySelectorAll('.tri').forEach(m => m.remove());
 }
 
 function renderRow(items, H, readSet, idx) {
   const shelf = document.createElement('section');
   shelf.className = 'shelf';
   shelf.setAttribute('aria-label', `책장 ${idx + 1}번째 줄`);
-
-  const hint = document.createElement('p');
-  hint.className = 'hint';
-  hint.setAttribute('aria-hidden', 'true');
 
   const track = document.createElement('div');
   track.className = 'track';
@@ -208,21 +248,21 @@ function renderRow(items, H, readSet, idx) {
   for (const item of items) lane.appendChild(bookButton(item, H, readSet));
 
   track.appendChild(lane);
-  shelf.append(hint, track);
+  shelf.append(track);
   return shelf;
 }
 
-// ───── 줄마다: 가운데 책을 돌려 앞표지 보이기 + 힌트 ─────
+// ───── 줄마다: 가운데 책을 돌려 앞표지 보이기 ─────
 
 const DEG = Math.PI / 180;
 
-function setupRow(shelf, firstVisit, rowIdx) {
+function setupRow(shelf, firstVisit, rowIdx, onIndex = () => {}) {
   const track = shelf.querySelector('.track');
-  const hint = shelf.querySelector('.hint');
+  shelf.querySelectorAll('.bk:not(.deco)').forEach((b, i) => { b._shelfNo = i; });
   const all = [...shelf.querySelectorAll('.bk')];          // 장식용 책 포함 (비켜 주기 계산용)
   const books = all.filter(b => !b._deco);                // 진짜 책 (돌아가고 힌트가 뜨는 책)
   let focus = null;
-  let dragX = null, dragStart = 0, dragged = false;
+  let dragX = null, dragged = false;
 
   const centerOf = b => b.offsetLeft + b.offsetWidth / 2;
 
@@ -272,7 +312,7 @@ function setupRow(shelf, firstVisit, rowIdx) {
   function update(instant = false) {
     const mid = track.scrollLeft + track.clientWidth / 2;
     // 가운데로 다가오는 동안 천천히 돌아감. 앞 책이 닫히는 동안 다음 책이 열리기 시작해요.
-    const reach = clamp(track.clientWidth * 0.34, 100, 150);
+    const reach = clamp(track.clientWidth * 0.45, 140, (books[0]?.offsetHeight || 260) * 0.65);   // 책 크기에 맞춰, 옆 진짜 책은 닫혀 있게
 
     let best = null, bd = Infinity;
     all.forEach((b, i) => {
@@ -295,18 +335,12 @@ function setupRow(shelf, firstVisit, rowIdx) {
       focus?.classList.remove('is-focus');
       best?.classList.add('is-focus');
       focus = best;
-      if (focus) {
-        hint.textContent = focus._book.hint;
-        hint.classList.remove('swap');
-        void hint.offsetWidth;
-        hint.classList.add('swap');
-      }
     }
   }
 
   // 가운데로 데려오는 스크롤도 천천히 (브라우저 기본 smooth보다 느리게)
   let glideT = 0;
-  function glideTo(left, ms = 760) {
+  function glideTo(left, ms = 620) {
     clearTimeout(glideT);
     const from = track.scrollLeft;
     const dist = left - from;
@@ -323,9 +357,15 @@ function setupRow(shelf, firstVisit, rowIdx) {
   }
   const stopGlide = () => { clearTimeout(glideT); glideT = 0; };
 
-  // 스크롤 이벤트는 이미 화면 갱신에 맞춰 오므로 바로 계산 (책이 줄마다 20권 남짓이라 가벼움).
-  // 멈추면 가장 가까운 책을 가운데로 맞춤. (CSS 스크롤 스냅은 책을 돌리는 변형과 부딪혀서 쓰지 않음)
-  let settleT = 0, touching = false;
+  // ─── 넘기기: 한 번 넘기면 세기와 상관없이 딱 한 권씩 ───
+  // 브라우저 기본 스크롤(관성)은 끄고, 손가락·휠·끌기를 직접 받아서 다음/이전 진짜 책으로 데려가요.
+  let index = 0;                                     // 지금 가운데 있는(또는 가는 중인) 진짜 책
+  const goTo = (i, ms) => {
+    index = clamp(i, 0, books.length - 1);
+    onIndex(index);
+    glideTo(centerOf(books[index]) - track.clientWidth / 2, ms);
+  };
+  const step = dir => goTo(index + dir);
 
   // 넘길 때 책들이 관성으로 살짝 밀리듯 기울었다가 천천히 제자리로
   let sway = 0, lastLeft = track.scrollLeft, lastT = performance.now(), swayTimer = 0;
@@ -345,55 +385,99 @@ function setupRow(shelf, firstVisit, rowIdx) {
     clearTimeout(swayTimer);
     swayTimer = setTimeout(relax, 60);
   };
-  const settle = () => {
-    if (touching || dragX != null || !focus || glideT) return;
-    glideTo(centerOf(focus) - track.clientWidth / 2);
-  };
   track.addEventListener('scroll', () => {
     update();
     if (!reduceMotion()) feelScroll();
-    clearTimeout(settleT);
-    settleT = setTimeout(settle, 180);
   }, { passive: true });
-  track.addEventListener('touchstart', () => { touching = true; stopGlide(); }, { passive: true });
-  track.addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 180); }, { passive: true });
 
-  // 데스크톱: 세로 휠도 가로로, 끌어서 넘기기
-  track.addEventListener('wheel', e => {
+  // 손가락·마우스로 끌기: 끄는 동안은 따라오고, 놓으면 방향대로 한 권만 이동
+  let gx = null, gy = 0, gStart = 0, gLast = 0, gT = 0, gV = 0, axis = null;
+  const down = (x, y) => {
     stopGlide();
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      track.scrollLeft += e.deltaY;
-      e.preventDefault();
+    gx = x; gy = y; gStart = track.scrollLeft; gLast = x; gT = performance.now(); gV = 0; axis = null; dragged = false;
+  };
+  const move = (x, y, e) => {
+    if (gx == null) return;
+    const dx = x - gx, dy = y - gy;
+    if (!axis) {
+      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     }
-  }, { passive: false });
+    if (axis !== 'x') return;
+    if (e && e.cancelable) e.preventDefault();
+    dragged = true;
+    shelf.classList.add('dragging');
+    track.scrollLeft = gStart - dx;
+    const now = performance.now();
+    gV = (x - gLast) / Math.max(1, now - gT);
+    gLast = x; gT = now;
+  };
+  const up = x => {
+    if (gx == null) return;
+    const dx = x - gx;
+    const wasX = axis === 'x';
+    gx = null;
+    shelf.classList.remove('dragging');
+    if (!wasX) return;
+    // 조금만 밀어도(16px) 또는 살짝 튕겨도 넘어가게
+    const flick = Math.abs(gV) > 0.12 && Math.abs(dx) > 6;
+    if (dx < -16 || (flick && gV < 0)) step(1);
+    else if (dx > 16 || (flick && gV > 0)) step(-1);
+    else goTo(index);
+  };
+  track.addEventListener('touchstart', e => { const t = e.touches[0]; down(t.clientX, t.clientY); }, { passive: true });
+  track.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY, e); }, { passive: false });
+  track.addEventListener('touchend', e => { up(e.changedTouches[0].clientX); }, { passive: true });
+  track.addEventListener('touchcancel', () => { if (gx != null) { gx = null; goTo(index); } }, { passive: true });
 
   track.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    stopGlide();
-    dragX = e.clientX; dragStart = track.scrollLeft; dragged = false;
+    dragX = e.clientX;
+    down(e.clientX, e.clientY);
   });
   addEventListener('pointermove', e => {
     if (dragX == null) return;
-    const dx = e.clientX - dragX;
-    if (Math.abs(dx) > 4) { dragged = true; shelf.classList.add('dragging'); }
-    track.scrollLeft = dragStart - dx;
+    move(e.clientX, e.clientY, null);
   });
-  addEventListener('pointerup', () => {
+  addEventListener('pointerup', e => {
     if (dragX == null) return;
     dragX = null;
-    shelf.classList.remove('dragging');
-    settle();
+    up(e.clientX);
   });
   track.addEventListener('click', e => {
     if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
   }, true);
+
+  // 휠·트랙패드: 한 번의 동작(관성으로 이어지는 이벤트 포함)에 한 권
+  let wAcc = 0, wLock = false, wLockT = 0;
+  const holdWheel = () => { clearTimeout(wLockT); wLockT = setTimeout(() => { wLock = false; wAcc = 0; }, 160); };
+  track.addEventListener('wheel', e => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!d) return;
+    e.preventDefault();
+    if (wLock) { holdWheel(); return; }
+    wAcc += d;
+    if (Math.abs(wAcc) > 8) {
+      step(wAcc > 0 ? 1 : -1);
+      wLock = true; wAcc = 0;
+      holdWheel();
+    }
+  }, { passive: false });
+
+  // 키보드: 좌우 방향키
+  shelf.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); books[index].focus({ preventScroll: true }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); books[index].focus({ preventScroll: true }); }
+  });
 
   track.addEventListener('scrollend', () => update(), { passive: true });
 
   // 처음엔 줄마다 다른 책이 가운데에 오게.
   // 새로고침 때 브라우저가 예전 스크롤 위치를 되살리며 덮어쓸 수 있어서, 잠시 뒤 한 번 더 맞춤
   const place = () => {
-    const target = books[Math.floor(books.length * [0.4, 0.55, 0.3][rowIdx % 3])];
+    index = Math.floor(books.length * [0.4, 0.55, 0.3][rowIdx % 3]);
+    onIndex(index);
+    const target = books[index];
     if (target) track.scrollLeft = centerOf(target) - track.clientWidth / 2;
     update(true);
   };
@@ -402,19 +486,26 @@ function setupRow(shelf, firstVisit, rowIdx) {
     setTimeout(place, 80);
   } else {
     update(true);
+    index = Math.max(0, books.indexOf(focus));
+    goTo(index, 1);
   }
 
   return {
     shelf,
     refresh: () => update(true),
     isFocus: b => b === focus,
+    step,
+    goTo,
+    get index() { return index; },
+    get focus() { return books[index]; },
+    get count() { return books.length; },
     // 장식용 책을 누르면 가장 가까운 진짜 책을 가운데로
     nearestReal(el) {
       const x = centerOf(el);
       return books.reduce((a, b) => (Math.abs(centerOf(b) - x) < Math.abs(centerOf(a) - x) ? b : a), books[0]);
     },
     centerOn(b) {
-      glideTo(centerOf(b) - track.clientWidth / 2);
+      goTo(books.indexOf(b));
     },
     get ratio() { return track.scrollLeft / Math.max(1, track.scrollWidth); },
     set ratio(v) { track.scrollLeft = v * track.scrollWidth; },
@@ -424,11 +515,7 @@ function setupRow(shelf, firstVisit, rowIdx) {
 // ───── 책 정보 팝업 ─────
 
 const ORIGIN = { 'kr-modern': '한국 근대문학', 'kr-classic': '한국 고전', 'world': '세계 고전' };
-const STATUS = {
-  ready: ['원문 준비됨', 'st-ready'],
-  modernize: ['현대어로 다듬는 중', 'st-modernize'],
-  translate: ['번역 준비 중', 'st-translate'],
-};
+const LANG = { ko: '', en: 'English', de: 'Deutsch' };
 
 function readingTime(mins) {
   if (mins < 60) return `약 ${mins}분`;
@@ -438,7 +525,8 @@ function readingTime(mins) {
 function setupSheet(onClose, openReader) {
   const sheet = document.getElementById('sheet');
   const $ = id => document.getElementById(id);
-  const readBtn = $('sheet-abridged');
+  const readBtn = $('sheet-read');
+  const aiBtn = $('sheet-ai');
   let current = null;
 
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
@@ -451,31 +539,37 @@ function setupSheet(onClose, openReader) {
     $('sheet-title').textContent = book.title;
     $('sheet-author').textContent = book.life ? `${book.author} (${book.life})` : book.author;
 
-    const meta = $('sheet-meta');
-    meta.replaceChildren();
-    for (const [text, cls] of [[book.yearLabel || `${book.year}년`], [book.form], [readingTime(book.mins)], STATUS[book.text]]) {
-      const li = document.createElement('li');
-      li.textContent = text;
-      if (cls) li.className = cls;
-      meta.appendChild(li);
-    }
+    // 탑승권처럼: 서가 번호 → 오늘의 독서, 대출일·반납일(이번 주 일요일)
+    const now = new Date();
+    const sun = weekStart(now); sun.setDate(sun.getDate() + 6);
+    const W = ['일', '월', '화', '수', '목', '금', '토'];
+    const md = d => `${d.getMonth() + 1}.${pad(d.getDate())} (${W[d.getDay()]})`;
+    $('tk-from').textContent = `서가 ${pad((button._shelfNo ?? 0) + 1)}`;
+    $('tk-out').textContent = md(now);
+    $('tk-due').textContent = md(sun);
+    $('tk-len').textContent = readingTime(book.mins).replace('약 ', '');
+    $('tk-year').textContent = book.yearLabel || `${book.year}`;
+    $('tk-stamp-date').textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+    let h = 0;
+    for (const ch of book.id + dayKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    $('tk-no').textContent = `No. ${String(h % 1000000).padStart(6, '0')}`;
+    const stamp = $('tk-stamp');
+    stamp.classList.remove('stamped'); void stamp.offsetWidth; stamp.classList.add('stamped');
 
     $('sheet-line').textContent = book.line;
     $('sheet-blurb').textContent = book.summary;
 
-    if (book.abridged) {
-      readBtn.disabled = false;
-      readBtn.textContent = `요약본 보기 · 약 ${book.abridged.toLocaleString()}자`;
-    } else {
-      readBtn.disabled = true;
-      readBtn.textContent = '요약본 준비 중';
-    }
+    // 원문 읽기 (해외 책은 원어 그대로) + AI 번역본(아직 준비 중)
+    const lang = book.orig?.lang || 'ko';
+    readBtn.disabled = !book.orig;
+    readBtn.textContent = book.orig ? (LANG[lang] ? `원문 읽기 · ${LANG[lang]}` : '원문 읽기') : '원문 준비 중';
+    aiBtn.hidden = lang === 'ko';
 
     // 고른 책의 앞표지를 그대로 보여 줌
     const look = button._look;
     const cover = $('sheet-cover');
     cover.replaceChildren();
-    const cv = coverFace(look, 'big-cover');
+    const cv = coverFace(look, 'big-cover', book);
     cv.style.setProperty('--c', look.c);
     cv.style.setProperty('--a', look.a);
     cv.style.setProperty('--ar', look.cw);
@@ -485,31 +579,96 @@ function setupSheet(onClose, openReader) {
   };
 }
 
+// ───── 책장 아래 내비게이션: 왼쪽·오른쪽 + 1/20 ─────
+
+function setupNav(el, books) {
+  const count = books.length;
+  const prev = el.querySelector('#nav-prev');
+  const next = el.querySelector('#nav-next');
+  const label = el.querySelector('#nav-count');
+  const api = {
+    onStep: () => {},
+    setIndex(i) {
+      const index = clamp(i, 0, count - 1);
+      label.textContent = `${index + 1} / ${count}`;
+      prev.disabled = index === 0;
+      next.disabled = index === count - 1;
+    },
+  };
+  prev.addEventListener('click', () => api.onStep(-1));
+  next.addEventListener('click', () => api.onStep(1));
+  return api;
+}
+
+let toastT = 0;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
 // ───── 시작 ─────
 
 function bookHeight() {
-  // 화면 높이에 맞춰 책 크기를 정해서, 세 줄이 한 화면에 들어오게
+  // 화면 높이에 맞춰 책 크기를 정해요 (아래 다이얼 자리를 남기고 약 30%)
   const wide = window.innerWidth >= 760;
-  return Math.round(clamp(window.innerHeight * (wide ? 0.165 : 0.155), 104, 190));
+  return Math.round(clamp(window.innerHeight * (wide ? 0.3 : 0.28), 180, 320));
 }
 
 async function main() {
   const shelvesEl = document.getElementById('shelves');
   const countEl = document.getElementById('count');
-  const books = await fetch('assets/books.json').then(r => r.json());
+  const books = await fetch(`assets/books.json?v=${DATA_V}`).then(r => r.json());
 
-  const shown = pickShown(books);
+  const shown = pickWeek(books);
   const rows = buildRows(shown);
   const readSet = loadRead();
+  const today = loadToday();
   const openReader = setupReader();
+  const nav = setupNav(document.getElementById('nav'), shown);   // 한 줄이라 책장 순서 = shown 순서
   let rowCtl = [];
 
-  const updateCount = () => {
-    const n = shown.filter(b => readSet.has(b.id)).length;
-    countEl.innerHTML = `꺼내 본 책 <b>${n}</b><span>/${shown.length}</span>`;
+  const left = () => Math.max(0, DAILY - today.ids.length);
+  const byId = new Map(shown.map(b => [b.id, b]));
+  let pulled = null;
+  const todayEl = document.getElementById('today');
+
+  // 책 위 공간: 오늘 꺼낸 책을 세로 카드로 (빈 자리는 눌린 자국처럼)
+  const lookById = new Map(rows.flat().filter(it => !it.deco).map(it => [it.book.id, it]));
+  const renderTickets = () => {
+    todayEl.replaceChildren();
+    for (let k = 0; k < DAILY; k++) {
+      const book = byId.get(today.ids[k]);
+      const t = document.createElement(book ? 'button' : 'div');
+      t.className = 'card' + (book ? '' : ' empty');
+      const no = `No.${pad(k + 1)}`;
+      if (book) {
+        const look = lookById.get(book.id);
+        t.type = 'button';
+        t.style.setProperty('--c', look?.c || '#2a2638');
+        t.setAttribute('aria-label', `오늘 꺼낸 책 ${k + 1}: ${book.title} 다시 보기`);
+        t.innerHTML = `<span class="card-art"></span><span class="card-brand">THE CLASSICS</span><span class="card-title"></span><span class="card-no">${no}</span>`;
+        t.querySelector('.card-art').appendChild(img(`assets/covers/${book.id}.webp`));
+        t.querySelector('.card-title').textContent = book.title;
+        t.addEventListener('click', () => {
+          const btn = document.querySelector(`.bk[data-id="${book.id}"]`);
+          if (btn) { pulled = null; openSheet(book, btn); }
+        });
+      } else {
+        t.setAttribute('aria-hidden', 'true');
+        t.innerHTML = `<span class="card-no">${no}</span>`;
+      }
+      todayEl.appendChild(t);
+    }
   };
 
-  let pulled = null;
+  const updateCount = () => {
+    countEl.textContent = `이번 주 책장 · ${weekLabel()}`;
+    renderTickets();
+  };
+
   const openSheet = setupSheet(() => {
     if (!pulled) return;
     const id = pulled.dataset.id;
@@ -524,17 +683,36 @@ async function main() {
     pulled = null;
   }, openReader);
 
+  // 책 꺼내기: 오늘 이미 꺼낸 책은 다시 봐도 되고, 새 책은 하루 3권까지
+  const takeOut = b => {
+    const id = b._book.id;
+    if (!today.ids.includes(id)) {
+      if (left() <= 0) {
+        toast('오늘의 세 권을 모두 꺼냈어요. 내일 또 다른 클래식이 기다려요.');
+        b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope');
+        return;
+      }
+      today.ids.push(id);
+      saveToday(today);
+      updateCount();
+    }
+    pulled = b;
+    b.classList.add('is-pulled');
+    setTimeout(() => openSheet(b._book, b), reduceMotion() ? 0 : 180);
+  };
+
   shelvesEl.addEventListener('click', e => {
     let b = e.target.closest('.bk');
     if (!b) return;
     const ctl = rowCtl.find(c => c.shelf.contains(b));
     if (b._deco) { if (ctl) ctl.centerOn(ctl.nearestReal(b)); return; }
-    // 가운데가 아닌 책을 누르면 먼저 가운데로 데려와 돌려 보여 주고, 가운데 책을 누르면 정보를 열어요
+    // 가운데가 아닌 책을 누르면 먼저 가운데로 데려와 돌려 보여 주고, 가운데 책을 누르면 꺼내요
     if (ctl && !ctl.isFocus(b)) { ctl.centerOn(b); return; }
-    pulled = b;
-    b.classList.add('is-pulled');
-    setTimeout(() => openSheet(b._book, b), reduceMotion() ? 0 : 180);
+    takeOut(b);
   });
+
+  // 책장 아래 내비게이션: 왼쪽·오른쪽 한 권씩 (꺼내기는 가운데 책을 눌러서)
+  nav.onStep = dir => rowCtl[0]?.step(dir);
 
   let lastH = 0;
   const draw = () => {
@@ -544,8 +722,9 @@ async function main() {
     const ratios = rowCtl.map(c => c.ratio);
     lastH = H;
     document.documentElement.style.setProperty('--book-h', `${H}px`);
+    document.documentElement.style.setProperty('--lane-gap', `${Math.round(H * 0.045)}px`);
     shelvesEl.replaceChildren(...rows.map((items, i) => renderRow(items, H, readSet, i)));
-    rowCtl = [...shelvesEl.children].map((s, i) => setupRow(s, first, i));
+    rowCtl = [...shelvesEl.children].map((s, i) => setupRow(s, first, i, idx => nav.setIndex(idx)));
     if (!first) rowCtl.forEach((c, i) => { c.ratio = ratios[i]; c.refresh(); });
   };
 

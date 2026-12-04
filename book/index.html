@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#efece6">
-<title>슬로우모닝 도서관 · 책장에서 한 권 꺼내 읽기</title>
-<meta name="description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요. 저작권이 끝난 한국과 세계의 고전을 모은 작은 도서관이에요.">
+<meta name="theme-color" content="#fdfdfe">
+<title>The Classics · Classics never go out of style</title>
+<meta name="description" content="표지의 한 줄만 보고 오늘의 클래식을 골라 보세요. 매주 새로 꽂히는 스무 권, 하루 세 권. 슬로우모닝의 클래식 서가.">
 <link rel="canonical" href="https://slowmorn.com/book/">
 <meta property="og:url" content="https://slowmorn.com/book/">
-<meta property="og:site_name" content="슬로우모닝 도서관">
+<meta property="og:site_name" content="The Classics">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="슬로우모닝 도서관">
-<meta property="og:description" content="책등만 보고 마음 가는 책을 한 권 꺼내 보세요.">
+<meta property="og:title" content="The Classics · by slowmorn">
+<meta property="og:description" content="목적지는 탑승 후에 공개됩니다. 표지의 한 줄만 보고 오늘의 클래식을 골라 보세요.">
 <link rel="icon" href="../assets/slowmorn-32.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/app.css?v=20261129n">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/app.css?v=20261204n">
 </head>
 <body>
 
@@ -26,40 +29,84 @@
       <span class="logo">slowmorn</span>
       <p class="count" id="count" aria-live="polite"></p>
     </div>
-    <h1 class="brand"><span>Slowmorn</span> <span>Library</span></h1>
-    <p class="hint-line">책등만 보고, 마음 가는 책을 한 권 꺼내 보세요.</p>
+    <h1 class="brand">The Classics</h1>
+    <p class="hint-line">Classics never go out of style.</p>
   </header>
+
+  <section class="today" id="today" aria-label="오늘 꺼낸 책"></section>
 
   <main class="shelves" id="shelves" aria-label="책장"></main>
 
-  <p class="swipe" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
-    옆으로 넘겨 보세요
-  </p>
+  <!-- 책장 이동: 왼쪽·오른쪽 표시 + 1/20 -->
+  <nav class="nav" id="nav" aria-label="책장 이동">
+    <button type="button" class="nav-btn" id="nav-prev" aria-label="이전 책">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="nav-count" id="nav-count" aria-live="polite">1 / 20</span>
+    <button type="button" class="nav-btn" id="nav-next" aria-label="다음 책">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </nav>
 </div>
 
-<!-- 책 정보 -->
+<!-- 책 정보: 비행기 탑승권처럼 생긴 대출증 -->
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
   <form method="dialog" class="x-wrap">
     <button class="x" aria-label="닫기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </form>
-  <div class="sheet-body">
-    <div class="sheet-cover" id="sheet-cover" aria-hidden="true"></div>
-    <div class="sheet-info">
-      <p class="sheet-origin" id="sheet-origin"></p>
-      <h2 class="sheet-title" id="sheet-title"></h2>
-      <p class="sheet-author" id="sheet-author"></p>
-      <ul class="sheet-meta" id="sheet-meta"></ul>
+  <article class="ticket">
+    <header class="tk-head">
+      <span class="tk-brand">THE CLASSICS</span>
+      <span class="tk-kind">BOARDING PASS · by slowmorn</span>
+    </header>
+
+    <div class="tk-main">
+      <div class="sheet-cover" id="sheet-cover" aria-hidden="true"></div>
+      <div class="tk-title">
+        <p class="sheet-origin" id="sheet-origin"></p>
+        <h2 class="sheet-title" id="sheet-title"></h2>
+        <p class="sheet-author" id="sheet-author"></p>
+      </div>
+    </div>
+
+    <div class="tk-route">
+      <div class="tk-end"><small>FROM</small><b id="tk-from">서가 01</b></div>
+      <span class="tk-path" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V18c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v11.5"/></svg>
+      </span>
+      <div class="tk-end"><small>TO</small><b>오늘의 독서</b></div>
+    </div>
+
+    <dl class="tk-fields">
+      <div><dt>대출일</dt><dd id="tk-out"></dd></div>
+      <div><dt>반납일</dt><dd id="tk-due"></dd></div>
+      <div><dt>읽는 시간</dt><dd id="tk-len"></dd></div>
+      <div><dt>발표</dt><dd id="tk-year"></dd></div>
+    </dl>
+
+    <div class="tk-stamp" id="tk-stamp" aria-hidden="true">
+      <span>THE CLASSICS</span>
+      <b id="tk-stamp-date"></b>
+      <span>BOARDED</span>
+    </div>
+
+    <div class="tk-perf" aria-hidden="true"></div>
+
+    <div class="tk-stub">
       <p class="sheet-line" id="sheet-line"></p>
       <p class="sheet-blurb" id="sheet-blurb"></p>
       <div class="sheet-actions">
-        <button type="button" class="btn-primary" id="sheet-abridged">요약본 보기</button>
-        <button type="button" class="btn-ghost" disabled>원문 읽기 · 곧 열려요</button>
+        <button type="button" class="btn-primary" id="sheet-read">원문 읽기</button>
+        <button type="button" class="btn-ghost" id="sheet-ai" disabled>AI 번역본 · 준비 중</button>
+      </div>
+      <div class="tk-foot">
+        <span class="tk-barcode" aria-hidden="true"></span>
+        <span class="tk-no" id="tk-no">No. 000000</span>
       </div>
     </div>
-  </div>
+  </article>
 </dialog>
 
 <!-- 요약본 리더 -->
@@ -96,8 +143,10 @@
   </footer>
 </dialog>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261129n" type="module"></script>
+<script src="assets/app.js?v=20261204n" type="module"></script>
 </body>
 </html>

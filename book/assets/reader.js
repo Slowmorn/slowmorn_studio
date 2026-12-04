@@ -1,4 +1,4 @@
-// 요약본 리더: 책장을 넘기듯 한 쪽씩 보여 주고, 글씨 크기를 바꿀 수 있어요.
+// 원문 리더: 책장을 넘기듯 한 쪽씩 보여 주고, 글씨 크기를 바꿀 수 있어요.
 // 쪽 나누기는 CSS 다단(column)으로 하고, 한 단 너비만큼 옆으로 밀어서 넘겨요.
 
 const FS_KEY = 'slowmorn-library:font';
@@ -140,20 +140,21 @@ export function setupReader() {
     end.textContent = '— 끝 —';
     flow.appendChild(end);
     $('rd-title').textContent = book.title;
-    $('rd-kicker').textContent = `${book.author} · 요약본 (원문의 약 5%)`;
+    $('rd-kicker').textContent = `${book.author} · 원문${data.lang !== 'ko' ? ` (${data.lang === 'de' ? 'Deutsch' : 'English'})` : ''}`;
+    flow.lang = data.lang || 'ko';
   }
 
   return async function open(book) {
     let data = cache.get(book.id);
     if (!data) {
       try {
-        data = await fetch(`assets/summaries/${book.id}.json`).then(r => {
+        data = await fetch(`assets/texts/${book.id}.json`).then(r => {
           if (!r.ok) throw new Error(r.status);
           return r.json();
         });
         cache.set(book.id, data);
       } catch {
-        alert('요약본을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        alert('원문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
         return;
       }
     }
