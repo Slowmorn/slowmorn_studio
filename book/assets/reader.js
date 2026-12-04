@@ -57,7 +57,8 @@ export function setupReader(onProgress = () => {}) {
   }
 
   function measure() {
-    const w = viewport.clientWidth;
+    // 소수점 너비(예: 277.5px) 그대로: 반올림하면 쪽마다 조금씩 밀려 뒤쪽에서 글이 잘려 보여요 (열리는 동안 크기 애니메이션의 영향도 받지 않게)
+    const w = parseFloat(getComputedStyle(viewport).width) || viewport.clientWidth;
     step = w + GAP;
     flow.style.columnWidth = `${w}px`;
     flow.style.columnGap = `${GAP}px`;
@@ -65,7 +66,9 @@ export function setupReader(onProgress = () => {}) {
     const prevTransform = flow.style.transform;
     flow.style.transition = 'none';
     flow.style.transform = 'none';
-    const left = end.getBoundingClientRect().left - flow.getBoundingClientRect().left;
+    const fr = flow.getBoundingClientRect();
+    const scale = fr.width / (parseFloat(getComputedStyle(flow).width) || fr.width) || 1;   // 열리는 애니메이션 중이면 화면 크기를 되돌려 계산
+    const left = (end.getBoundingClientRect().left - fr.left) / scale;
     flow.style.transform = prevTransform;
     void flow.offsetWidth;
     flow.style.transition = '';
