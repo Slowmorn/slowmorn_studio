@@ -60,6 +60,18 @@ img { -webkit-user-drag: none; }
 .count { margin: 0; font-variant-numeric: tabular-nums; }
 .count b { color: var(--ink); font-weight: 700; }
 .count span { margin-left: 1px; }
+.trips-btn {
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid rgba(31, 29, 36, .16);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.trips-btn[hidden] { display: none; }
 
 .brand {
   margin: 44px 0 8px;
@@ -273,6 +285,73 @@ img { -webkit-user-drag: none; }
   20%, 60% { translate: -5px 0; }
   40%, 80% { translate: 5px 0; }
 }
+
+/* ───── 지난 탑승권 ───── */
+
+dialog.trips {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(720px, calc(100dvh - 48px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fdfcf9;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  overflow: auto;
+}
+dialog.trips::backdrop { background: rgba(20, 18, 26, .55); }
+.trips-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 18px 14px 22px;
+  background: rgba(253, 252, 249, .94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.trips-head > div { flex: 1; }
+.trips-head h2 { margin: 0; font-family: var(--serif); font-size: 22px; }
+.trips-head p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+.trips-head form { margin: 0; }
+.trips-x { background: rgba(31, 29, 36, .07); color: var(--ink); backdrop-filter: none; }
+.trips-months { padding: 0 20px 24px; }
+.trip-month + .trip-month { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(31, 29, 36, .14); }
+.trip-month h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+.tm-name { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.tm-year { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.tm-year:empty { display: none; }
+.tm-count {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(31, 29, 36, .06);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.trips-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 18px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trips-list li { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.trips-list .card { animation: none; }
+.trip-cap { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 0; font-size: 11px; text-align: center; }
+.trip-cap b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip-cap span { color: var(--ink-soft); font-size: 10px; word-break: keep-all; }
+.trip-cap span:empty { display: none; }
 
 /* ───── 안내 메시지 ───── */
 
@@ -801,8 +880,16 @@ dialog.sheet {
 
 /* ───── 오늘 꺼낸 책: 작은 탑승권 세 장 ───── */
 
-.today {
+.today-wrap {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+.today-wrap .trips-btn { margin-bottom: -4px; font-size: 12px; color: var(--ink-soft); }
+.today {
   display: flex;
   align-items: center;
   justify-content: center;

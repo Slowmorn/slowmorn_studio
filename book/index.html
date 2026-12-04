@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261205b">
+<link rel="stylesheet" href="assets/app.css?v=20261206f">
 </head>
 <body>
 
@@ -33,7 +33,10 @@
     <p class="hint-line">Classics never go out of style.</p>
   </header>
 
-  <section class="today" id="today" aria-label="오늘 꺼낸 책"></section>
+  <div class="today-wrap">
+    <button type="button" class="trips-btn" id="trips-btn" hidden>지난 탑승권</button>
+    <section class="today" id="today" aria-label="오늘 꺼낸 책"></section>
+  </div>
 
   <main class="shelves" id="shelves" aria-label="책장"></main>
 
@@ -109,6 +112,18 @@
 </dialog>
 
 <!-- 요약본 리더 -->
+<!-- 지난 탑승권: 읽기 시작한 책 모음 (이 기기에 보관) -->
+<dialog class="trips" id="trips" aria-labelledby="trips-title">
+  <header class="trips-head">
+    <div>
+      <h2 id="trips-title">지난 탑승권</h2>
+      <p>읽기 시작한 책은 이 기기에 보관돼요. 책장에서 내려간 뒤에도 이어 읽을 수 있어요.</p>
+    </div>
+    <form method="dialog"><button class="pass-x trips-x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </header>
+  <div class="trips-months" id="trips-list"></div>
+</dialog>
+
 <dialog class="reader" id="reader" aria-labelledby="rd-title">
   <!-- 밤 비행기 안에서 읽는 것처럼: 뒤에 창문, 창밖으로 야경과 구름이 흘러가고 날개는 그대로 -->
   <div class="cabin" aria-hidden="true">
@@ -151,6 +166,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261205b" type="module"></script>
+<script src="assets/app.js?v=20261206f" type="module"></script>
 </body>
 </html>

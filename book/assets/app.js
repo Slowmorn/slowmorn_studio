@@ -4,7 +4,8 @@
 // 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261205b';
+import { setupReader, loadProgress } from './reader.js?v=20261206f';
+import { keepBook, getAllKept, removeKept } from './keep.js?v=3';
 
 const SEED = 20261129;
 const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
@@ -573,12 +574,12 @@ function setupSheet(onClose, openReader) {
 
   const api = function open(book, button) {
     current = book;
-    const now = new Date();
+    const now = book._takenAt ? new Date(book._takenAt) : new Date();
     const sun = weekStart(now); sun.setDate(sun.getDate() + 6);
     const lang = book.orig?.lang || 'ko';
 
     // 위: 책 표지 그림을 꽉 채운 배경
-    $('pass-bg').style.backgroundImage = `url("assets/covers/${book.id}.webp")`;
+    $('pass-bg').style.backgroundImage = `url("${book._cover || `assets/covers/${book.id}.webp`}")`;
     pass.style.setProperty('--c', button?._look?.c || '#2a2638');
 
     $('ps-from').textContent = pad((button?._shelfNo ?? 0) + 1);
@@ -645,6 +646,96 @@ function toast(msg) {
   toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
+// ───── 지난 탑승권 ─────
+
+function setupTrips({ byId, lookById, openReader }) {
+  const btn = document.getElementById('trips-btn');
+  const dlg = document.getElementById('trips');
+  const list = document.getElementById('trips-list');
+  const urls = new Map();   // 보관한 표지 → 화면에 쓸 주소 (한 번만 만들어요)
+  const W = ['일', '월', '화', '수', '목', '금', '토'];
+  const md = d => `${d.getMonth() + 1}.${pad(d.getDate())} ${W[d.getDay()]}`;
+  let recs = [];
+
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  addEventListener('slowmorn:kept', () => api.refresh());
+  btn.addEventListener('click', () => { render(); dlg.showModal(); });
+
+  const bookOf = rec => {
+    const site = byId.get(rec.id);
+    let cover;
+    if (!site && rec.cover) {
+      if (!urls.has(rec.id)) urls.set(rec.id, URL.createObjectURL(rec.cover));
+      cover = urls.get(rec.id);
+    }
+    return { ...(site || rec.meta), _cover: cover, _takenAt: rec.takenAt };
+  };
+
+  function render() {
+    const prog = loadProgress();
+    const todayKey = dayKey(new Date());
+    // 꺼낸 달마다 묶어서, 최근 달부터
+    const months = [];
+    for (const rec of recs) {
+      const d = new Date(rec.takenAt);
+      const key = `${d.getFullYear()}-${d.getMonth()}`;
+      if (months.at(-1)?.key !== key) months.push({ key, y: d.getFullYear(), m: d.getMonth() + 1, recs: [] });
+      months.at(-1).recs.push(rec);
+    }
+    const thisYear = new Date().getFullYear();
+    list.replaceChildren(...months.map(g => {
+      const sec = document.createElement('section');
+      sec.className = 'trip-month';
+      const h = document.createElement('h3');
+      h.innerHTML = `<span class="tm-name"></span><span class="tm-year"></span><span class="tm-count"></span>`;
+      h.children[0].textContent = `${g.m}월`;
+      h.children[1].textContent = g.y === thisYear ? '' : `${g.y}`;
+      h.children[2].textContent = `탑승권 ${g.recs.length}장`;
+      const ul = document.createElement('ul');
+      ul.className = 'trips-list';
+      ul.append(...g.recs.map(rec => ticket(rec, prog, todayKey)));
+      sec.append(h, ul);
+      return sec;
+    }));
+  }
+
+  function ticket(rec, prog, todayKey) {
+    const book = bookOf(rec);
+    const p = prog[book.id];
+    const gone = !byId.has(book.id);
+    const li = document.createElement('li');
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'card torn';
+    t.style.setProperty('--c', lookById.get(book.id)?.c || '#2a2638');
+    const when = dayKey(new Date(rec.takenAt)) === todayKey ? '오늘' : md(new Date(rec.takenAt));
+    const state = p.p >= p.n ? '다 읽음' : `${p.p} / ${p.n}쪽`;
+    t.setAttribute('aria-label', `${book.title}, ${when} 읽기 시작, ${state}`);
+    t.innerHTML = `<span class="card-body"><span class="card-top"><span class="card-art"></span><span class="card-brand">THE CLASSICS</span><span class="card-title"></span><span class="card-no"></span></span><span class="card-stub" aria-hidden="true"></span></span>`;
+    t.querySelector('.card-art').appendChild(img(book._cover || `assets/covers/${book.id}.webp`));
+    t.querySelector('.card-title').textContent = book.title;
+    t.querySelector('.card-no').textContent = when;
+    t.addEventListener('click', () => openReader(book));
+    const cap = document.createElement('p');
+    cap.className = 'trip-cap';
+    cap.innerHTML = `<b></b><span></span>`;
+    cap.firstChild.textContent = state;
+    cap.lastChild.textContent = gone ? '책장 밖 · 보관본' : '';
+    li.append(t, cap);
+    return li;
+  }
+
+  const api = {
+    async refresh() {
+      const prog = loadProgress();
+      recs = (await getAllKept()).filter(r => r.meta && prog[r.id]).sort((a, b) => b.takenAt - a.takenAt);
+      btn.hidden = recs.length === 0;
+      if (dlg.open) render();
+    },
+  };
+  return api;
+}
+
 // ───── 시작 ─────
 
 function bookHeight() {
@@ -668,7 +759,7 @@ async function main() {
   const readSet = loadRead();
   const today = loadToday();
   let openSheet = null;
-  const openReader = setupReader(() => { renderTickets(); openSheet?.refresh(); });
+  const openReader = setupReader(() => { renderTickets(); openSheet?.refresh(); trips.refresh(); });
   const nav = setupNav(document.getElementById('nav'), shown);   // 한 줄이라 책장 순서 = shown 순서
   let rowCtl = [];
 
@@ -776,6 +867,17 @@ async function main() {
     rowCtl = [...shelvesEl.children].map((s, i) => setupRow(s, first, i, idx => nav.setIndex(idx)));
     if (!first) rowCtl.forEach((c, i) => { c.ratio = ratios[i]; c.refresh(); });
   };
+
+  // 지난 탑승권: 한 번이라도 꺼낸 책 (이 기기에 보관한 사본으로, 책장에서 내려간 책도)
+  const trips = setupTrips({ byId, lookById, openReader });
+  // 보관함 정리: 읽기 시작한 적 없는 책은 지우고, 보관함이 생기기 전에 읽던 책은 아직 사이트에 있으면 담아 둬요
+  getAllKept().then(kept => {
+    const prog = loadProgress();
+    const have = new Set(kept.map(r => r.id));
+    const drop = kept.filter(r => !prog[r.id]).map(r => removeKept(r.id));
+    const add = Object.keys(prog).filter(id => byId.has(id) && !have.has(id)).map(id => keepBook(byId.get(id)));
+    return Promise.all([...drop, ...add]);
+  }).then(trips.refresh);
 
   updateCount();
   draw();

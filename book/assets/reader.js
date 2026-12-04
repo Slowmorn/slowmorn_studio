@@ -1,6 +1,8 @@
 // 원문 리더: 책장을 넘기듯 한 쪽씩 보여 주고, 글씨 크기를 바꿀 수 있어요.
 // 쪽 나누기는 CSS 다단(column)으로 하고, 한 단 너비만큼 옆으로 밀어서 넘겨요.
 
+import { getKept, keepBook } from './keep.js?v=3';
+
 const FS_KEY = 'slowmorn-library:font';
 const PROGRESS_KEY = 'slowmorn-library:progress';   // { 책id: { r: 읽은 비율(0~1), p: 쪽, n: 전체 쪽 } }
 
@@ -166,19 +168,21 @@ export function setupReader(onProgress = () => {}) {
 
   // 읽기 시작/이어 읽기: 저장된 위치가 있으면 그 쪽부터
   return async function open(book) {
-    let data = cache.get(book.id);
+    // 먼저 이 기기에 보관한 원문, 없으면 사이트에서 받아 와서 보관
+    let data = cache.get(book.id) || (await getKept(book.id))?.text;
     if (!data) {
       try {
         data = await fetch(`assets/texts/${book.id}.json`).then(r => {
           if (!r.ok) throw new Error(r.status);
           return r.json();
         });
-        cache.set(book.id, data);
       } catch {
         alert('원문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
         return;
       }
     }
+    cache.set(book.id, data);
+    keepBook(book, data);   // 읽기 시작한 책만 이 기기에 보관
     current = null;
     fill(book, data);
     applySize();
