@@ -655,9 +655,9 @@ function toast(msg) {
   toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-// ───── 지난 탑승권 ─────
+// ───── History ─────
 
-function setupTrips({ byId, lookById, openReader }) {
+function setupTrips({ byId, lookById, openSheet }) {
   const btn = document.getElementById('trips-btn');
   const dlg = document.getElementById('trips');
   const list = document.getElementById('trips-list');
@@ -724,7 +724,7 @@ function setupTrips({ byId, lookById, openReader }) {
     t.querySelector('.card-art').appendChild(img(book._cover || `assets/covers/${book.id}.webp`));
     t.querySelector('.card-title').textContent = book.title;
     t.querySelector('.card-no').textContent = when;
-    t.addEventListener('click', () => openReader(book));
+    t.addEventListener('click', () => openSheet(book));   // 탑승권을 먼저 보여 주고, 거기서 이어 읽기
     const cap = document.createElement('p');
     cap.className = 'trip-cap';
     cap.innerHTML = `<b></b><span></span>`;
@@ -799,8 +799,7 @@ async function main() {
         t.querySelector('.card-art').appendChild(img(`assets/covers/${book.id}.webp`));
         t.querySelector('.card-title').textContent = book.title;
         t.addEventListener('click', () => {
-          // 이미 읽기 시작한 책은 바로 읽던 쪽으로, 아니면 탑승권
-          if (loadProgress()[book.id]) { openReader(book); return; }
+          // 탑승권 먼저: 읽기 전이면 바코드, 읽던 책이면 뜯긴 자리에 이어 읽기
           const btn = document.querySelector(`.bk[data-id="${book.id}"]`);
           pulled = null;
           openSheet(book, btn);
@@ -877,8 +876,8 @@ async function main() {
     if (!first) rowCtl.forEach((c, i) => { c.ratio = ratios[i]; c.refresh(); });
   };
 
-  // 지난 탑승권: 한 번이라도 꺼낸 책 (이 기기에 보관한 사본으로, 책장에서 내려간 책도)
-  const trips = setupTrips({ byId, lookById, openReader });
+  // History: 읽기 시작한 책 (이 기기에 보관한 사본으로, 책장에서 내려간 책도)
+  const trips = setupTrips({ byId, lookById, openSheet: b => { pulled = null; openSheet(b); } });
   // 보관함 정리: 읽기 시작한 적 없는 책은 지우고, 보관함이 생기기 전에 읽던 책은 아직 사이트에 있으면 담아 둬요
   getAllKept().then(kept => {
     const prog = loadProgress();

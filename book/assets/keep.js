@@ -45,7 +45,7 @@ export async function keepBook(book, text = null, takenAt = Date.now()) {
   const rec = { id: book.id, takenAt: old?.takenAt || takenAt, ...old, meta };
   if (text && !rec.text) rec.text = text;
   await put(rec);
-  if (!old) dispatchEvent(new Event('slowmorn:kept'));   // 새로 담긴 책 → 지난 탑승권 목록 새로
+  if (!old) dispatchEvent(new Event('slowmorn:kept'));   // 새로 담긴 책 → History 목록 새로
   const [cover, got] = await Promise.all([
     rec.cover || fetch(`assets/covers/${book.id}.webp`).then(r => (r.ok ? r.blob() : null)).catch(() => null),
     rec.text || fetch(`assets/texts/${book.id}.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),

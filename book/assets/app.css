@@ -295,7 +295,7 @@ img { -webkit-user-drag: none; }
   40%, 80% { translate: 5px 0; }
 }
 
-/* ───── 지난 탑승권 ───── */
+/* ───── History ───── */
 
 dialog.trips {
   width: min(560px, calc(100vw - 24px));
