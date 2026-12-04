@@ -1,5 +1,5 @@
 {
-  "note": "주마다 책장에 꽂을 20권. start = 그 주 월요일. 편집은 editor.html에서.",
+  "note": "올라간 주만 담은 사본. 원본은 로컬 library/weeks.json (editor.html에서 편집).",
   "weeks": [
     {
       "start": "2026-11-30",

@@ -4,7 +4,7 @@
 // 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261205a';
+import { setupReader, loadProgress } from './reader.js?v=20261205b';
 
 const SEED = 20261129;
 const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
@@ -657,7 +657,8 @@ async function main() {
   const shelvesEl = document.getElementById('shelves');
   const countEl = document.getElementById('count');
   const [books, weeks] = await Promise.all([
-    fetch(`assets/books.json?v=${DATA_V}`).then(r => r.json()),
+    // 올라간 책만 담긴 목록이라 주마다 바뀌어요: 주가 바뀌면 새로 받게
+    fetch(`assets/books.json?v=${DATA_V}-${dayKey(weekStart())}`).then(r => r.json()),
     // 주가 바뀌면 새로 받도록 이번 주 월요일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
     fetch(`assets/weeks.json?v=${dayKey(weekStart())}`).then(r => (r.ok ? r.json() : null)).then(d => d?.weeks).catch(() => null),
   ]);
