@@ -213,7 +213,9 @@ function bookButton(item, H, readSet) {
     b._book = item.book;
   }
   b._look = item;
-  b._w = w; b._cw = item.deco ? w : cw;
+  b._w = w; b._cw = item.deco ? w : cw; b._h = h;
+  b._v = {};   // 마지막으로 넣은 값 (같은 값은 다시 넣지 않게)
+  b.classList.add('flat');
   b._k = 0.7 + ((item.hf * 997) % 1) * 0.6;   // 움직일 때 기우는 정도 (책마다 조금씩 다르게)
   b.style.setProperty('--k', b._k.toFixed(2));
   b.style.setProperty('--w', `${w}px`);
@@ -288,21 +290,28 @@ function setupRow(shelf, firstVisit, rowIdx, onIndex = () => {}) {
     });
     let leftSum = 0;
     const total = extra.reduce((sum, x) => sum + x, 0);
+    // 책이 100권 가까이라, 바뀐 값만 넣어요 (매 프레임 전부 다시 넣으면 모바일에서 버거워요)
+    const set = (b, k, v) => { if (b._v[k] !== v) { b._v[k] = v; b.style.setProperty(k, v); } };
     all.forEach((b, i) => {
       const push = leftSum - total / 2 + extra[i] / 2;
       leftSum += extra[i];
       const t = cur[i];
       const th = t * 90 * DEG;
-      b.style.setProperty('--push', `${push.toFixed(1)}px`);
-      b.style.setProperty('--turn', `${(-t * 90).toFixed(2)}deg`);
-      // 왼쪽 모서리를 축으로 돌기 때문에, 돌아간 모양의 가운데가 원래 자리에 오도록 옮김
-      b.style.setProperty('--center', `${((b._w - (b._w * Math.cos(th) + b._cw * Math.sin(th))) / 2).toFixed(1)}px`);
-      b.style.zIndex = t > 0.01 ? String(10 + Math.round(t * 10)) : '';
-      b.style.setProperty('--k', (b._k * (1 - t)).toFixed(2));
+      const flat = t < 0.001;
+      if (b._v.flat !== flat) { b._v.flat = flat; b.classList.toggle('flat', flat); }
+      set(b, '--push', `${push.toFixed(1)}px`);
+      if (!flat || b._v['--turn'] !== '0deg') {
+        set(b, '--turn', flat ? '0deg' : `${(-t * 90).toFixed(2)}deg`);
+        // 왼쪽 모서리를 축으로 돌기 때문에, 돌아간 모양의 가운데가 원래 자리에 오도록 옮김
+        set(b, '--center', flat ? '0px' : `${((b._w - (b._w * Math.cos(th) + b._cw * Math.sin(th))) / 2).toFixed(1)}px`);
+      }
+      const z = t > 0.01 ? String(10 + Math.round(t * 10)) : '';
+      if (b._v.z !== z) { b._v.z = z; b.style.zIndex = z; }
+      set(b, '--k', (b._k * (1 - t)).toFixed(2));
       if (b._lean) {
         const lean = b._lean * (1 - t);
-        b.style.setProperty('--rot', `${(-lean).toFixed(2)}deg`);
-        b.style.setProperty('--shift', `${(b.offsetHeight * Math.sin(lean * DEG)).toFixed(1)}px`);
+        set(b, '--rot', `${(-lean).toFixed(2)}deg`);
+        set(b, '--shift', `${(b._h * Math.sin(lean * DEG)).toFixed(1)}px`);
       }
     });
   }

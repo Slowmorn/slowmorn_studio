@@ -158,6 +158,15 @@ img { -webkit-user-drag: none; }
     perspective(1100px) translateX(var(--center)) rotateY(var(--turn));
   -webkit-tap-highlight-color: transparent;
 }
+/* 돌지 않는 책(대부분)은 평면으로: 3D 층을 만들지 않아 모바일에서 메모리·그리기 부담이 크게 줄어요 */
+.bk.flat {
+  transform-style: flat;
+  transform:
+    translate(var(--push), var(--lift))
+    translateX(var(--shift)) rotate(calc(var(--rot) + var(--sway, 0deg) * var(--k, 1)));
+}
+.bk.flat .box { transform-style: flat; }
+.bk.flat .cv { visibility: hidden; }
 .bk:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
 .bk.is-pulled { --lift: -14px; transition: transform .2s ease; }
 .bk.deco { cursor: inherit; }
