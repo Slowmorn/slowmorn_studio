@@ -479,152 +479,6 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
 .btn-primary:disabled,
 .btn-ghost:disabled { opacity: .38; cursor: not-allowed; }
 
-/* ───── 요약본 리더 ───── */
-
-.reader {
-  width: min(760px, calc(100vw - 24px));
-  height: min(860px, calc(100dvh - 32px));
-  border-radius: 18px;
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7);
-  overflow: hidden;
-}
-.reader[open] {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-}
-
-.rd-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px 14px 32px;
-  border-bottom: 1px solid rgba(42, 38, 56, .08);
-}
-.rd-titles { flex: 1; min-width: 0; }
-.rd-kicker {
-  margin: 0 0 2px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--paper-soft);
-}
-.rd-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.rd-tools { display: flex; align-items: center; gap: 6px; }
-.rd-fs {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1px;
-  height: 36px;
-  padding: 0 11px;
-  border: 1.5px solid rgba(42, 38, 56, .16);
-  border-radius: 10px;
-  background: transparent;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 33px;
-  cursor: pointer;
-}
-.rd-fs span { font-size: 12px; }
-#rd-smaller { font-size: 13px; }
-.rd-fs:hover:not(:disabled) { border-color: rgba(42, 38, 56, .4); }
-.rd-fs:disabled { opacity: .3; cursor: default; }
-
-.rd-viewport {
-  position: relative;
-  min-height: 0;
-  margin: 28px 48px 8px;
-  overflow: hidden;
-  touch-action: pan-y;
-  user-select: text;
-}
-.rd-flow {
-  --rd-fs: 17px;
-  height: 100%;
-  column-fill: auto;
-  font-size: var(--rd-fs);
-  line-height: 1.9;
-  letter-spacing: -0.005em;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  transition: transform .45s cubic-bezier(.2, .75, .2, 1);
-}
-.rd-flow h3 {
-  margin: 0 0 .9em;
-  font-size: .82em;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: var(--paper-soft);
-  break-after: avoid;
-}
-.rd-flow h3:not(:first-child) { margin-top: 1.6em; }
-.rd-flow p {
-  margin: 0 0 1em;
-  text-indent: 1em;
-  orphans: 2;
-  widows: 2;
-}
-.rd-flow .rd-end {
-  margin-top: 2em;
-  text-indent: 0;
-  text-align: center;
-  font-size: .85em;
-  color: var(--paper-soft);
-}
-
-.rd-foot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 20px 18px;
-}
-.rd-nav {
-  display: grid;
-  place-items: center;
-  width: 44px; height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(42, 38, 56, .07);
-  cursor: pointer;
-}
-.rd-nav:hover:not(:disabled) { background: rgba(42, 38, 56, .14); }
-.rd-nav:disabled { opacity: .3; cursor: default; }
-.rd-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rd-pager {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.rd-page {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--paper-soft);
-  font-variant-numeric: tabular-nums;
-}
-.rd-track {
-  width: min(240px, 100%);
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(42, 38, 56, .1);
-  overflow: hidden;
-}
-.rd-progress {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--paper-ink);
-  transition: width .3s ease;
-}
-
 .noscript { text-align: center; color: var(--ink-soft); }
 
 /* ───── 화면 크기 ───── */
@@ -639,17 +493,10 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
   .sheet-title { font-size: 28px; }
 }
 
-@media (max-width: 759px) {
-  .reader { width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; }
-  .rd-head { padding: max(14px, env(safe-area-inset-top)) 12px 12px 20px; }
-  .rd-title { font-size: 17px; }
-  .rd-viewport { margin: 20px 22px 6px; }
-  .rd-foot { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
-}
 @keyframes sheet-up { from { transform: translateY(40%); opacity: .4; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bk, .rd-flow, .rd-progress { transition: none; }
+  .bk, .rd-flow { transition: none; }
   dialog[open], dialog[open]::backdrop, .big-cover, .bk.nope { animation: none; }
   .toast { transition: none; }
 }
@@ -1052,7 +899,7 @@ dialog.sheet {
   .card, .stub-fly { animation: none; }
 }
 
-/* ───── 원문 리더: 비행기 창가 자리 ───── */
+/* ───── 원문 리더: 밤 비행기 창가 자리 ───── */
 
 dialog.reader {
   width: 100vw;
@@ -1060,117 +907,338 @@ dialog.reader {
   max-width: none;
   max-height: none;
   margin: 0;
+  padding: 0;
+  border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   overflow: hidden;
 }
 dialog.reader[open] { display: block; }
-dialog.reader::backdrop { background: #dcd9d2; }
+dialog.reader::backdrop { background: #0b0c12; }
 
+/* 어두운 기내 벽 */
 .cabin {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 20% 20%, #f3f1ec 0%, #e3e0d9 60%, #d6d2ca 100%);
+    radial-gradient(90% 70% at 72% 18%, rgba(255, 196, 120, .10), transparent 60%),
+    linear-gradient(180deg, rgba(10, 11, 18, .55), rgba(6, 7, 12, .82)),
+    #12131a url("cabin/wall.webp") center / cover no-repeat;
 }
-/* 창문: 두꺼운 테두리 + 안쪽 창 */
+/* 창문: 크게, 왼쪽으로 쏠려 있고 위쪽은 화면 밖까지 */
 .window {
   position: absolute;
-  left: max(4vw, 24px);
-  top: 7vh;
-  width: min(34vw, 340px);
-  aspect-ratio: 3 / 4.2;
-  border-radius: 44% / 34%;
-  padding: 18px;
-  background: linear-gradient(145deg, #fbfaf7, #e4e1da);
+  left: max(1.5vw, calc(50% - 640px));
+  top: -14vh;
+  height: 96vh;
+  width: min(60vw, 76vh);
+  border-radius: 96px;
+  padding: 26px;
+  background: linear-gradient(150deg, #3a3d48 0%, #23252e 45%, #15161d 100%);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, .9),
-    inset 0 -8px 16px rgba(0, 0, 0, .08),
-    0 18px 40px -20px rgba(0, 0, 0, .35);
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    inset 0 -14px 26px rgba(0, 0, 0, .45),
+    0 30px 60px -20px rgba(0, 0, 0, .8);
 }
 .sky {
+  --hz: 40%;                 /* 지평선 높이 */
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 42% / 32%;
+  border-radius: 74px;
   overflow: hidden;
-  background: linear-gradient(180deg, #7fb1e8 0%, #a9cdf2 55%, #dbe9f7 100%);
-  box-shadow: inset 0 6px 16px rgba(0, 0, 0, .28), inset 0 0 0 3px rgba(0, 0, 0, .06);
+  background: #0b1230;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .5);
+  isolation: isolate;
 }
-/* 구름: 둥근 덩어리 여러 개를 겹쳐 그리고, 오른쪽에서 왼쪽으로 흘러감 */
+/* 하늘(멀리)과 땅(가까이)을 따로 흘려 깊이감: 두 장씩 이어 붙인 그림을 반만큼 밀면 끊김 없이 반복 */
+.far, .ground {
+  position: absolute;
+  left: 0;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  will-change: transform;
+  animation: pan linear infinite;
+}
+.far {
+  bottom: calc(100% - var(--hz) - 3%);
+  height: 70%;
+  aspect-ratio: 4800 / 205;
+  background-image: url("cabin/sky-night.webp");
+  background-position: 0 100%;
+  animation-duration: 400s;
+}
+.ground {
+  top: calc(var(--hz) - 2%);
+  bottom: 0;
+  aspect-ratio: 4800 / 509;
+  background-image: url("cabin/ground-night.webp");
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 5%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 5%);
+  animation-duration: 140s;
+}
+@keyframes pan { to { transform: translateX(-50%); } }
+.ground { filter: brightness(.88) contrast(1.08); }
+/* 반짝이는 불빛: 땅과 함께 흘러가며 두 겹이 엇갈려 깜빡 */
+.ground::before, .ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff6dc 0 1px, rgba(255, 220, 150, .5) 1.6px, transparent 3px),
+    radial-gradient(circle, #e6f4ff 0 .9px, rgba(170, 215, 255, .45) 1.4px, transparent 2.6px),
+    radial-gradient(circle, #ffe2a8 0 1.2px, rgba(255, 190, 110, .45) 2px, transparent 3.6px);
+  background-size: 173px 97px, 131px 71px, 223px 139px;
+  background-position: 0 0, 57px 33px, 101px 64px;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+.ground::after {
+  background-size: 151px 89px, 197px 113px, 119px 83px;
+  background-position: 83px 41px, 19px 9px, 160px 20px;
+  animation-duration: 3.3s;
+  animation-delay: -1.6s;
+}
+@keyframes twinkle { from { opacity: .05; } to { opacity: 1; } }
+/* 낮·해질녘: 리더를 열 때마다 셋 중 하나가 무작위로 (reader.js) */
+.reader[data-scene="day"] .sky { --hz: 21%; background: #8fbbe8; }
+.reader[data-scene="day"] .far { background-image: url("cabin/sky-day.webp"); aspect-ratio: 4800 / 145; }
+.reader[data-scene="day"] .ground { background-image: url("cabin/ground-day.webp"); aspect-ratio: 4800 / 554; filter: none; }
+.reader[data-scene="day"] .ground::before, .reader[data-scene="day"] .ground::after { display: none; }
+.reader[data-scene="day"] .cloud { background: rgba(255, 255, 255, .34); filter: blur(10px); }
+.reader[data-scene="day"] .wing img { filter: brightness(1.25) saturate(.55) drop-shadow(0 8px 14px rgba(0, 0, 0, .3)); }
+.reader[data-scene="day"] .cabin {
+  background:
+    radial-gradient(90% 70% at 72% 18%, rgba(255, 248, 230, .16), transparent 60%),
+    linear-gradient(180deg, rgba(36, 52, 86, .3), rgba(20, 30, 52, .62)),
+    #2a3550 url("cabin/wall.webp") center / cover no-repeat;
+}
+.reader[data-scene="dusk"] .sky { background: #3b2242; }
+.reader[data-scene="dusk"] .far { background-image: url("cabin/sky-dusk.webp"); aspect-ratio: 4800 / 296; }
+.reader[data-scene="dusk"] .ground { background-image: url("cabin/ground-dusk.webp"); aspect-ratio: 4800 / 419; filter: none; }
+.reader[data-scene="dusk"] .ground::before, .reader[data-scene="dusk"] .ground::after { animation-name: twinkle-soft; }
+.reader[data-scene="dusk"] .cloud { background: rgba(255, 186, 196, .22); }
+.reader[data-scene="dusk"] .wing img { filter: brightness(.82) sepia(.35) saturate(1.3) hue-rotate(-18deg) drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.reader[data-scene="dusk"] .cabin {
+  background:
+    radial-gradient(80% 70% at 22% 30%, rgba(255, 140, 90, .2), transparent 62%),
+    linear-gradient(180deg, rgba(46, 22, 38, .5), rgba(18, 9, 22, .8)),
+    #20121c url("cabin/wall.webp") center / cover no-repeat;
+}
+/* 밝은 낮 풍경 위에서도 글자가 읽히게 */
+.reader[data-scene="day"] .rd-titles,
+.reader[data-scene="day"] .rd-back,
+.reader[data-scene="day"] .rd-fs { text-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 0 16px rgba(10, 20, 40, .55); }
+@keyframes twinkle-soft { from { opacity: 0; } to { opacity: .55; } }
+
+/* 창 유리: 살짝 비치는 반사광 */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .08) 0%, transparent 30%, transparent 72%, rgba(255, 255, 255, .05) 100%);
+  pointer-events: none;
+}
+/* 날개: 움직이지 않고, 끝의 빨간 불빛만 깜빡 */
+.wing {
+  position: absolute;
+  z-index: 2;
+  right: -4%;
+  top: 56%;
+  width: 96%;
+  aspect-ratio: 1400 / 599;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.wing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(.72) saturate(.9) drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
+}
+.nav-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff5656;
+  box-shadow: 0 0 6px 2px rgba(255, 80, 80, .8), 0 0 18px 6px rgba(255, 60, 60, .35);
+  animation: blink 1.6s steps(1) infinite;
+}
+@keyframes blink { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+@keyframes sway { from { transform: translateY(0) rotate(0); } to { transform: translateY(-2px) rotate(-.3deg); } }
+/* 옅은 밤 구름이 창밖으로 흘러감 */
 .cloud {
   position: absolute;
   left: 100%;
-  width: 46%;
-  aspect-ratio: 2.4;
+  width: 70%;
+  aspect-ratio: 3.2;
   border-radius: 999px;
-  background: #fff;
-  opacity: .95;
-  filter: blur(1px);
+  z-index: 1;
+  background: rgba(214, 200, 255, .22);
+  filter: blur(12px);
   animation: drift linear infinite;
 }
-.cloud::before, .cloud::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: inherit;
-}
-.cloud::before { width: 52%; aspect-ratio: 1; left: 14%; bottom: 38%; }
-.cloud::after { width: 38%; aspect-ratio: 1; right: 14%; bottom: 30%; }
-.c1 { top: 18%; animation-duration: 26s; animation-delay: -4s; }
-.c2 { top: 46%; width: 60%; animation-duration: 34s; animation-delay: -18s; opacity: .85; }
-.c3 { top: 70%; width: 38%; animation-duration: 22s; animation-delay: -11s; }
-.c4 { top: 32%; width: 30%; animation-duration: 40s; animation-delay: -28s; opacity: .7; }
+.c1 { top: 52%; animation-duration: 30s; animation-delay: -6s; }
+.c2 { top: 66%; width: 90%; animation-duration: 44s; animation-delay: -24s; opacity: .8; }
+.c3 { top: 40%; width: 50%; animation-duration: 26s; animation-delay: -15s; opacity: .6; }
+.c4 { top: 78%; width: 60%; animation-duration: 52s; animation-delay: -36s; opacity: .7; }
 @keyframes drift {
   from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - 260%)); }
-}
-/* 위에 살짝 내려온 창문 가리개 */
-.shade {
-  position: absolute;
-  left: 18px; right: 18px; top: 18px;
-  height: 16%;
-  border-radius: 42% 42% 6px 6px / 70% 70% 6px 6px;
-  background: linear-gradient(180deg, #f6f4ef, #e7e4dd);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, .12);
-}
-.shade::after {
-  content: "";
-  position: absolute;
-  left: 42%; right: 42%; bottom: 5px;
-  height: 4px;
-  border-radius: 2px;
-  background: rgba(0, 0, 0, .14);
+  to { transform: translateX(calc(-100% - 160%)); }
 }
 
-/* 책장(종이): 창문 앞에 겹쳐 놓임 */
-.rd-paper {
+/* 비행기 쪽 위: 돌아가기 + 글씨 크기 (배경 없이) */
+.rd-bar {
   position: absolute;
-  top: 5vh;
+  z-index: 2;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) max(10px, 1.5vw) 0;
+}
+.rd-bar form { margin: 0; }
+.rd-back, .rd-fs {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: #f2efe8;
+  font: inherit;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+  cursor: pointer;
+}
+.rd-back { gap: 2px; padding: 0 8px 0 4px; font-size: 15px; }
+.rd-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
+.rd-tools { display: flex; gap: 2px; }
+.rd-fs { justify-content: center; gap: 1px; width: 44px; padding: 0; font-size: 17px; }
+#rd-smaller { font-size: 14px; }
+.rd-fs span { font-size: 13px; }
+.rd-fs:disabled { opacity: .35; cursor: default; }
+.rd-back:hover, .rd-fs:hover:not(:disabled) { color: #fff; }
+
+/* 오른쪽 기둥: 제목(배경 위) + 책 */
+.rd-side {
+  position: absolute;
+  z-index: 1;
+  top: 3vh;
   bottom: 5vh;
-  right: max(5vw, 24px);
-  width: min(620px, calc(100vw - 48px));
+  left: calc(50% - min(130px, 9vw));
+  width: min(560px, 46vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rd-titles { min-width: 0; padding: 0 4px; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.rd-kicker {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(242, 239, 232, .65);
+}
+.rd-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f6f3ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 책(종이): 글과 쪽 번호만, 독서등을 받은 듯 */
+.rd-paper {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  border-radius: 6px 14px 14px 6px;
-  background: #fbf8f2;
-  color: var(--paper-ink);
+  grid-template-rows: 1fr auto;
+  border-radius: 16px;
+  background: #fffefc;
+  color: var(--ink);
   box-shadow:
-    inset 10px 0 14px -10px rgba(0, 0, 0, .18),
-    0 30px 50px -24px rgba(0, 0, 0, .45),
-    -2px 0 0 #ece6da, -4px 0 0 #e2dbcd;
+    0 0 0 1px rgba(255, 255, 255, .5),
+    0 40px 70px -24px rgba(0, 0, 0, .85),
+    0 0 90px -30px rgba(255, 214, 150, .35);
 }
-@media (min-width: 760px) {
-  /* 넓은 화면: 창문을 가운데 왼쪽에 크게, 책장(종이)이 그 앞에 겹쳐 놓이게 */
-  .window { left: calc(50% - 440px); top: 9vh; width: 380px; }
-  .rd-paper { right: auto; left: calc(50% - 150px); width: min(560px, calc(50vw + 110px)); }
+.rd-viewport {
+  position: relative;
+  min-height: 0;
+  margin: 38px 42px 0;
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y;
+  user-select: text;
 }
+.rd-flow {
+  --rd-fs: 17px;
+  height: 100%;
+  column-fill: auto;
+  font-size: var(--rd-fs);
+  line-height: 1.9;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  transition: transform .45s cubic-bezier(.2, .75, .2, 1);
+}
+.rd-flow h3 {
+  margin: 0 0 .9em;
+  font-size: .82em;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: rgba(31, 29, 36, .55);
+  break-after: avoid;
+}
+.rd-flow h3:not(:first-child) { margin-top: 1.6em; }
+.rd-flow p { margin: 0 0 1em; text-indent: 1em; orphans: 2; widows: 2; }
+.rd-flow .rd-end { margin-top: 2em; text-indent: 0; text-align: center; font-size: .85em; color: rgba(31, 29, 36, .5); }
+.rd-page {
+  margin: 0;
+  padding: 14px 0 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(31, 29, 36, .45);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 759px) {
-  .window { left: 16px; top: 3vh; width: 62vw; }
-  .rd-paper { top: 21vh; bottom: 0; left: 12px; right: 12px; width: auto; border-radius: 14px 14px 0 0; }
-  .rd-head { padding: 14px 12px 12px 18px; }
+  /* 좁은 화면: 창문은 왼쪽·위로 화면 밖까지 크게, 책은 오른쪽 아래에 겹쳐 */
+  .window { left: -8vw; top: -8vh; width: 88vw; height: 62vh; border-radius: 64px; padding: 18px; }
+  /* 책에 가리지 않게 야경을 위로 올려 날개가 보이도록 */
+  .sky { border-radius: 48px; --hz: 17%; }
+  /* 낮 풍경은 빌딩이 커서, 좁은 화면에선 조금 작게(아래쪽은 책에 가려짐) */
+  .reader[data-scene="day"] .sky { --hz: 5%; background: #c9d3df; }
+  .reader[data-scene="day"] .ground { bottom: 35%; -webkit-mask-image: none; mask-image: none; }
+  /* 줄인 땅 아래 빈칸은 같은 도시를 위아래로 뒤집어 이어 붙여 채움(함께 흘러감) */
+  .reader[data-scene="day"] .ground::after {
+    display: block;
+    top: 100%;
+    bottom: auto;
+    height: 100%;
+    background: inherit;
+    transform: scaleY(-1);
+    mix-blend-mode: normal;
+    opacity: 1;
+    animation: none;
+  }
+  .wing { top: 33%; width: 100%; right: -14%; }
+  .rd-bar { padding: max(12px, env(safe-area-inset-top)) 8px 0; }
+  .rd-side { top: 21vh; bottom: max(4vh, calc(env(safe-area-inset-bottom) + 16px)); left: 10vw; right: 12px; width: auto; }
+  /* 제목은 창문(야경) 위, 돌아가기 아래 */
+  .rd-titles { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 52px); left: 20px; right: 20px; padding: 0; }
+  .rd-title { font-size: 19px; }
+  .rd-viewport { margin: 28px 24px 0; }
+  .rd-page { padding: 10px 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cloud { animation: none; left: 20%; }
+  .cloud { animation: none; opacity: 0; }
+  .far, .ground, .ground::before, .ground::after, .wing, .nav-light { animation: none; }
 }

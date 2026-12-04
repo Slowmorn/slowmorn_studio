@@ -4,7 +4,7 @@
 // 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261204q';
+import { setupReader, loadProgress } from './reader.js?v=20261204z';
 
 const SEED = 20261129;
 const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게

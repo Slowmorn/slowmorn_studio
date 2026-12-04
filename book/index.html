@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261204q">
+<link rel="stylesheet" href="assets/app.css?v=20261204z">
 </head>
 <body>
 
@@ -110,46 +110,40 @@
 
 <!-- 요약본 리더 -->
 <dialog class="reader" id="reader" aria-labelledby="rd-title">
-  <!-- 비행기 안에서 읽는 것처럼: 뒤에 창문, 창문 밖으로 구름이 흘러감 -->
+  <!-- 밤 비행기 안에서 읽는 것처럼: 뒤에 창문, 창밖으로 야경과 구름이 흘러가고 날개는 그대로 -->
   <div class="cabin" aria-hidden="true">
     <div class="window">
       <div class="sky">
+        <div class="far"></div>
+        <div class="ground"></div>
         <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+        <div class="wing"><img src="assets/cabin/wing.webp" alt=""><i class="nav-light"></i></div>
       </div>
-      <div class="shade"></div>
     </div>
   </div>
-  <div class="rd-paper">
-  <header class="rd-head">
+  <!-- 비행기 쪽(배경)에 돌아가기·글씨 크기·제목, 책 안에는 글과 쪽 번호만 -->
+  <header class="rd-bar">
+    <form method="dialog">
+      <button class="rd-back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>돌아가기
+      </button>
+    </form>
+    <div class="rd-tools">
+      <button type="button" class="rd-fs" id="rd-smaller" aria-label="글씨 작게">가<span>−</span></button>
+      <button type="button" class="rd-fs" id="rd-bigger" aria-label="글씨 크게">가<span>+</span></button>
+    </div>
+  </header>
+  <div class="rd-side">
     <div class="rd-titles">
       <p class="rd-kicker" id="rd-kicker"></p>
       <h2 class="rd-title" id="rd-title"></h2>
     </div>
-    <div class="rd-tools">
-      <button type="button" class="rd-fs" id="rd-smaller" aria-label="글씨 작게">가<span>−</span></button>
-      <button type="button" class="rd-fs" id="rd-bigger" aria-label="글씨 크게">가<span>+</span></button>
-      <form method="dialog" class="x-wrap-inline">
-        <button class="x" aria-label="원문 닫기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </form>
+    <div class="rd-paper">
+      <div class="rd-viewport" id="rd-viewport" tabindex="-1">
+        <div class="rd-flow" id="rd-flow"></div>
+      </div>
+      <p class="rd-page" id="rd-page">1 / 1</p>
     </div>
-  </header>
-  <div class="rd-viewport" id="rd-viewport">
-    <div class="rd-flow" id="rd-flow"></div>
-  </div>
-  <footer class="rd-foot">
-    <button type="button" class="rd-nav" id="rd-prev" aria-label="이전 쪽">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
-    <div class="rd-pager">
-      <span class="rd-page" id="rd-page">1 / 1</span>
-      <span class="rd-track"><span class="rd-progress" id="rd-progress"></span></span>
-    </div>
-    <button type="button" class="rd-nav" id="rd-next" aria-label="다음 쪽">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-  </footer>
   </div>
 </dialog>
 
@@ -157,6 +151,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261204q" type="module"></script>
+<script src="assets/app.js?v=20261204z" type="module"></script>
 </body>
 </html>

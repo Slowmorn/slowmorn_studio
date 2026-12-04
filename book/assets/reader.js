@@ -15,6 +15,14 @@ function saveProgress(all) {
 const SIZES = [15, 16, 17, 19, 21, 23];
 const DEFAULT_SIZE = 2;
 const GAP = 48;
+// 창밖 풍경: 열 때마다 무작위로, 직전과는 다른 것
+const SCENES = ['night', 'day', 'dusk'];
+let lastScene = null;
+function pickScene() {
+  const pool = SCENES.filter(s => s !== lastScene);
+  lastScene = pool[Math.floor(Math.random() * pool.length)];
+  return lastScene;
+}
 
 function loadSize() {
   try {
@@ -32,11 +40,8 @@ export function setupReader(onProgress = () => {}) {
   const viewport = $('rd-viewport');
   const flow = $('rd-flow');
   const pageLabel = $('rd-page');
-  const prev = $('rd-prev');
-  const next = $('rd-next');
   const smaller = $('rd-smaller');
   const bigger = $('rd-bigger');
-  const bar = $('rd-progress');
 
   let size = loadSize();
   let current = null;
@@ -73,9 +78,6 @@ export function setupReader(onProgress = () => {}) {
     flow.style.transform = `translateX(${-page * step}px)`;
     if (!animate) { void flow.offsetWidth; flow.style.transition = ''; }
     pageLabel.textContent = `${page + 1} / ${pages}`;
-    prev.disabled = page === 0;
-    next.disabled = page === pages - 1;
-    bar.style.width = `${((page + 1) / pages) * 100}%`;
     if (current) {
       const all = loadProgress();
       all[current] = { r: pages > 1 ? page / (pages - 1) : 0, p: page + 1, n: pages };
@@ -98,8 +100,6 @@ export function setupReader(onProgress = () => {}) {
     show();
   }
 
-  prev.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
   smaller.addEventListener('click', () => { if (size > 0) { size--; saveSize(size); applySize(); repaginate(); } });
   bigger.addEventListener('click', () => { if (size < SIZES.length - 1) { size++; saveSize(size); applySize(); repaginate(); } });
 
@@ -108,8 +108,8 @@ export function setupReader(onProgress = () => {}) {
     if (window.getSelection().toString()) return;
     const r = viewport.getBoundingClientRect();
     const x = e.clientX - r.left;
-    if (x < r.width * 0.3) go(-1);
-    else if (x > r.width * 0.7) go(1);
+    if (x < r.width * 0.4) go(-1);
+    else if (x > r.width * 0.6) go(1);
   });
 
   // 밀어서 넘기기
@@ -179,12 +179,13 @@ export function setupReader(onProgress = () => {}) {
     current = null;
     fill(book, data);
     applySize();
+    dlg.dataset.scene = pickScene();
     dlg.showModal();
     measure();
     const saved = loadProgress()[book.id];
     page = saved ? Math.round(saved.r * (pages - 1)) : 0;
     current = book.id;
     show(false);
-    next.focus({ preventScroll: true });
+    viewport.focus({ preventScroll: true });
   };
 }
