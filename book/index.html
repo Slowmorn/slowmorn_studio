@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261206f">
+<link rel="stylesheet" href="assets/app.css?v=20261206k">
 </head>
 <body>
 
@@ -66,33 +66,31 @@
 
       <div class="pass-route" aria-hidden="true">
         <span>FROM</span><i class="pass-dot"></i><span class="pass-line"></span>
-        <svg viewBox="0 0 24 24"><path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V18c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v11.5"/></svg>
+        <span class="pass-icon"><small id="ps-len"></small><svg viewBox="0 0 24 24"><path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V18c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v11.5"/></svg></span>
         <span class="pass-line"></span><i class="pass-dot fill"></i><span>TO</span>
       </div>
 
       <div class="pass-codes">
         <div><b id="ps-from">09</b><small>서가</small></div>
-        <div class="pass-mid"><small id="ps-len"></small><span class="pass-pill" id="ps-form"></span></div>
         <div class="r"><b id="ps-year"></b><small>발표</small></div>
       </div>
 
       <div class="pass-title">
-        <p class="pass-origin" id="sheet-origin"></p>
+        <p class="pass-origin"><span id="sheet-origin"></span><span class="pass-pill" id="ps-form"></span></p>
         <h2 class="pass-name" id="sheet-title"></h2>
         <p class="pass-author" id="sheet-author"></p>
         <p class="pass-quote" id="ps-quote"></p>
       </div>
 
       <dl class="pass-box">
-        <div><dt>대출일</dt><dd id="tk-out"></dd></div>
-        <div><dt>반납일</dt><dd id="tk-due"></dd></div>
+        <div><dt>편명</dt><dd id="tk-flight"></dd></div>
+        <div><dt>탑승일</dt><dd id="tk-out"></dd></div>
         <div><dt>언어</dt><dd id="ps-lang"></dd></div>
         <div><dt>좌석</dt><dd id="ps-seat"></dd></div>
       </dl>
 
       <div class="pass-foot">
         <div><small>Passenger</small><b>오늘의 독자</b></div>
-        <button type="button" class="pass-ai" id="sheet-ai" disabled hidden>AI 번역본 · 준비 중</button>
         <div class="r"><small>Class</small><b>Classic</b></div>
       </div>
     </div>
@@ -166,6 +164,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261206f" type="module"></script>
+<script src="assets/app.js?v=20261206k" type="module"></script>
 </body>
 </html>

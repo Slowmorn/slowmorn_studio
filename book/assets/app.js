@@ -194,6 +194,12 @@ function coverFace(look, cls = 'face cv', book = null) {
     q.textContent = book.quote;
     f.appendChild(q);
   }
+  // 맨 아래: 원문 언어 (한국어 / English …)
+  const lang = document.createElement('span');
+  lang.className = 'lang';
+  const code = book.orig?.lang || 'ko';
+  lang.textContent = code === 'ko' ? '한국어' : LANG[code] || code;
+  f.appendChild(lang);
   return f;
 }
 
@@ -535,6 +541,15 @@ function setupRow(shelf, firstVisit, rowIdx, onIndex = () => {}) {
 const ORIGIN = { 'kr-modern': '한국 근대문학', 'kr-classic': '한국 고전', 'world': '세계 고전' };
 const LANG = { ko: '', en: 'English', de: 'Deutsch' };
 
+// 편명: 나라 코드 + 글 종류 한 자리 + 탑승 요일 두 자리 (월 01 … 일 07). 예) 한국 단편 금요일 → KR 105
+const COUNTRY_CODE = { 한국: 'KR', 영국: 'GB', 미국: 'US', 러시아: 'RU', '체코·독일어': 'CZ', 독일: 'DE', 프랑스: 'FR', 중국: 'CN', 일본: 'JP', 노르웨이: 'NO' };
+const FORM_NO = { 단편: 1, 단편집: 2, 중편: 3, 장편: 4, 고전소설: 5, 희곡: 6, 시집: 7 };
+function flightNo(book, day) {
+  const cc = COUNTRY_CODE[book.country] || (book.origin === 'world' ? 'WD' : 'KR');
+  const form = FORM_NO[book.form] || 9;
+  return `${cc} ${form}${String(day.getDay() || 7).padStart(2, '0')}`;
+}
+
 function readingTime(mins) {
   if (mins < 60) return `약 ${mins}분`;
   return `약 ${Math.round((mins / 60) * 2) / 2}시간`;
@@ -546,7 +561,6 @@ function setupSheet(onClose, openReader) {
   const pass = $('pass');
   const stub = $('pass-stub');
   const resume = $('pass-resume');
-  const aiBtn = $('sheet-ai');
   let current = null;
 
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
@@ -584,7 +598,6 @@ function setupSheet(onClose, openReader) {
   const api = function open(book, button) {
     current = book;
     const now = book._takenAt ? new Date(book._takenAt) : new Date();
-    const sun = weekStart(now); sun.setDate(sun.getDate() + 6);
     const lang = book.orig?.lang || 'ko';
 
     // 위: 책 표지 그림을 꽉 채운 배경
@@ -599,14 +612,13 @@ function setupSheet(onClose, openReader) {
     $('sheet-title').textContent = book.title;
     $('sheet-author').textContent = book.life ? `${book.author} (${book.life})` : book.author;
     $('ps-quote').textContent = book.quote || book.line;
+    $('tk-flight').textContent = flightNo(book, now);
     $('tk-out').textContent = md(now);
-    $('tk-due').textContent = md(sun);
     $('ps-lang').textContent = lang === 'ko' ? '한국어' : LANG[lang];
     $('ps-seat').textContent = `${pad((button?._shelfNo ?? 0) + 1)}${'ABCDEF'[book.id.length % 6]}`;
     let h = 0;
     for (const ch of book.id + dayKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     $('tk-no').textContent = `No. ${String(h % 1000000).padStart(6, '0')}`;
-    aiBtn.hidden = lang === 'ko';
 
     api.refresh();
     sheet.showModal();
