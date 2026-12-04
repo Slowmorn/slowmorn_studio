@@ -2,6 +2,16 @@
 // 쪽 나누기는 CSS 다단(column)으로 하고, 한 단 너비만큼 옆으로 밀어서 넘겨요.
 
 const FS_KEY = 'slowmorn-library:font';
+const PROGRESS_KEY = 'slowmorn-library:progress';   // { 책id: { r: 읽은 비율(0~1), p: 쪽, n: 전체 쪽 } }
+
+// 읽던 위치: 글씨 크기가 바뀌어도 이어지도록 쪽 번호 대신 비율로 저장
+export function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function saveProgress(all) {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(all)); } catch { /* 저장이 안 돼도 읽기는 그대로 */ }
+}
 const SIZES = [15, 16, 17, 19, 21, 23];
 const DEFAULT_SIZE = 2;
 const GAP = 48;
@@ -16,7 +26,7 @@ function saveSize(i) {
   try { localStorage.setItem(FS_KEY, String(i)); } catch { /* 저장이 안 돼도 읽기는 그대로 */ }
 }
 
-export function setupReader() {
+export function setupReader(onProgress = () => {}) {
   const dlg = document.getElementById('reader');
   const $ = id => document.getElementById(id);
   const viewport = $('rd-viewport');
@@ -29,6 +39,7 @@ export function setupReader() {
   const bar = $('rd-progress');
 
   let size = loadSize();
+  let current = null;
   let page = 0;
   let pages = 1;
   let step = 0;
@@ -65,6 +76,12 @@ export function setupReader() {
     prev.disabled = page === 0;
     next.disabled = page === pages - 1;
     bar.style.width = `${((page + 1) / pages) * 100}%`;
+    if (current) {
+      const all = loadProgress();
+      all[current] = { r: pages > 1 ? page / (pages - 1) : 0, p: page + 1, n: pages };
+      saveProgress(all);
+      onProgress(current, all[current]);
+    }
   }
 
   function repaginate() {
@@ -144,6 +161,7 @@ export function setupReader() {
     flow.lang = data.lang || 'ko';
   }
 
+  // 읽기 시작/이어 읽기: 저장된 위치가 있으면 그 쪽부터
   return async function open(book) {
     let data = cache.get(book.id);
     if (!data) {
@@ -158,11 +176,14 @@ export function setupReader() {
         return;
       }
     }
+    current = null;
     fill(book, data);
     applySize();
     dlg.showModal();
-    page = 0;
     measure();
+    const saved = loadProgress()[book.id];
+    page = saved ? Math.round(saved.r * (pages - 1)) : 0;
+    current = book.id;
     show(false);
     next.focus({ preventScroll: true });
   };

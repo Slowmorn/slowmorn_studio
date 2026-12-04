@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261204n">
+<link rel="stylesheet" href="assets/app.css?v=20261204q">
 </head>
 <body>
 
@@ -49,68 +49,77 @@
   </nav>
 </div>
 
-<!-- 책 정보: 비행기 탑승권처럼 생긴 대출증 -->
+<!-- 책 정보: 세로로 긴 탑승권. 위는 책 표지 그림, 아래는 뜯어 내는 바코드 -->
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <form method="dialog" class="x-wrap">
-    <button class="x" aria-label="닫기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </form>
-  <article class="ticket">
-    <header class="tk-head">
-      <span class="tk-brand">THE CLASSICS</span>
-      <span class="tk-kind">BOARDING PASS · by slowmorn</span>
-    </header>
+  <article class="pass" id="pass">
+    <form method="dialog" class="pass-x-wrap">
+      <button class="pass-x" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </form>
 
-    <div class="tk-main">
-      <div class="sheet-cover" id="sheet-cover" aria-hidden="true"></div>
-      <div class="tk-title">
-        <p class="sheet-origin" id="sheet-origin"></p>
-        <h2 class="sheet-title" id="sheet-title"></h2>
-        <p class="sheet-author" id="sheet-author"></p>
-      </div>
-    </div>
+    <div class="pass-top">
+      <div class="pass-bg" id="pass-bg" aria-hidden="true"></div>
 
-    <div class="tk-route">
-      <div class="tk-end"><small>FROM</small><b id="tk-from">서가 01</b></div>
-      <span class="tk-path" aria-hidden="true">
+      <div class="pass-route" aria-hidden="true">
+        <span>FROM</span><i class="pass-dot"></i><span class="pass-line"></span>
         <svg viewBox="0 0 24 24"><path d="M3 6.5C5.5 5 8.5 5 12 7c3.5-2 6.5-2 9-.5V18c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 7v11.5"/></svg>
-      </span>
-      <div class="tk-end"><small>TO</small><b>오늘의 독서</b></div>
-    </div>
-
-    <dl class="tk-fields">
-      <div><dt>대출일</dt><dd id="tk-out"></dd></div>
-      <div><dt>반납일</dt><dd id="tk-due"></dd></div>
-      <div><dt>읽는 시간</dt><dd id="tk-len"></dd></div>
-      <div><dt>발표</dt><dd id="tk-year"></dd></div>
-    </dl>
-
-    <div class="tk-stamp" id="tk-stamp" aria-hidden="true">
-      <span>THE CLASSICS</span>
-      <b id="tk-stamp-date"></b>
-      <span>BOARDED</span>
-    </div>
-
-    <div class="tk-perf" aria-hidden="true"></div>
-
-    <div class="tk-stub">
-      <p class="sheet-line" id="sheet-line"></p>
-      <p class="sheet-blurb" id="sheet-blurb"></p>
-      <div class="sheet-actions">
-        <button type="button" class="btn-primary" id="sheet-read">원문 읽기</button>
-        <button type="button" class="btn-ghost" id="sheet-ai" disabled>AI 번역본 · 준비 중</button>
+        <span class="pass-line"></span><i class="pass-dot fill"></i><span>TO</span>
       </div>
-      <div class="tk-foot">
-        <span class="tk-barcode" aria-hidden="true"></span>
-        <span class="tk-no" id="tk-no">No. 000000</span>
+
+      <div class="pass-codes">
+        <div><b id="ps-from">09</b><small>서가</small></div>
+        <div class="pass-mid"><small id="ps-len"></small><span class="pass-pill" id="ps-form"></span></div>
+        <div class="r"><b id="ps-year"></b><small>발표</small></div>
+      </div>
+
+      <div class="pass-title">
+        <p class="pass-origin" id="sheet-origin"></p>
+        <h2 class="pass-name" id="sheet-title"></h2>
+        <p class="pass-author" id="sheet-author"></p>
+        <p class="pass-quote" id="ps-quote"></p>
+      </div>
+
+      <dl class="pass-box">
+        <div><dt>대출일</dt><dd id="tk-out"></dd></div>
+        <div><dt>반납일</dt><dd id="tk-due"></dd></div>
+        <div><dt>언어</dt><dd id="ps-lang"></dd></div>
+        <div><dt>좌석</dt><dd id="ps-seat"></dd></div>
+      </dl>
+
+      <div class="pass-foot">
+        <div><small>Passenger</small><b>오늘의 독자</b></div>
+        <button type="button" class="pass-ai" id="sheet-ai" disabled hidden>AI 번역본 · 준비 중</button>
+        <div class="r"><small>Class</small><b>Classic</b></div>
       </div>
     </div>
+
+    <div class="pass-perf" aria-hidden="true"></div>
+
+    <!-- 처음 읽을 때: 바코드를 뜯어 내며 시작 -->
+    <button type="button" class="pass-stub" id="pass-stub">
+      <span class="pass-barcode" aria-hidden="true"></span>
+      <span class="pass-stub-row"><span class="pass-tear">뜯어서 읽기 시작</span><span class="pass-no" id="tk-no"></span></span>
+    </button>
+    <!-- 이미 읽기 시작한 책: 바코드는 뜯겨 있고, 읽던 쪽부터 -->
+    <button type="button" class="pass-resume" id="pass-resume" hidden>
+      <span>이어 읽기</span><span class="pass-page" id="ps-page"></span>
+    </button>
   </article>
 </dialog>
 
 <!-- 요약본 리더 -->
 <dialog class="reader" id="reader" aria-labelledby="rd-title">
+  <!-- 비행기 안에서 읽는 것처럼: 뒤에 창문, 창문 밖으로 구름이 흘러감 -->
+  <div class="cabin" aria-hidden="true">
+    <div class="window">
+      <div class="sky">
+        <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i>
+      </div>
+      <div class="shade"></div>
+    </div>
+  </div>
+  <div class="rd-paper">
   <header class="rd-head">
     <div class="rd-titles">
       <p class="rd-kicker" id="rd-kicker"></p>
@@ -120,7 +129,7 @@
       <button type="button" class="rd-fs" id="rd-smaller" aria-label="글씨 작게">가<span>−</span></button>
       <button type="button" class="rd-fs" id="rd-bigger" aria-label="글씨 크게">가<span>+</span></button>
       <form method="dialog" class="x-wrap-inline">
-        <button class="x" aria-label="요약본 닫기">
+        <button class="x" aria-label="원문 닫기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </form>
@@ -141,12 +150,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
   </footer>
+  </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261204n" type="module"></script>
+<script src="assets/app.js?v=20261204q" type="module"></script>
 </body>
 </html>

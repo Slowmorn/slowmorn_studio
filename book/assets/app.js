@@ -4,7 +4,7 @@
 // 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
 
-import { setupReader } from './reader.js?v=20261204n';
+import { setupReader, loadProgress } from './reader.js?v=20261204q';
 
 const SEED = 20261129;
 const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
@@ -525,58 +525,86 @@ function readingTime(mins) {
 function setupSheet(onClose, openReader) {
   const sheet = document.getElementById('sheet');
   const $ = id => document.getElementById(id);
-  const readBtn = $('sheet-read');
+  const pass = $('pass');
+  const stub = $('pass-stub');
+  const resume = $('pass-resume');
   const aiBtn = $('sheet-ai');
   let current = null;
 
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
   sheet.addEventListener('close', onClose);
-  readBtn.addEventListener('click', () => { if (current) openReader(current); });
 
-  return function open(book, button) {
+  // 처음 읽을 때: 바코드 종이를 통째로 뜯어 내는 모션 → 원문 열기
+  // (티켓은 바로 뜯긴 모양으로 바꾸고, 떨어져 나가는 건 복제본이 그려요)
+  let tearing = false;
+  stub.addEventListener('click', () => {
+    if (!current || tearing) return;
+    const book = current;
+    if (reduceMotion()) { pass.classList.add('torn'); openReader(book); return; }
+    tearing = true;
+    const r = stub.getBoundingClientRect();
+    const d = sheet.getBoundingClientRect();
+    const fly = stub.cloneNode(true);
+    fly.removeAttribute('id');
+    fly.classList.add('stub-fly');
+    Object.assign(fly.style, { left: `${r.left - d.left}px`, top: `${r.top - d.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    sheet.appendChild(fly);
+    pass.classList.add('torn');
+    stub.hidden = true;
+    setTimeout(() => {
+      fly.remove();
+      tearing = false;
+      openReader(book);
+    }, 760);
+  });
+  // 이미 읽던 책: 읽던 쪽부터
+  resume.addEventListener('click', () => { if (current) openReader(current); });
+
+  const W = ['일', '월', '화', '수', '목', '금', '토'];
+  const md = d => `${d.getMonth() + 1}.${pad(d.getDate())} ${W[d.getDay()]}`;
+
+  const api = function open(book, button) {
     current = book;
+    const now = new Date();
+    const sun = weekStart(now); sun.setDate(sun.getDate() + 6);
+    const lang = book.orig?.lang || 'ko';
+
+    // 위: 책 표지 그림을 꽉 채운 배경
+    $('pass-bg').style.backgroundImage = `url("assets/covers/${book.id}.webp")`;
+    pass.style.setProperty('--c', button?._look?.c || '#2a2638');
+
+    $('ps-from').textContent = pad((button?._shelfNo ?? 0) + 1);
+    $('ps-len').textContent = readingTime(book.mins);
+    $('ps-form').textContent = book.form;
+    $('ps-year').textContent = book.yearLabel || `${book.year}`;
     $('sheet-origin').textContent = book.origin === 'world' ? `${ORIGIN.world} · ${book.country}` : ORIGIN[book.origin];
     $('sheet-title').textContent = book.title;
     $('sheet-author').textContent = book.life ? `${book.author} (${book.life})` : book.author;
-
-    // 탑승권처럼: 서가 번호 → 오늘의 독서, 대출일·반납일(이번 주 일요일)
-    const now = new Date();
-    const sun = weekStart(now); sun.setDate(sun.getDate() + 6);
-    const W = ['일', '월', '화', '수', '목', '금', '토'];
-    const md = d => `${d.getMonth() + 1}.${pad(d.getDate())} (${W[d.getDay()]})`;
-    $('tk-from').textContent = `서가 ${pad((button._shelfNo ?? 0) + 1)}`;
+    $('ps-quote').textContent = book.quote || book.line;
     $('tk-out').textContent = md(now);
     $('tk-due').textContent = md(sun);
-    $('tk-len').textContent = readingTime(book.mins).replace('약 ', '');
-    $('tk-year').textContent = book.yearLabel || `${book.year}`;
-    $('tk-stamp-date').textContent = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+    $('ps-lang').textContent = lang === 'ko' ? '한국어' : LANG[lang];
+    $('ps-seat').textContent = `${pad((button?._shelfNo ?? 0) + 1)}${'ABCDEF'[book.id.length % 6]}`;
     let h = 0;
     for (const ch of book.id + dayKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     $('tk-no').textContent = `No. ${String(h % 1000000).padStart(6, '0')}`;
-    const stamp = $('tk-stamp');
-    stamp.classList.remove('stamped'); void stamp.offsetWidth; stamp.classList.add('stamped');
-
-    $('sheet-line').textContent = book.line;
-    $('sheet-blurb').textContent = book.summary;
-
-    // 원문 읽기 (해외 책은 원어 그대로) + AI 번역본(아직 준비 중)
-    const lang = book.orig?.lang || 'ko';
-    readBtn.disabled = !book.orig;
-    readBtn.textContent = book.orig ? (LANG[lang] ? `원문 읽기 · ${LANG[lang]}` : '원문 읽기') : '원문 준비 중';
     aiBtn.hidden = lang === 'ko';
 
-    // 고른 책의 앞표지를 그대로 보여 줌
-    const look = button._look;
-    const cover = $('sheet-cover');
-    cover.replaceChildren();
-    const cv = coverFace(look, 'big-cover', book);
-    cv.style.setProperty('--c', look.c);
-    cv.style.setProperty('--a', look.a);
-    cv.style.setProperty('--ar', look.cw);
-    cover.appendChild(cv);
-
+    api.refresh();
     sheet.showModal();
   };
+
+  // 읽기를 시작했는지에 따라: 바코드(뜯기 전) / 뜯긴 자리 + 이어 읽기
+  api.refresh = () => {
+    if (!current) return;
+    const prog = loadProgress()[current.id];
+    pass.classList.remove('tearing');
+    pass.classList.toggle('torn', !!prog);
+    stub.hidden = !!prog;
+    resume.hidden = !prog;
+    if (prog) $('ps-page').textContent = `${prog.p} / ${prog.n}쪽`;
+  };
+  return api;
 }
 
 // ───── 책장 아래 내비게이션: 왼쪽·오른쪽 + 1/20 ─────
@@ -626,7 +654,8 @@ async function main() {
   const rows = buildRows(shown);
   const readSet = loadRead();
   const today = loadToday();
-  const openReader = setupReader();
+  let openSheet = null;
+  const openReader = setupReader(() => { renderTickets(); openSheet?.refresh(); });
   const nav = setupNav(document.getElementById('nav'), shown);   // 한 줄이라 책장 순서 = shown 순서
   let rowCtl = [];
 
@@ -635,30 +664,37 @@ async function main() {
   let pulled = null;
   const todayEl = document.getElementById('today');
 
-  // 책 위 공간: 오늘 꺼낸 책을 세로 카드로 (빈 자리는 눌린 자국처럼)
+  // 책 위 공간: 오늘 꺼낸 책 세 장을 작은 탑승권으로 (읽기 시작한 책은 바코드가 뜯겨 있음)
   const lookById = new Map(rows.flat().filter(it => !it.deco).map(it => [it.book.id, it]));
   const renderTickets = () => {
     todayEl.replaceChildren();
+    const prog = loadProgress();
     for (let k = 0; k < DAILY; k++) {
       const book = byId.get(today.ids[k]);
       const t = document.createElement(book ? 'button' : 'div');
-      t.className = 'card' + (book ? '' : ' empty');
+      const started = book && prog[book.id];
+      t.className = 'card' + (book ? '' : ' empty') + (started ? ' torn' : '');
       const no = `No.${pad(k + 1)}`;
       if (book) {
         const look = lookById.get(book.id);
         t.type = 'button';
         t.style.setProperty('--c', look?.c || '#2a2638');
-        t.setAttribute('aria-label', `오늘 꺼낸 책 ${k + 1}: ${book.title} 다시 보기`);
-        t.innerHTML = `<span class="card-art"></span><span class="card-brand">THE CLASSICS</span><span class="card-title"></span><span class="card-no">${no}</span>`;
+        t.setAttribute('aria-label', started
+          ? `${book.title} 이어 읽기 (${prog[book.id].p}/${prog[book.id].n}쪽)`
+          : `오늘 꺼낸 책 ${k + 1}: ${book.title}`);
+        t.innerHTML = `<span class="card-body"><span class="card-top"><span class="card-art"></span><span class="card-brand">THE CLASSICS</span><span class="card-title"></span><span class="card-no">${no}</span></span><span class="card-stub" aria-hidden="true"></span></span>`;
         t.querySelector('.card-art').appendChild(img(`assets/covers/${book.id}.webp`));
         t.querySelector('.card-title').textContent = book.title;
         t.addEventListener('click', () => {
+          // 이미 읽기 시작한 책은 바로 읽던 쪽으로, 아니면 탑승권
+          if (loadProgress()[book.id]) { openReader(book); return; }
           const btn = document.querySelector(`.bk[data-id="${book.id}"]`);
-          if (btn) { pulled = null; openSheet(book, btn); }
+          pulled = null;
+          openSheet(book, btn);
         });
       } else {
         t.setAttribute('aria-hidden', 'true');
-        t.innerHTML = `<span class="card-no">${no}</span>`;
+        t.innerHTML = `<span class="card-body"><span class="card-top"><span class="card-no">${no}</span></span><span class="card-stub"></span></span>`;
       }
       todayEl.appendChild(t);
     }
@@ -669,7 +705,7 @@ async function main() {
     renderTickets();
   };
 
-  const openSheet = setupSheet(() => {
+  openSheet = setupSheet(() => {
     if (!pulled) return;
     const id = pulled.dataset.id;
     pulled.classList.remove('is-pulled');
