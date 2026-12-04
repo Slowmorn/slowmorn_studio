@@ -1,0 +1,30 @@
+{
+  "note": "주마다 책장에 꽂을 20권. start = 그 주 월요일. 편집은 editor.html에서.",
+  "weeks": [
+    {
+      "start": "2026-11-30",
+      "books": [
+        "unsu",
+        "dongbaek",
+        "happyprince",
+        "verwandlung",
+        "adada",
+        "talchulgi",
+        "gamja",
+        "sulgwon",
+        "mullebang",
+        "bombom",
+        "memil",
+        "geumkong",
+        "readymade",
+        "jekyll",
+        "chisuk",
+        "oz",
+        "binche",
+        "carol",
+        "gatsby",
+        "alice"
+      ]
+    }
+  ]
+}

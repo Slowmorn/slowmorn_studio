@@ -4,7 +4,7 @@
 // 넘기다 가운데에 온 책은 옆으로 돌아서 앞표지(그림 + 책 속 구절)를 보여 줘요.
 // 책은 단색 책등과 앞표지로 된 작은 3D 상자예요(CSS로 그림). 제목은 책에 쓰지 않아요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261204z';
+import { setupReader, loadProgress } from './reader.js?v=20261205a';
 
 const SEED = 20261129;
 const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
@@ -103,11 +103,19 @@ function weekStart(now = new Date()) {
   return d;
 }
 
-// 원문이 있는 책 중에서, 주마다 다른 20권 (같은 주에는 누구나 같은 책장)
-function pickWeek(books) {
+// 이번 주 책장: weeks.json(편집 페이지에서 고른 목록)에 이번 주가 있으면 그대로,
+// 없으면 원문이 있는 책 중에서 날짜로 섞은 20권 (같은 주에는 누구나 같은 책장)
+function pickWeek(books, weeks) {
   const mon = weekStart();
+  const ready = books.filter(b => b.orig);
+  const plan = weeks?.find(w => w.start === dayKey(mon));
+  if (plan) {
+    const byId = new Map(ready.map(b => [b.id, b]));
+    const list = plan.books.map(id => byId.get(id)).filter(Boolean);
+    if (list.length) return list;
+  }
   const seed = mon.getFullYear() * 10000 + (mon.getMonth() + 1) * 100 + mon.getDate();
-  return shuffle(mulberry32(seed), books.filter(b => b.orig)).slice(0, WEEKLY);
+  return shuffle(mulberry32(seed), ready).slice(0, WEEKLY);
 }
 
 function weekLabel() {
@@ -648,9 +656,13 @@ function bookHeight() {
 async function main() {
   const shelvesEl = document.getElementById('shelves');
   const countEl = document.getElementById('count');
-  const books = await fetch(`assets/books.json?v=${DATA_V}`).then(r => r.json());
+  const [books, weeks] = await Promise.all([
+    fetch(`assets/books.json?v=${DATA_V}`).then(r => r.json()),
+    // 주가 바뀌면 새로 받도록 이번 주 월요일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
+    fetch(`assets/weeks.json?v=${dayKey(weekStart())}`).then(r => (r.ok ? r.json() : null)).then(d => d?.weeks).catch(() => null),
+  ]);
 
-  const shown = pickWeek(books);
+  const shown = pickWeek(books, weeks);
   const rows = buildRows(shown);
   const readSet = loadRead();
   const today = loadToday();
