@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261206r">
+<link rel="stylesheet" href="assets/app.css?v=20261206s">
 </head>
 <body>
 
@@ -48,15 +48,9 @@
   <main class="shelves" id="shelves" aria-label="이번 주 카드"></main>
 
   <!-- 책장 이동: 왼쪽·오른쪽 표시 + 1/20 -->
-  <nav class="nav" id="nav" aria-label="카드 넘기기">
-    <button type="button" class="nav-btn" id="nav-prev" aria-label="이전 카드">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
+  <div class="nav" id="nav">
     <span class="nav-count" id="nav-count" aria-live="polite">1 / 20</span>
-    <button type="button" class="nav-btn" id="nav-next" aria-label="다음 카드">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-  </nav>
+  </div>
 </div>
 
 <!-- 책 정보: 세로로 긴 탑승권. 위는 책 표지 그림, 아래는 뜯어 내는 바코드 -->
@@ -175,6 +169,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261206q" type="module"></script>
+<script src="assets/app.js?v=20261206s" type="module"></script>
 </body>
 </html>

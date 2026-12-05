@@ -224,23 +224,15 @@ function setupSheet(onClose, openReader) {
 
 // ───── 책장 아래 내비게이션: 왼쪽·오른쪽 + 1/20 ─────
 
+// 카드 줄 아래 "9 / 20" 표시 (넘기기는 카드를 밀거나 눌러서)
 function setupNav(el, books) {
   const count = books.length;
-  const prev = el.querySelector('#nav-prev');
-  const next = el.querySelector('#nav-next');
   const label = el.querySelector('#nav-count');
-  const api = {
-    onStep: () => {},
+  return {
     setIndex(i) {
-      const index = clamp(i, 0, count - 1);
-      label.textContent = `${index + 1} / ${count}`;
-      prev.disabled = index === 0;
-      next.disabled = index === count - 1;
+      label.textContent = `${clamp(i, 0, count - 1) + 1} / ${count}`;
     },
   };
-  prev.addEventListener('click', () => api.onStep(-1));
-  next.addEventListener('click', () => api.onStep(1));
-  return api;
 }
 
 let toastT = 0;
@@ -453,7 +445,6 @@ async function main() {
   });
 
   // 아래 내비게이션: 왼쪽·오른쪽 한 장씩 (꺼내기는 가운데 카드를 눌러서)
-  nav.onStep = dir => letters?.step(dir);
 
   // 카드 줄
   const cards = shown.map((book, i) => {

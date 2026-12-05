@@ -18,6 +18,8 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; }
+/* 빠르게 두 번 눌러도 화면이 확대되지 않게 (두 손가락 확대는 그대로) */
+html { touch-action: manipulation; }
 
 body {
   min-height: 100dvh;
@@ -574,31 +576,14 @@ dialog[open]::backdrop { animation: fade-in .25s ease; }
   .toast { transition: none; }
 }
 
-/* ───── 책장 아래 내비게이션: 표시만 있는 화살표 + 1/20 ───── */
+/* ───── 카드 줄 아래 순서 표시: 1 / 20 ───── */
 
 .nav {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 26px;
   margin: 20px auto 0;
   padding: 0 16px;
 }
-.nav-btn {
-  display: grid;
-  place-items: center;
-  width: 44px; height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  cursor: pointer;
-  filter: drop-shadow(0 2px 1.5px rgba(31, 29, 36, .28)) drop-shadow(0 -1px 0 rgba(255, 255, 255, .8));
-  transition: transform .15s ease, opacity .2s ease;
-}
-.nav-btn:active:not(:disabled) { transform: translateY(1px); filter: drop-shadow(0 1px 1px rgba(31, 29, 36, .3)); }
-.nav-btn:disabled { opacity: .22; cursor: default; }
-.nav-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .nav-count {
   min-width: 64px;
   text-align: center;
