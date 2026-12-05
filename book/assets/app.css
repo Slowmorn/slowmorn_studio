@@ -98,6 +98,7 @@ img { -webkit-user-drag: none; }
 
 .letters {
   position: relative;
+  isolation: isolate;   /* 카드끼리 겹침 순서(최대 100)가 안내 팝업 같은 바깥 요소를 덮지 않게 */
   height: calc(var(--u) * 100 * 1.12 * 1.26);
   overflow: hidden;
   outline: none;
