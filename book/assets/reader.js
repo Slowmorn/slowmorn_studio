@@ -270,7 +270,16 @@ export function setupReader(onProgress = () => {}) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
   });
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  // 배경(창·객실)을 탭하면 책이 오른쪽으로 비켜서 창밖을 보여 주고, 아무 데나 다시 탭하면 돌아와요
+  dlg.addEventListener('click', e => {
+    if (e.target.closest('.rd-bar')) return;
+    if (dlg.classList.contains('is-peek')) {
+      e.stopPropagation();
+      dlg.classList.remove('is-peek');
+      return;
+    }
+    if (!e.target.closest('.rd-paper')) dlg.classList.add('is-peek');
+  }, true);
 
   let rt;
   addEventListener('resize', () => {
@@ -327,6 +336,7 @@ export function setupReader(onProgress = () => {}) {
     applySize();
     if (!dlg.open) {
       dlg.dataset.scene = pickScene();
+      dlg.classList.remove('is-peek');
       dlg.showModal();
     }
     measure();

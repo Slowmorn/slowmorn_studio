@@ -3,7 +3,7 @@
 // 카드에는 큰 나라 이름, 글 종류, 언어, 책 속 구절만. 제목과 표지 그림은 쓰지 않아요.
 // 하루에 꺼내 볼 수 있는 책은 3권. 가운데 카드를 누르면 탑승권이 열려요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261206i';
+import { setupReader, loadProgress } from './reader.js?v=20261207a';
 import { keepBook, getAllKept, removeKept } from './keep.js?v=4';
 import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=9';
 
