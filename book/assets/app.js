@@ -1,17 +1,17 @@
 // 슬로우모닝 도서관 · 패턴 카드 줄
-// 모바일 우선: 이번 주 책 20권이 두 색 무늬 카드로 옆으로 살짝 겹쳐 놓여 있고, 넘기면 한 장씩 밀려요.
+// 모바일 우선: 이번 책장의 책 20권이 두 색 무늬 카드로 옆으로 살짝 겹쳐 놓여 있고, 넘기면 한 장씩 밀려요.
 // 카드에는 큰 나라 이름, 글 종류, 언어, 책 속 구절만. 제목과 표지 그림은 쓰지 않아요.
 // 하루에 꺼내 볼 수 있는 책은 3권. 가운데 카드를 누르면 탑승권이 열려요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261207a';
+import { setupReader, loadProgress } from './reader.js?v=20261207b';
 import { keepBook, getAllKept, removeKept } from './keep.js?v=4';
 import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=9';
 
 const SEED = 20261129;
-const DATA_V = '20261205a';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
+const DATA_V = '20261207b';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
 const STORE_KEY = 'slowmorn-library:read';
 const TODAY_KEY = 'slowmorn-library:today';
-const WEEKLY = 20;   // 이번 주 놓이는 카드(책)
+const WEEKLY = 20;   // 한 책장에 놓이는 카드(책)
 const DAILY = 3;     // 하루에 꺼내 볼 수 있는 책
 
 // 단색 팔레트 [우표 색, 글자 색]
@@ -65,20 +65,24 @@ function saveRead(set) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify([...set])); } catch { /* 저장이 안 돼도 화면은 그대로 */ }
 }
 
-// ───── 이번 주 책장 / 오늘 꺼낸 책 ─────
+// ───── 이번 책장 / 오늘 꺼낸 책 ─────
 
 const pad = n => String(n).padStart(2, '0');
 const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-// 이번 주 월요일(0시)
+// 책장은 2주마다 바뀌어요: 기준 월요일(2026-11-30)부터 14일씩. 이번 책장이 시작한 월요일(0시)
+const SHELF_DAYS = 14;
+const SHELF_EPOCH = new Date(2026, 10, 30);
 function weekStart(now = new Date()) {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  const days = Math.round((d - SHELF_EPOCH) / 86400000);
+  d.setTime(SHELF_EPOCH.getTime());
+  d.setDate(d.getDate() + Math.floor(days / SHELF_DAYS) * SHELF_DAYS);
   return d;
 }
 
-// 이번 주 책장: weeks.json(편집 페이지에서 고른 목록)에 이번 주가 있으면 그대로,
-// 없으면 원문이 있는 책 중에서 날짜로 섞은 20권 (같은 주에는 누구나 같은 책장)
+// 이번 책장: weeks.json(편집 페이지에서 고른 목록)에 이번 책장이 있으면 그대로,
+// 없으면 원문이 있는 책 중에서 날짜로 섞은 20권 (같은 책장 기간에는 누구나 같은 책장)
 function pickWeek(books, weeks) {
   const mon = weekStart();
   const ready = books.filter(b => b.orig);
@@ -94,7 +98,7 @@ function pickWeek(books, weeks) {
 
 function weekLabel() {
   const mon = weekStart();
-  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + SHELF_DAYS - 1);
   return `${mon.getMonth() + 1}.${mon.getDate()} – ${sun.getMonth() + 1}.${sun.getDate()}`;
 }
 
@@ -110,7 +114,7 @@ function saveToday(v) {
   try { localStorage.setItem(TODAY_KEY, JSON.stringify(v)); } catch { /* 저장이 안 돼도 화면은 그대로 */ }
 }
 
-// 카드마다 종류 · 놓인 기울기 (주마다 새로, 같은 주에는 누구나 같게)
+// 카드마다 종류 · 놓인 기울기 (책장마다 새로, 같은 책장에는 누구나 같게)
 // 카드 종류는 섞어서 돌아가며 써서, 이웃한 카드끼리 겹치지 않게
 function looksFor(books) {
   const rng = mulberry32(SEED + Math.round(weekStart().getTime() / 86400000));
@@ -356,9 +360,9 @@ async function main() {
   const shelvesEl = document.getElementById('shelves');
   const countEl = document.getElementById('count');
   const [books, weeks] = await Promise.all([
-    // 올라간 책만 담긴 목록이라 주마다 바뀌어요: 주가 바뀌면 새로 받게
+    // 올라간 책만 담긴 목록이라 책장마다 바뀌어요: 책장이 바뀌면 새로 받게
     fetch(`assets/books.json?v=${DATA_V}-${dayKey(weekStart())}`).then(r => r.json()),
-    // 목록이 바뀌거나 주가 바뀌면 새로 받도록 DATA_V와 이번 주 월요일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
+    // 목록이 바뀌거나 주가 바뀌면 새로 받도록 DATA_V와 이번 책장 시작일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
     fetch(`assets/weeks.json?v=${DATA_V}-${dayKey(weekStart())}`).then(r => (r.ok ? r.json() : null)).then(d => d?.weeks).catch(() => null),
   ]);
 
@@ -411,7 +415,7 @@ async function main() {
   };
 
   const updateCount = () => {
-    countEl.textContent = `이번 주 책장 · ${weekLabel()}`;
+    countEl.textContent = `이번 책장 · ${weekLabel()}`;
     renderTickets();
   };
 
@@ -466,7 +470,7 @@ async function main() {
   });
   const size = () => document.documentElement.style.setProperty('--u', `${postUnit().toFixed(3)}px`);
   size();
-  shelvesEl.innerHTML = '<div class="letters" role="group" aria-roledescription="패턴 카드 줄" aria-label="이번 주 카드"><div class="letters-stage"></div></div>';
+  shelvesEl.innerHTML = '<div class="letters" role="group" aria-roledescription="패턴 카드 줄" aria-label="이번 책장 카드"><div class="letters-stage"></div></div>';
   const rowEl = shelvesEl.firstElementChild;
   rowEl.querySelector('.letters-stage').append(...cards);
   letters = setupLetters(rowEl, cards, { start: Math.floor(cards.length * 0.4), onIndex: i => nav.setIndex(i) });

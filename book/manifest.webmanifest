@@ -1,7 +1,7 @@
 {
   "name": "The Classics · slowmorn",
   "short_name": "The Classics",
-  "description": "매주 새로 놓이는 스무 권, 하루 세 권. 슬로우모닝의 클래식 서가.",
+  "description": "2주마다 새로 꽂히는 스무 권, 하루 세 권. 슬로우모닝의 클래식 서가.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
