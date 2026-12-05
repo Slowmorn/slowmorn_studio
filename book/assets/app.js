@@ -417,11 +417,9 @@ async function main() {
 
   openSheet = setupSheet(() => {
     if (!pulled) return;
-    const id = pulled.dataset.id;
     pulled.classList.remove('is-pulled');
-    if (!readSet.has(id)) {
-      readSet.add(id);
-      saveRead(readSet);
+    // 기록은 꺼낼 때 이미 저장했고, 체크 도장은 엽서를 닫고 카드가 돌아올 때 찍어요
+    if (!pulled.classList.contains('is-read')) {
       setStamped(pulled, true);
       updateCount();
     }
@@ -442,6 +440,8 @@ async function main() {
       saveToday(today);
       updateCount();
     }
+    // 꺼내는 순간 읽은 책으로 기록해요: 엽서를 닫지 않고 앱을 나가도 체크가 남게
+    if (!readSet.has(id)) { readSet.add(id); saveRead(readSet); }
     pulled = b;
     b.classList.add('is-pulled');
     setTimeout(() => openSheet(b._book, b), reduceMotion() ? 0 : 180);
