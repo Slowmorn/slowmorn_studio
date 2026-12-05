@@ -55,13 +55,28 @@ img { -webkit-user-drag: none; }
   text-align: center;
 }
 .bar {
-  display: flex;
-  justify-content: space-between;
+  /* 왼쪽 로고 · 가운데 이번 주 책장 · 오른쪽 About */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 8px;
   font-size: 12px;
   color: var(--ink-soft);
 }
-.logo { font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+.logo { justify-self: start; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+/* 소개·후원 페이지로: History 버튼과 같은 알약 모양 */
+.about-link {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(31, 29, 36, .16);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
 .count { margin: 0; font-variant-numeric: tabular-nums; }
 .count b { color: var(--ink); font-weight: 700; }
 .count span { margin-left: 1px; }
