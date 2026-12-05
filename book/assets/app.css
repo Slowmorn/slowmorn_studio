@@ -1286,6 +1286,8 @@ dialog.reader::backdrop { background: #0b0c12; }
 .rd-flow h3:not(:first-child) { margin-top: 1.6em; }
 .rd-flow p { margin: 0 0 1em; text-indent: 1em; orphans: 2; widows: 2; }
 .rd-flow .rd-src { margin-bottom: 1.6em; text-indent: 0; font-size: .78em; color: rgba(31, 29, 36, .55); }
+.rd-flow .rd-cut { margin: 1em 0; text-indent: 0; text-align: center; font-size: .78em; color: rgba(31, 29, 36, .45); }
+.rd-flow .rd-cut-in { margin: 0 .25em; font-size: .78em; color: rgba(31, 29, 36, .45); }
 .rd-flow .rd-end { margin-top: 2em; text-indent: 0; text-align: center; font-size: .85em; color: rgba(31, 29, 36, .5); }
 .rd-page {
   margin: 0;

@@ -45,6 +45,15 @@ function savePageCache(key, counts) {
 
 // 책을 덩어리로: 장(section)이 끝날 때 CHUNK 자를 넘었으면 끊고, 한 장이 너무 길면 문단 사이에서 끊어요
 const CHUNK = 28000;
+// 일제강점기 검열로 지워진 자리: 편집본은 "……(원문 80여 자 탈락)……"처럼 적어 둬요.
+// 오타처럼 보이지 않게 회색 작은 글씨로 바꾸고, 책 첫머리에 안내를 붙여요.
+const CUT_RE = /…*\(원문\s*([^()]*?)\s*(?:탈락|삭제)\)…*/g;
+function cutLabel(amount) {
+  const a = amount.replace(/여\s*자$/, '자').replace(/^(\d+)자$/, '약 $1자');
+  return a ? `검열로 지워진 부분 · ${a}` : '검열로 지워진 부분';
+}
+const hasCut = t => { CUT_RE.lastIndex = 0; return CUT_RE.test(t); };
+
 function chunksOf(data) {
   const out = [];
   let cur = [], n = 0;
@@ -52,12 +61,15 @@ function chunksOf(data) {
   if (data.trans) {   // 번역본: 맨 앞에 번역자·출처·라이선스
     cur.push({ cls: 'rd-src', t: `한국어 번역 · ${data.trans.by} · ${data.trans.source} · ${data.trans.license}` });
   }
+  if (data.sections.some(sec => sec.p.some(hasCut))) {
+    cur.push({ cls: 'rd-src', t: '일제강점기 검열로 지워져 전해지지 않는 부분은 회색으로 표시했어요.' });
+  }
   for (const sec of data.sections) {
     if (n >= CHUNK) cut();
     if (sec.h) cur.push({ h: true, t: sec.h });
     for (const t of sec.p) {
       if (n >= CHUNK * 1.4) cut();   // 아주 긴 장은 중간에서도
-      cur.push({ t });
+      cur.push(hasCut(t) ? { t, cut: true } : { t });
       n += t.length;
     }
   }
@@ -69,7 +81,24 @@ function nodesOf(chunk) {
   return chunk.map(x => {
     const el = document.createElement(x.h ? 'h3' : 'p');
     if (x.cls) el.className = x.cls;
-    el.textContent = x.t;
+    if (!x.cut) { el.textContent = x.t; return el; }
+    const whole = x.t.replace(CUT_RE, '').trim() === '';
+    if (whole) {   // 문단 전체가 지워진 자리
+      el.className = 'rd-cut';
+      CUT_RE.lastIndex = 0;
+      el.textContent = `— ${cutLabel(CUT_RE.exec(x.t)[1])} —`;
+      return el;
+    }
+    let last = 0;   // 문장 가운데 지워진 자리
+    for (const m of x.t.matchAll(CUT_RE)) {
+      el.append(x.t.slice(last, m.index));
+      const s = document.createElement('span');
+      s.className = 'rd-cut-in';
+      s.textContent = `〔${cutLabel(m[1])}〕`;
+      el.append(s);
+      last = m.index + m[0].length;
+    }
+    el.append(x.t.slice(last));
     return el;
   });
 }
@@ -149,7 +178,7 @@ export function setupReader(onProgress = () => {}) {
       el.style.columnWidth = `${w}px`;
       el.style.columnGap = `${GAP}px`;
     }
-    const key = `${bookKey}|${w.toFixed(1)}|${h.toFixed(1)}|${SIZES[size]}`;
+    const key = `2|${bookKey}|${w.toFixed(1)}|${h.toFixed(1)}|${SIZES[size]}`;
     const saved = loadPageCache()[key];
     if (Array.isArray(saved) && saved.length === chunks.length) {
       counts = saved;
