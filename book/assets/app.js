@@ -341,7 +341,18 @@ function postUnit() {
   return clamp(Math.min(window.innerWidth * 0.6, window.innerHeight * 0.3), 190, 320) / 100;
 }
 
+// 탭으로 쓸 때는 팝업이 열리며 생기는 파란 포커스 테두리를 숨기고, 키보드로 쓸 때만 보여 줘요
+function trackInput() {
+  const root = document.documentElement;
+  root.classList.add('is-pointer');
+  addEventListener('pointerdown', () => root.classList.add('is-pointer'), true);
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab' || e.key.startsWith('Arrow')) root.classList.remove('is-pointer');
+  }, true);
+}
+
 async function main() {
+  trackInput();
   const shelvesEl = document.getElementById('shelves');
   const countEl = document.getElementById('count');
   const [books, weeks] = await Promise.all([

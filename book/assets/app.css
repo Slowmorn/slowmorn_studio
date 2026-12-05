@@ -20,6 +20,9 @@
 html, body { margin: 0; }
 /* 빠르게 두 번 눌러도 화면이 확대되지 않게 (두 손가락 확대는 그대로) */
 html { touch-action: manipulation; }
+/* 탭으로 열 때 팝업·닫기 버튼에 생기는 포커스 테두리 숨김 (키보드로 쓸 땐 그대로) */
+html.is-pointer :focus { outline: none; }
+dialog:focus, .rd-viewport:focus { outline: none; }
 
 body {
   min-height: 100dvh;
