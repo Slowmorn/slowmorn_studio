@@ -243,6 +243,8 @@ img { -webkit-user-drag: none; }
 .lay-side .lt-text { right: 26%; }
 .lay-side .lt-lang { right: auto; left: 8%; bottom: 4%; }
 .lay-side .lt-mark { right: auto; left: 8%; top: 7%; }
+.lay-bottom .lt-mark { top: auto; bottom: calc(16% + var(--u) * 1.85); }
+.pat-frame .lt-mark { top: calc(12% + var(--u) * 1.85); right: 11%; }
 
 /* 오른쪽 아래: 언어 */
 .lt-lang {
@@ -259,7 +261,8 @@ img { -webkit-user-drag: none; }
   display: none;
   position: absolute;
   z-index: 3;
-  right: 6%; top: 24%;
+  /* 나라 이름 줄(글자 높이 13u × .9)의 가운데에 맞춤: (11.7u − 8u) / 2 */
+  right: 6%; top: calc(7% + var(--u) * 1.85);
   width: calc(var(--u) * 8);
   aspect-ratio: 1;
   border-radius: 50%;
