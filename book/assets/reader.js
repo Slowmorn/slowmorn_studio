@@ -60,6 +60,8 @@ function chunksOf(data) {
   const cut = () => { if (cur.length) { out.push(cur); cur = []; n = 0; } };
   if (data.trans) {   // 번역본: 맨 앞에 번역자·출처·라이선스
     cur.push({ cls: 'rd-src', t: `한국어 번역 · ${data.trans.by} · ${data.trans.source} · ${data.trans.license}` });
+  } else if (data.via) {   // 원문 대신 외국어 번역본만 실은 책 (예: 베르테르 영어판)
+    cur.push({ cls: 'rd-src', t: data.via.note });
   }
   if (data.sections.some(sec => sec.p.some(hasCut))) {
     cur.push({ cls: 'rd-src', t: '일제강점기 검열로 지워져 전해지지 않는 부분은 회색으로 표시했어요.' });
@@ -296,6 +298,7 @@ export function setupReader(onProgress = () => {}) {
     $('rd-title').textContent = book.title;
     $('rd-kicker').textContent = data.trans
       ? `${book.author} · 한국어 번역`
+      : data.via ? `${book.author} · ${data.via.label}`
       : `${book.author} · 원문${data.lang !== 'ko' ? ` (${data.lang === 'de' ? 'Deutsch' : 'English'})` : ''}`;
     flow.lang = data.lang || 'ko';
   }
