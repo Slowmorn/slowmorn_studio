@@ -5,7 +5,7 @@
 
 import { setupReader, loadProgress } from './reader.js?v=20261206g';
 import { keepBook, getAllKept, removeKept } from './keep.js?v=4';
-import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=8';
+import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=9';
 
 const SEED = 20261129;
 const DATA_V = '20261205a';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게

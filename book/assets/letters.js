@@ -61,9 +61,9 @@ export function envelope(book, look, no, kind, tilt) {
     <span class="lt-shade" aria-hidden="true"></span>`;
   const code = book.orig?.lang || 'ko';
   b.querySelector('.lt-word').textContent = WORD[book.country] || 'KOREA';
-  b.querySelector('.lt-meta').textContent = [book.form, book.yearLabel || book.year].filter(Boolean).join(' · ');
+  b.querySelector('.lt-meta').textContent = book.form || '';   // 글 종류만 (연도는 탑승권에서)
   b.querySelector('.lt-q').textContent = book.quote || book.line || '';
-  b.querySelector('.lt-lang').textContent = LANG[code] || code;
+  b.querySelector('.lt-lang').textContent = (LANG[code] || code) + (book.trans && code !== 'ko' ? ' · 한국어' : '');   // 번역본이 있으면 두 언어 모두
   return b;
 }
 
