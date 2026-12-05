@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=20261206m">
+<link rel="stylesheet" href="assets/app.css?v=20261206q">
 </head>
 <body>
 
@@ -142,6 +142,10 @@
       </button>
     </form>
     <div class="rd-tools">
+      <div class="rd-lang" id="rd-lang" role="group" aria-label="읽을 언어" hidden>
+        <button type="button" data-v="orig" aria-pressed="true">원문</button>
+        <button type="button" data-v="ko" aria-pressed="false">한국어</button>
+      </div>
       <button type="button" class="rd-fs" id="rd-smaller" aria-label="글씨 작게">가<span>−</span></button>
       <button type="button" class="rd-fs" id="rd-bigger" aria-label="글씨 크게">가<span>+</span></button>
     </div>
@@ -164,6 +168,6 @@
 
 <noscript><p class="noscript">책장을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="assets/app.js?v=20261206m" type="module"></script>
+<script src="assets/app.js?v=20261206q" type="module"></script>
 </body>
 </html>

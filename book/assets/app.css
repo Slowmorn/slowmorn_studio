@@ -1188,7 +1188,31 @@ dialog.reader::backdrop { background: #0b0c12; }
 }
 .rd-back { gap: 2px; padding: 0 8px 0 4px; font-size: 15px; }
 .rd-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); }
-.rd-tools { display: flex; gap: 2px; }
+.rd-tools { display: flex; align-items: center; gap: 2px; }
+/* 원문 / 한국어 (번역본이 있는 책만) */
+.rd-lang {
+  display: flex;
+  margin-right: 6px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(10, 12, 20, .38);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.rd-lang[hidden] { display: none; }
+.rd-lang button {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(242, 239, 232, .75);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rd-lang button[aria-pressed="true"] { background: #f2efe8; color: #1f1d24; }
 .rd-fs { justify-content: center; gap: 1px; width: 44px; padding: 0; font-size: 17px; }
 #rd-smaller { font-size: 14px; }
 .rd-fs span { font-size: 13px; }
@@ -1269,6 +1293,7 @@ dialog.reader::backdrop { background: #0b0c12; }
 }
 .rd-flow h3:not(:first-child) { margin-top: 1.6em; }
 .rd-flow p { margin: 0 0 1em; text-indent: 1em; orphans: 2; widows: 2; }
+.rd-flow .rd-src { margin-bottom: 1.6em; text-indent: 0; font-size: .78em; color: rgba(31, 29, 36, .55); }
 .rd-flow .rd-end { margin-top: 2em; text-indent: 0; text-align: center; font-size: .85em; color: rgba(31, 29, 36, .5); }
 .rd-page {
   margin: 0;

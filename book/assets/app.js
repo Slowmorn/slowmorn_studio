@@ -3,8 +3,8 @@
 // 카드에는 큰 나라 이름, 글 종류, 언어, 책 속 구절만. 제목과 표지 그림은 쓰지 않아요.
 // 하루에 꺼내 볼 수 있는 책은 3권. 가운데 카드를 누르면 탑승권이 열려요.
 
-import { setupReader, loadProgress } from './reader.js?v=20261206f';
-import { keepBook, getAllKept, removeKept } from './keep.js?v=3';
+import { setupReader, loadProgress } from './reader.js?v=20261206g';
+import { keepBook, getAllKept, removeKept } from './keep.js?v=4';
 import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=8';
 
 const SEED = 20261129;
@@ -199,7 +199,7 @@ function setupSheet(onClose, openReader) {
     $('ps-quote').textContent = book.quote || book.line;
     $('tk-flight').textContent = flightNo(book, now);
     $('tk-out').textContent = md(now);
-    $('ps-lang').textContent = lang === 'ko' ? '한국어' : LANG[lang];
+    $('ps-lang').textContent = lang === 'ko' ? '한국어' : book.trans ? `${LANG[lang]} · 한국어` : LANG[lang];
     $('ps-seat').textContent = `${pad((button?._shelfNo ?? 0) + 1)}${'ABCDEF'[book.id.length % 6]}`;
     let h = 0;
     for (const ch of book.id + dayKey(now)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;

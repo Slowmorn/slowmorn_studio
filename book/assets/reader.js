@@ -1,7 +1,7 @@
 // 원문 리더: 책장을 넘기듯 한 쪽씩 보여 주고, 글씨 크기를 바꿀 수 있어요.
 // 쪽 나누기는 CSS 다단(column)으로 하고, 한 단 너비만큼 옆으로 밀어서 넘겨요.
 
-import { getKept, keepBook } from './keep.js?v=3';
+import { getKept, keepBook, keepTrans } from './keep.js?v=4';
 
 const FS_KEY = 'slowmorn-library:font';
 const PROGRESS_KEY = 'slowmorn-library:progress';   // { 책id: { r: 읽은 비율(0~1), p: 쪽, n: 전체 쪽 } }
@@ -13,6 +13,17 @@ export function loadProgress() {
 }
 function saveProgress(all) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(all)); } catch { /* 저장이 안 돼도 읽기는 그대로 */ }
+}
+// 번역본이 있는 책: 마지막으로 고른 쪽(원문/한국어)을 책마다 기억
+const LANG_KEY = 'slowmorn-library:lang';
+function loadLangs() {
+  try { return JSON.parse(localStorage.getItem(LANG_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function saveLang(id, v) {
+  const all = loadLangs();
+  all[id] = v;
+  try { localStorage.setItem(LANG_KEY, JSON.stringify(all)); } catch { /* 저장이 안 돼도 읽기는 그대로 */ }
 }
 const SIZES = [15, 16, 17, 19, 21, 23];
 const DEFAULT_SIZE = 2;
@@ -157,42 +168,82 @@ export function setupReader(onProgress = () => {}) {
         flow.appendChild(p);
       }
     }
+    if (data.trans) {   // 번역본: 맨 앞에 번역자·출처·라이선스
+      const src = document.createElement('p');
+      src.className = 'rd-src';
+      src.textContent = `한국어 번역 · ${data.trans.by} · ${data.trans.source} · ${data.trans.license}`;
+      flow.prepend(src);
+    }
     const end = document.createElement('p');
     end.className = 'rd-end';
     end.textContent = '— 끝 —';
     flow.appendChild(end);
     $('rd-title').textContent = book.title;
-    $('rd-kicker').textContent = `${book.author} · 원문${data.lang !== 'ko' ? ` (${data.lang === 'de' ? 'Deutsch' : 'English'})` : ''}`;
+    $('rd-kicker').textContent = data.trans
+      ? `${book.author} · 한국어 번역`
+      : `${book.author} · 원문${data.lang !== 'ko' ? ` (${data.lang === 'de' ? 'Deutsch' : 'English'})` : ''}`;
     flow.lang = data.lang || 'ko';
   }
 
-  // 읽기 시작/이어 읽기: 저장된 위치가 있으면 그 쪽부터
-  return async function open(book) {
-    // 먼저 이 기기에 보관한 원문, 없으면 사이트에서 받아 와서 보관
-    let data = cache.get(book.id) || (await getKept(book.id))?.text;
+  // 원문 또는 번역본 받아 오기: 이 기기에 보관한 것 → 사이트
+  async function load(book, v) {
+    const key = v === 'ko' ? `${book.id}-ko` : book.id;
+    if (cache.has(key)) return cache.get(key);
+    const kept = await getKept(book.id);
+    let data = v === 'ko' ? kept?.trans : kept?.text;
     if (!data) {
-      try {
-        data = await fetch(`assets/texts/${book.id}.json`).then(r => {
-          if (!r.ok) throw new Error(r.status);
-          return r.json();
-        });
-      } catch {
-        alert('원문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
-        return;
-      }
+      data = await fetch(`assets/texts/${key}.json`).then(r => {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
     }
-    cache.set(book.id, data);
-    keepBook(book, data);   // 읽기 시작한 책만 이 기기에 보관
+    if (v === 'ko') data = { ...data, trans: book.trans || data.trans || { by: '', source: '', license: '' } };
+    cache.set(key, data);
+    return data;
+  }
+
+  const langBox = $('rd-lang');
+  let openBook = null;
+  async function showVersion(book, v, keepPlace) {
+    let data;
+    try { data = await load(book, v); }
+    catch {
+      if (v === 'ko') return showVersion(book, 'orig', keepPlace);   // 번역본을 못 받으면 원문으로
+      alert('원문을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      return false;
+    }
+    if (v === 'ko') keepBook(book).then(() => keepTrans(book.id, data));
+    else keepBook(book, data);   // 읽기 시작한 책만 이 기기에 보관
+    for (const b of langBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
+    const r = keepPlace && pages > 1 ? page / (pages - 1) : null;
     current = null;
     fill(book, data);
     applySize();
-    dlg.dataset.scene = pickScene();
-    dlg.showModal();
+    if (!dlg.open) {
+      dlg.dataset.scene = pickScene();
+      dlg.showModal();
+    }
     measure();
     const saved = loadProgress()[book.id];
-    page = saved ? Math.round(saved.r * (pages - 1)) : 0;
+    const ratio = r ?? saved?.r ?? 0;
+    page = Math.round(ratio * (pages - 1));
     current = book.id;
     show(false);
-    viewport.focus({ preventScroll: true });
+    return true;
+  }
+
+  langBox.addEventListener('click', e => {
+    const b = e.target.closest('button[data-v]');
+    if (!b || !openBook || b.getAttribute('aria-pressed') === 'true') return;
+    saveLang(openBook.id, b.dataset.v);
+    showVersion(openBook, b.dataset.v, true);
+  });
+
+  // 읽기 시작/이어 읽기: 저장된 위치가 있으면 그 쪽부터
+  return async function open(book) {
+    openBook = book;
+    langBox.hidden = !book.trans;
+    const v = book.trans && loadLangs()[book.id] === 'ko' ? 'ko' : 'orig';
+    if (await showVersion(book, v, false)) viewport.focus({ preventScroll: true });
   };
 }

@@ -55,3 +55,9 @@ export async function keepBook(book, text = null, takenAt = Date.now()) {
     await put({ ...now, cover: now?.cover || cover, text: now?.text || got });
   }
 }
+
+// 번역본을 열었을 때: 이미 보관된 책이면 번역본도 함께 보관 (원문을 연 적 없으면 정보만 먼저)
+export async function keepTrans(id, trans) {
+  const old = await getKept(id);
+  if (old && !old.trans) await put({ ...old, trans });
+}
