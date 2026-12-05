@@ -8,7 +8,7 @@ import { keepBook, getAllKept, removeKept } from './keep.js?v=4';
 import { envelope, setStamped, setupLetters, KINDS } from './letters.js?v=8';
 
 const SEED = 20261129;
-const DATA_V = '20261204i';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
+const DATA_V = '20261205a';   // 책 목록이 바뀌면 함께 올려서 캐시를 새로 받게
 const STORE_KEY = 'slowmorn-library:read';
 const TODAY_KEY = 'slowmorn-library:today';
 const WEEKLY = 20;   // 이번 주 놓이는 카드(책)
@@ -355,8 +355,8 @@ async function main() {
   const [books, weeks] = await Promise.all([
     // 올라간 책만 담긴 목록이라 주마다 바뀌어요: 주가 바뀌면 새로 받게
     fetch(`assets/books.json?v=${DATA_V}-${dayKey(weekStart())}`).then(r => r.json()),
-    // 주가 바뀌면 새로 받도록 이번 주 월요일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
-    fetch(`assets/weeks.json?v=${dayKey(weekStart())}`).then(r => (r.ok ? r.json() : null)).then(d => d?.weeks).catch(() => null),
+    // 목록이 바뀌거나 주가 바뀌면 새로 받도록 DATA_V와 이번 주 월요일을 붙여요. 없거나 깨져도 책장은 날짜로 섞어서 보여 줘요
+    fetch(`assets/weeks.json?v=${DATA_V}-${dayKey(weekStart())}`).then(r => (r.ok ? r.json() : null)).then(d => d?.weeks).catch(() => null),
   ]);
 
   const shown = pickWeek(books, weeks);
