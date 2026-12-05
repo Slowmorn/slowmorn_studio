@@ -1,5 +1,8 @@
 // 원문 리더: 책장을 넘기듯 한 쪽씩 보여 주고, 글씨 크기를 바꿀 수 있어요.
 // 쪽 나누기는 CSS 다단(column)으로 하고, 한 단 너비만큼 옆으로 밀어서 넘겨요.
+// 긴 책은 장 경계에서 2~3만 자쯤씩 덩어리로 나눠, 화면에는 지금 읽는 덩어리만 그려요
+// (책 전체를 한 띠로 그리면 수백 쪽짜리 띠를 밀 때마다 다시 그리느라 넘기기가 몇 초씩 걸려요).
+// 쪽수는 처음 열 때 보이지 않는 곳에서 덩어리마다 한 번씩 재서 정확히 맞추고, 크기별로 저장해 둬요.
 
 import { getKept, keepBook, keepTrans } from './keep.js?v=4';
 
@@ -25,6 +28,52 @@ function saveLang(id, v) {
   all[id] = v;
   try { localStorage.setItem(LANG_KEY, JSON.stringify(all)); } catch { /* 저장이 안 돼도 읽기는 그대로 */ }
 }
+// 덩어리마다 잰 쪽수: { "책키|너비|높이|글씨": [쪽수, …] } (최근 것만 몇 개)
+const PAGES_KEY = 'slowmorn-library:pages';
+function loadPageCache() {
+  try { return JSON.parse(localStorage.getItem(PAGES_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function savePageCache(key, counts) {
+  const all = loadPageCache();
+  delete all[key];
+  all[key] = counts;
+  const keys = Object.keys(all);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 24))) delete all[k];
+  try { localStorage.setItem(PAGES_KEY, JSON.stringify(all)); } catch { /* 저장이 안 되면 다음에 다시 재요 */ }
+}
+
+// 책을 덩어리로: 장(section)이 끝날 때 CHUNK 자를 넘었으면 끊고, 한 장이 너무 길면 문단 사이에서 끊어요
+const CHUNK = 28000;
+function chunksOf(data) {
+  const out = [];
+  let cur = [], n = 0;
+  const cut = () => { if (cur.length) { out.push(cur); cur = []; n = 0; } };
+  if (data.trans) {   // 번역본: 맨 앞에 번역자·출처·라이선스
+    cur.push({ cls: 'rd-src', t: `한국어 번역 · ${data.trans.by} · ${data.trans.source} · ${data.trans.license}` });
+  }
+  for (const sec of data.sections) {
+    if (n >= CHUNK) cut();
+    if (sec.h) cur.push({ h: true, t: sec.h });
+    for (const t of sec.p) {
+      if (n >= CHUNK * 1.4) cut();   // 아주 긴 장은 중간에서도
+      cur.push({ t });
+      n += t.length;
+    }
+  }
+  cur.push({ cls: 'rd-end', t: '— 끝 —' });
+  cut();
+  return out;
+}
+function nodesOf(chunk) {
+  return chunk.map(x => {
+    const el = document.createElement(x.h ? 'h3' : 'p');
+    if (x.cls) el.className = x.cls;
+    el.textContent = x.t;
+    return el;
+  });
+}
+
 const SIZES = [15, 16, 17, 19, 21, 23];
 const DEFAULT_SIZE = 2;
 const GAP = 48;
@@ -58,40 +107,87 @@ export function setupReader(onProgress = () => {}) {
 
   let size = loadSize();
   let current = null;
-  let page = 0;
-  let pages = 1;
+  let page = 0;          // 책 전체에서 몇 번째 쪽 (0부터)
+  let pages = 1;         // 책 전체 쪽수
   let step = 0;
   const cache = new Map();
+  let chunks = [];       // 덩어리들
+  let counts = [1];      // 덩어리마다 쪽수
+  let starts = [0];      // 덩어리마다 첫 쪽 번호
+  let shown = -1;        // 지금 화면에 그린 덩어리
+  let bookKey = '';
+
+  // 쪽수 재는 곳: 화면에 안 보이게, 리더 글과 같은 크기·글꼴로
+  const ruler = document.createElement('div');
+  ruler.className = 'rd-flow';
+  ruler.setAttribute('aria-hidden', 'true');
+  ruler.style.cssText = 'position:absolute;inset:0;visibility:hidden;pointer-events:none;transition:none;';
+  viewport.appendChild(ruler);
 
   function applySize() {
     flow.style.setProperty('--rd-fs', `${SIZES[size]}px`);
+    ruler.style.setProperty('--rd-fs', `${SIZES[size]}px`);
     smaller.disabled = size === 0;
     bigger.disabled = size === SIZES.length - 1;
+  }
+
+  // 덩어리 하나가 몇 쪽인지: 맨 끝에 붙인 표시가 몇 번째 단에 놓이는지로 셈
+  function countPages(el, w, scale) {
+    const mark = document.createElement('span');
+    el.appendChild(mark);
+    const left = (mark.getBoundingClientRect().left - el.getBoundingClientRect().left) / scale;
+    mark.remove();
+    return Math.max(1, Math.floor((left + 1) / step) + 1);
   }
 
   function measure() {
     // 소수점 너비(예: 277.5px) 그대로: 반올림하면 쪽마다 조금씩 밀려 뒤쪽에서 글이 잘려 보여요 (열리는 동안 크기 애니메이션의 영향도 받지 않게)
     const w = parseFloat(getComputedStyle(viewport).width) || viewport.clientWidth;
+    const h = parseFloat(getComputedStyle(viewport).height) || viewport.clientHeight;
     step = w + GAP;
-    flow.style.columnWidth = `${w}px`;
-    flow.style.columnGap = `${GAP}px`;
-    const end = flow.querySelector('.rd-end');
-    const prevTransform = flow.style.transform;
-    flow.style.transition = 'none';
-    flow.style.transform = 'none';
-    const fr = flow.getBoundingClientRect();
-    const scale = fr.width / (parseFloat(getComputedStyle(flow).width) || fr.width) || 1;   // 열리는 애니메이션 중이면 화면 크기를 되돌려 계산
-    const left = (end.getBoundingClientRect().left - fr.left) / scale;
-    flow.style.transform = prevTransform;
-    void flow.offsetWidth;
-    flow.style.transition = '';
-    pages = Math.max(1, Math.floor((left + 1) / step) + 1);
+    for (const el of [flow, ruler]) {
+      el.style.columnWidth = `${w}px`;
+      el.style.columnGap = `${GAP}px`;
+    }
+    const key = `${bookKey}|${w.toFixed(1)}|${h.toFixed(1)}|${SIZES[size]}`;
+    const saved = loadPageCache()[key];
+    if (Array.isArray(saved) && saved.length === chunks.length) {
+      counts = saved;
+    } else {
+      const rr = ruler.getBoundingClientRect();
+      const scale = rr.width / (parseFloat(getComputedStyle(ruler).width) || rr.width) || 1;   // 열리는 애니메이션 중이면 화면 크기를 되돌려 계산
+      ruler.lang = flow.lang;
+      counts = chunks.map(c => {
+        ruler.replaceChildren(...nodesOf(c));
+        return countPages(ruler, w, scale);
+      });
+      ruler.replaceChildren();
+      savePageCache(key, counts);
+    }
+    starts = [];
+    let n = 0;
+    for (const c of counts) { starts.push(n); n += c; }
+    pages = Math.max(1, n);
+    shown = -1;   // 크기가 바뀌었으니 다시 그려요
+  }
+
+  // 책 전체 쪽 번호 → 몇 번째 덩어리의 몇 쪽
+  function locate(g) {
+    let c = 0;
+    while (c < counts.length - 1 && g >= starts[c + 1]) c++;
+    return [c, g - starts[c]];
   }
 
   function show(animate = true) {
     page = Math.max(0, Math.min(pages - 1, page));
+    const [c, local] = locate(page);
+    if (c !== shown) {   // 다른 덩어리로 넘어가면 그 덩어리를 그려서 바로 그 쪽을 보여 줘요
+      flow.replaceChildren(...nodesOf(chunks[c]));
+      shown = c;
+      animate = false;
+    }
     if (!animate) flow.style.transition = 'none';
-    flow.style.transform = `translateX(${-page * step}px)`;
+    flow.style.transform = `translateX(${-local * step}px)`;
     if (!animate) { void flow.offsetWidth; flow.style.transition = ''; }
     pageLabel.textContent = `${page + 1} / ${pages}`;
     if (current) {
@@ -154,30 +250,11 @@ export function setupReader(onProgress = () => {}) {
     rt = setTimeout(repaginate, 120);
   });
 
-  function fill(book, data) {
+  function fill(book, data, key) {
+    chunks = chunksOf(data);
+    bookKey = key;
+    shown = -1;
     flow.replaceChildren();
-    for (const sec of data.sections) {
-      if (sec.h) {
-        const h = document.createElement('h3');
-        h.textContent = sec.h;
-        flow.appendChild(h);
-      }
-      for (const t of sec.p) {
-        const p = document.createElement('p');
-        p.textContent = t;
-        flow.appendChild(p);
-      }
-    }
-    if (data.trans) {   // 번역본: 맨 앞에 번역자·출처·라이선스
-      const src = document.createElement('p');
-      src.className = 'rd-src';
-      src.textContent = `한국어 번역 · ${data.trans.by} · ${data.trans.source} · ${data.trans.license}`;
-      flow.prepend(src);
-    }
-    const end = document.createElement('p');
-    end.className = 'rd-end';
-    end.textContent = '— 끝 —';
-    flow.appendChild(end);
     $('rd-title').textContent = book.title;
     $('rd-kicker').textContent = data.trans
       ? `${book.author} · 한국어 번역`
@@ -217,7 +294,7 @@ export function setupReader(onProgress = () => {}) {
     for (const b of langBox.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === v));
     const r = keepPlace && pages > 1 ? page / (pages - 1) : null;
     current = null;
-    fill(book, data);
+    fill(book, data, `${v === 'ko' ? `${book.id}-ko` : book.id}:${data.chars || ''}`);
     applySize();
     if (!dlg.open) {
       dlg.dataset.scene = pickScene();
