@@ -1,36 +1,28 @@
 /* ============================================================
-   slowmorn — home: 5분만 더
-   A morning lock screen. A big clock, and each service waiting as
-   an alarm for a big moment ahead, in frosted glass over the clock.
-   One control: "5분만 더". Each snooze (home.js) moves the clock on
-   five minutes and steps <html data-stage> 0→5, letting the light in.
+   slowmorn — home: 바다가 보이는 카페
+   A café window onto a morning sea. Sky, cloud, sea and the window
+   frame are drawn here; the counter, the clay objects and the wind
+   chime are three.js (home.js), which also sets --horizon and
+   --wall-top (px, the counter's top edge) so the painted sea meets
+   the 3D counter, and places one button over each object.
+   Without WebGL (no .is-3d on <html>) the services read as cards.
    ============================================================ */
-
-@property --sky  { syntax: '<color>'; inherits: true; initial-value: #232946; }
-@property --glow { syntax: '<color>'; inherits: true; initial-value: #4A3F6B; }
-@property --fg   { syntax: '<color>'; inherits: true; initial-value: #F6F1E7; }
 
 :root {
   --paper:     #F7F6F3;
-  --ink:       #2B2925;
-  --ink-soft:  #5E5A53;
-  --ink-light: #F6F1E7;
+  --ink:       #26303A;
+  --ink-soft:  #5E6670;
+  --cream:     #FFF8EE;
+  --coral:     #EE8463;
+  --teal:      #3E9E92;
+  --butter:    #F3C65A;
 
   --sans:  'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --serif: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
 
   --gutter: clamp(20px, 5vw, 64px);
   --ease: cubic-bezier(.2, .7, .2, 1);
-
-  /* the light, one step per snooze */
-  --sky: #232946; --glow: #4A3F6B; --fg: #F6F1E7;
-  transition: --sky 1.4s ease, --glow 1.4s ease, --fg .8s ease;
 }
-:root[data-stage="1"] { --sky: #2E2F5E; --glow: #6A4E7E; }
-:root[data-stage="2"] { --sky: #46406F; --glow: #B0708A; }
-:root[data-stage="3"] { --sky: #8C7CA8; --glow: #F0A78B; --fg: #2B2925; }
-:root[data-stage="4"] { --sky: #C9D3E8; --glow: #F6CF8E; --fg: #2B2925; }
-:root[data-stage="5"] { --sky: #DCE7EE; --glow: #FBE6B0; --fg: #2B2925; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -60,11 +52,20 @@ button:focus-visible {
   border-radius: 8px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip {
   position: absolute;
   left: 12px;
   top: -60px;
-  z-index: 20;
+  z-index: 30;
   padding: 10px 16px;
   border-radius: 6px;
   background: var(--paper);
@@ -77,12 +78,12 @@ button:focus-visible {
 .top {
   position: absolute;
   inset: 0 0 auto 0;
-  z-index: 10;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: clamp(18px, 3vh, 26px) var(--gutter);
-  color: var(--fg);
+  color: var(--cream);
 }
 .mark {
   font-weight: 700;
@@ -90,140 +91,319 @@ button:focus-visible {
   letter-spacing: -0.03em;
 }
 .top-nav { display: flex; gap: clamp(18px, 2.4vw, 28px); font-size: 15px; }
-.top-nav a { opacity: .8; transition: opacity .2s var(--ease); }
+.top-nav a { opacity: .85; transition: opacity .2s var(--ease); }
 .top-nav a:hover { opacity: 1; }
 
-/* ---------- the lock screen ---------- */
-.lock {
+/* ============================================================
+   The scene
+   ============================================================ */
+.scene {
+  --horizon: 56svh;
+  --wall-top: 76svh;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(68px, 10svh, 92px) var(--gutter) clamp(28px, 5svh, 48px);
   overflow: hidden;
-  color: var(--fg);
-  text-align: center;
+  background: #8E7E6E;
+}
+
+/* ---------- sky ---------- */
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--horizon);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #3F7F8C 0%, #6FA3AA 38%, #B9CFC6 68%, #F3D6B6 92%, #F8DDB9 100%);
+}
+.sun {
+  position: absolute;
+  left: 22%;
+  bottom: -9vmin;
+  translate: -50% 0;
+  width: 26vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF6DF 0 30%, rgba(255, 228, 180, .55) 45%, rgba(255, 214, 170, 0) 70%);
+}
+.cloud {
+  position: absolute;
+  bottom: -2px;
+  left: 72%;
+  height: calc(100% - 64px);
+  max-height: 150vw;
+  aspect-ratio: 600 / 760;
+  transform: translateX(-50%);
+}
+.birds {
+  position: absolute;
+  left: 18%;
+  top: 22%;
+  width: clamp(54px, 7vw, 96px);
+  fill: none;
+  stroke: rgba(38, 48, 58, .55);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* ---------- sea ---------- */
+.sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--horizon);
+  bottom: 0;
+  background: linear-gradient(to bottom, #1F6F78 0%, #2A8D8C 40%, #45B0A4 100%);
+}
+.sea::before {
+  /* the horizon line, a touch brighter */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: rgba(255, 240, 220, .55);
+}
+.glint {
+  position: absolute;
+  left: 22%;
+  top: 0;
+  width: 26vmin;
+  height: 100%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, rgba(255, 238, 205, .55) 0 2px, transparent 2px 11px);
+          mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 100%);
+  opacity: .6;
+}
+.swell {
+  position: absolute;
+  inset: 8px 0 0 0;
   background:
-    radial-gradient(120% 70% at 50% 112%, var(--glow), transparent 68%),
-    var(--sky);
+    repeating-linear-gradient(176deg, transparent 0 18px, rgba(255, 255, 255, .12) 18px 19px, transparent 19px 34px),
+    repeating-linear-gradient(184deg, transparent 0 26px, rgba(10, 60, 70, .14) 26px 28px, transparent 28px 46px);
+  background-size: 220px 100%, 300px 100%;
+  animation: drift 26s linear infinite;
+}
+@keyframes drift { to { background-position: 220px 0, -300px 0; } }
+
+
+/* ---------- the café window: a wooden beam above, posts at the sides ---------- */
+.window-frame {
+  --beam: clamp(58px, 9.5svh, 92px);
+  --post: clamp(12px, 2.6vw, 34px);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--beam) var(--post) 0;
+}
+.window-frame::before {
+  /* the wood itself: beam + posts, with grain and a shadowed inner edge */
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--beam)) calc(-1 * var(--post)) 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(60, 34, 18, .14) 0 2px, transparent 2px 23px, rgba(255, 220, 180, .06) 23px 25px, transparent 25px 41px),
+    linear-gradient(#9A6644, #7E4F33);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% var(--beam) no-repeat,
+    linear-gradient(#000 0 0) left / var(--post) 100% no-repeat,
+    linear-gradient(#000 0 0) right / var(--post) 100% no-repeat;
+          mask:
+    linear-gradient(#000 0 0) top / 100% var(--beam) no-repeat,
+    linear-gradient(#000 0 0) left / var(--post) 100% no-repeat,
+    linear-gradient(#000 0 0) right / var(--post) 100% no-repeat;
+}
+.window-frame::after {
+  /* the glass: a faint sheen and the frame's shadow on it */
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 14px 22px -10px rgba(40, 20, 10, .45), inset 10px 0 18px -10px rgba(40, 20, 10, .35), inset -10px 0 18px -10px rgba(40, 20, 10, .35);
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .10) 38%, transparent 46%, transparent 62%, rgba(255, 255, 255, .06) 66%, transparent 70%);
 }
 
-.clock { order: 1; }
-.date {
-  font-size: clamp(15px, 1.3vw, 18px);
-  font-weight: 600;
-  opacity: .78;
-}
-.time {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: min(30vw, 36svh, 380px);
-  line-height: .86;
-  letter-spacing: -0.055em;
-  font-variant-numeric: tabular-nums;
-}
-.time.is-ticking { animation: tick .7s var(--ease); }
-@keyframes tick {
-  from { opacity: .2; transform: translateY(.08em); filter: blur(6px); }
-}
-
-/* alarms float over the bottom of the clock, in glass */
-.alarms {
-  order: 2;
-  position: relative;
+/* ---------- the 3D counter and things ---------- */
+.stage {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  display: grid;
-  gap: 8px;
-  width: min(100%, 440px);
-  margin-top: calc(min(30vw, 36svh, 380px) * -0.2);
-  list-style: none;
-  text-align: left;
+  width: 100%;
+  height: 100%;
+  display: none;
 }
-.alarm a {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding: 13px 16px 14px 13px;
-  border-radius: 22px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, .68);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-          backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 12px 30px -18px rgba(20, 18, 40, .55);
-  transition: transform .3s var(--ease), background .3s var(--ease);
-}
-.alarm a:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .84); }
-.alarm a:active { transform: scale(.985); }
-.alarm a:focus-visible { outline-color: var(--fg); }
+.is-3d .stage { display: block; }
 
-.app {
-  grid-row: 1 / span 3;
-  align-self: start;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+/* ---------- words: in the sky without 3D, painted on the wall with it ---------- */
+.words {
+  position: relative;
+  z-index: 5;
+  width: min(100% - 2 * var(--gutter), 34em);
+  margin-inline: auto;
+  padding-top: clamp(84px, 13svh, 128px);
+  text-align: center;
+  color: var(--cream);
+  text-shadow: 0 1px 18px rgba(30, 70, 80, .35);
 }
-.from {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-soft);
+.is-3d .words {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--wall-top) + clamp(40px, 7svh, 72px));
+  padding: 0;
+  transform: translateX(-50%);
+  color: #FBEEDC;
+  text-shadow: 0 1px 0 rgba(60, 30, 15, .35);
 }
-.when { font-weight: 500; font-variant-numeric: tabular-nums; }
-.what {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
-}
-.say {
-  font-size: 15px;
-  line-height: 1.45;
-  color: #45413A;
-}
-
-.title {
-  order: 3;
-  margin-top: clamp(22px, 4svh, 40px);
+h1 {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(22px, 2.2vw, 30px);
-  letter-spacing: -0.03em;
-  line-height: 1.3;
+  font-size: clamp(30px, 4vw, 54px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
   text-wrap: balance;
 }
-
-.snooze-row {
-  order: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(14px, 2.4svh, 22px);
+.lede {
+  margin: 12px auto 0;
+  max-width: 22em;
+  font-size: clamp(15px, 1.2vw, 18px);
+  opacity: .92;
+  text-wrap: pretty;
 }
-.snooze {
-  min-width: min(300px, 80vw);
-  padding: 16px 32px;
-  border-radius: 999px;
-  background: var(--fg);
-  color: var(--sky);
-  font-size: 17px;
+.hint {
+  display: none;
+  margin-top: 14px;
+  font-size: 14px;
+  opacity: .8;
+}
+.is-3d .hint { display: block; }
+.hint-tap { display: none; }
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-tap { display: inline; }
+}
+
+/* ---------- things: cards (fallback) / hotspots over the 3D (.is-3d) ---------- */
+.things {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  width: min(100% - 2 * var(--gutter), 1100px);
+  margin: clamp(120px, 30svh, 260px) auto 48px;
+  list-style: none;
+}
+.spot { display: none; }
+
+.card {
+  padding: 18px 20px 16px;
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 1px 0 #fff inset, 0 22px 44px -22px rgba(20, 40, 50, .55);
+}
+.card-for { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.card-name {
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  box-shadow: 0 14px 30px -16px rgba(10, 10, 30, .6);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+.card-say { margin-top: 6px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.card-go {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 700;
   transition: transform .2s var(--ease);
 }
-.snooze:hover { transform: translateY(-1px); }
-.snooze:active { transform: scale(.96); }
-.hush {
-  min-height: 1.6em;
-  font-size: 15px;
-  opacity: .8;
+.card-go:hover { transform: translateY(-1px); }
+.card-keep {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(38, 48, 58, .25);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* the name that lights up in turn over each object */
+.tag { display: none; }
+.is-3d .tag {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 18px -10px rgba(20, 40, 50, .6);
+  opacity: 0;
+  translate: -50% 6px;
+  transition: opacity .35s var(--ease), translate .35s var(--ease);
+}
+.is-3d .thing.is-hint .tag { opacity: 1; translate: -50% 0; }
+.is-3d .thing.is-open .tag { opacity: 0; }
+
+/* with the 3D counter: hotspots over each object, one card at a time */
+.is-3d .scene { height: 100svh; min-height: 560px; }
+.is-3d .things {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  margin: 0;
+  pointer-events: none;
+}
+.is-3d .thing {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 80%);
+  width: var(--w, 120px);
+  height: var(--h, 120px);
+  transform: translate(-50%, -50%);
+}
+.is-3d .spot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.is-3d .spot:focus-visible { outline: 2px dashed var(--cream); outline-offset: 2px; }
+
+.is-3d .card {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: min(300px, calc(100vw - 2 * var(--gutter)));
+  translate: calc(-50% + var(--nudge, 0px)) 0;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(.96);
+  transform-origin: 50% 100%;
+  transition: opacity .22s var(--ease), transform .3s var(--ease), visibility 0s .3s;
+}
+.is-3d .thing.is-open { z-index: 2; }
+.is-3d .thing.is-open .card {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .22s var(--ease), transform .3s var(--ease);
 }
 
 /* ---------- about + foot ---------- */
@@ -261,28 +441,19 @@ button:focus-visible {
 .foot a:hover { color: var(--ink); }
 .foot small { margin-left: auto; font-size: 13px; }
 
-/* ---------- wide screens: the alarms lie two by two ---------- */
-@media (min-width: 960px) {
-  .alarms {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    width: min(100%, 880px);
-  }
-}
-
 @media (max-width: 720px) {
   .about { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  .time { font-size: 33vw; }
-  .alarms { margin-top: -2vw; }
   .foot small { margin-left: 0; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { transition: none; }
-  .time.is-ticking { animation: none; }
-  .alarm a, .snooze { transition: none; }
-  .alarm a:hover, .snooze:hover { transform: none; }
+  .swell { animation: none; }
+  .is-3d .card { transition: none; }
 }
+
+/* the chime hangs from the top: its tag and card open downward */
+.is-3d .thing-chime .card { bottom: auto; top: calc(100% + 10px); transform-origin: 50% 0; }
+.is-3d .thing-chime .tag { bottom: auto; top: calc(100% + 4px); }
