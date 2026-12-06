@@ -191,7 +191,9 @@ h2 {
   box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 18px 40px -22px rgba(20, 18, 40, .55);
 }
 .window img { width: 100%; height: auto; }
-.window-wide { width: min(100%, 520px); }
+.window video { display: block; width: 100%; height: auto; }
+/* a screen recording from the service itself, recorded at phone size */
+.window-screen { width: min(100%, 380px); }
 
 .keep {
   display: inline-flex;
@@ -380,7 +382,8 @@ h2 {
   aspect-ratio: 9 / 10;
 }
 .is-walking .window img { width: 100%; height: 100%; object-fit: cover; }
-.is-walking .window-wide { aspect-ratio: 900 / 380; height: min(26vh, 240px); }
+.is-walking .window video { width: 100%; height: 100%; object-fit: cover; }
+.is-walking .window-screen { aspect-ratio: var(--shape, 1124 / 1412); height: min(46vh, 400px); }
 
 .is-walking .dish {
   position: absolute;

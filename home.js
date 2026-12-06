@@ -143,6 +143,25 @@
     track.querySelectorAll('.window, .keep').forEach((el) => el.classList.add('is-in'));
   }
 
+  // screen recordings play only while on screen, and not at all with
+  // reduced motion (the poster, a still from the recording, stays up)
+  const recordings = [...track.querySelectorAll('video.clip')];
+  if (recordings.length && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting && !still.matches) {
+          v.preload = 'auto';
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    recordings.forEach((v) => watch.observe(v));
+    still.addEventListener('change', () => { if (still.matches) recordings.forEach((v) => v.pause()); });
+  }
+
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', measure);
   wide.addEventListener('change', measure);
