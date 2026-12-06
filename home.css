@@ -1,27 +1,27 @@
 /* ============================================================
-   slowmorn — home: 인생이라는 긴 아침
-   A life read as one morning. The path is the horizon; each stop is
-   an hour of light. Default layout is a vertical walk (no script,
-   narrow screens, reduced motion). With .is-walking on <html>
-   (home.js, wide screens) the frame sticks and the path slides
-   sideways while the sky warms and the sun climbs.
+   slowmorn — home: 하루를 차리는 아침처럼
+   Making breakfast, one step per big moment. Each stop pairs a service
+   with a step (coffee, toast, eggs, a book) and its dish cooks as
+   the stop arrives: --p goes 0 → 1 (home.js; 1 without script or with
+   reduced motion). The path is the counter edge. Default layout is a
+   vertical walk; with .is-walking (wide screens) the frame sticks and
+   the counter slides sideways; with .is-flowing (narrow screens) the
+   colour behind follows the scene.
    ============================================================ */
 
 :root {
-  /* the hours */
-  --dawn:        #1D2540;
-  --first-light: #3E3A6E;
-  --sunrise:     #E9A58C;
-  --morning:     #F3D28E;
-  --late:        #CFE2EA;
-  --next:        #EEF2EC;
+  /* one colour per step: dark roast, oat, toast, yolk, shelf green, milk */
+  --dawn:        #3A2A22;
+  --first-light: #EADFCB;
+  --sunrise:     #EBC193;
+  --morning:     #F6D47E;
+  --late:        #CFE2D6;
+  --next:        #F6F0E6;
 
   --paper:       #F7F6F3;
   --ink:         #2B2925;
   --ink-soft:    #5E5A53;
   --ink-light:   #F6F1E7;
-  --ink-light-soft: #C9C4D8;
-  --sun:         #FFCB6B;
 
   --sans:  'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --serif: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
@@ -91,12 +91,6 @@ a:focus-visible {
 .top-nav a:hover { opacity: 1; }
 
 /* ---------- type ---------- */
-.hour {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  opacity: .72;
-}
 h1, h2 {
   font-family: var(--serif);
   font-weight: 700;
@@ -115,8 +109,8 @@ h2 {
   font-size: clamp(30px, 3.6vw, 52px);
   line-height: 1.18;
 }
-.words p:not(.hour),
-.scene-next p:not(.hour) {
+.words p,
+.scene-next p {
   max-width: 24em;
   margin-top: 16px;
   font-size: clamp(16px, 1.2vw, 18px);
@@ -143,8 +137,7 @@ h2 {
 }
 /* the pill takes the stop's ink as its fill, the sky as its label */
 .stop .try { background: var(--ink); color: var(--paper); }
-.stop-dawn .try,
-.stop-first-light .try { background: var(--ink-light); color: var(--first-light); }
+.stop-dawn .try { background: var(--ink-light); color: var(--dawn); }
 .try:hover { transform: translateY(-2px); }
 .scene > .try { justify-self: start; }
 
@@ -181,7 +174,7 @@ h2 {
 .stop-next::before { bottom: auto; height: clamp(100px, 14.4vh, 146px); }
 
 .stop-dawn        { background: var(--dawn);        color: var(--ink-light); }
-.stop-first-light { background: var(--first-light); color: var(--ink-light); }
+.stop-first-light { background: var(--first-light); }
 .stop-sunrise     { background: var(--sunrise); }
 .stop-morning     { background: var(--morning); }
 .stop-late        { background: var(--late); }
@@ -217,8 +210,62 @@ h2 {
 .cue-wide { display: none; }
 
 .frame > .sky,
-.frame > .sun,
 .frame > .horizon { display: none; }
+
+/* ---------- the dishes: each cooks as its stop arrives (--p 0 → 1) ---------- */
+/* the cooking follows the scroll; --p defaults to 1, so no script or
+   reduced motion shows every dish done */
+.stop { --p: 1; }
+.dish { width: clamp(150px, 40vw, 200px); margin-bottom: 18px; }
+.dish svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dish svg * { transform-box: fill-box; transform-origin: 50% 50%; }
+/* drawn-in transforms (transform="…") keep plain SVG geometry */
+.dish svg [transform] { transform-box: view-box; transform-origin: 0 0; }
+
+/* steam shows once the dish is done, and keeps curling up on its own */
+.dish .steam { opacity: clamp(0, calc(var(--p) * 4 - 3), 1); }
+.dish .steam path { transform-origin: 50% 100%; animation: steam 2.4s ease-in-out infinite; }
+.dish .steam path:nth-child(2) { animation-delay: -.8s; }
+.dish .steam path:nth-child(3) { animation-delay: -1.6s; }
+@keyframes steam {
+  0%   { transform: translateY(6px) scaleX(1); opacity: 0; }
+  35%  { opacity: .85; }
+  100% { transform: translateY(-12px) scaleX(-1); opacity: 0; }
+}
+
+/* coffee: the kettle tips in, the water runs with the scroll, the mug fills */
+.dish-coffee .kettle { transform-box: view-box; transform-origin: 56px 24px; transform: rotate(calc((1 - clamp(0, var(--p) * 4, 1)) * -25deg)); }
+.dish-coffee .stream {
+  stroke-dasharray: 6 8;
+  stroke-dashoffset: calc(var(--p) * -168px);
+  opacity: clamp(0, calc(var(--p) * 5 - 1), 1);
+}
+/* drops fall from the dripper all the way down; the coffee drawn over
+   them hides whatever is below its surface, so they always land on it */
+.dish-coffee .drip {
+  stroke-dasharray: 4 10;
+  stroke-dashoffset: calc(var(--p) * -168px);
+  opacity: clamp(0, calc(var(--p) * 4 - 1.2), 1);
+}
+.dish-coffee .coffee { transform: translateY(calc(58px - clamp(0, var(--p) * 1.25 - .25, 1) * 46px)); }
+
+/* toast: the lever goes down, then both slices pop, one after the other */
+.dish-toaster .lever { transform: translateY(calc(clamp(0, var(--p) * 3, 1) * 22px - clamp(0, var(--p) * 2 - 1, 1) * 22px)); }
+.dish-toaster .toast-1 { transform: translateY(calc(32px - clamp(0, var(--p) * 2.2 - 1, 1) * 32px)); }
+.dish-toaster .toast-2 { transform: translateY(calc(32px - clamp(0, var(--p) * 2.2 - 1.2, 1) * 32px)); }
+
+/* eggs: the whites spread, then the yolks set */
+.dish-pan .egg-1 .white { transform: scale(calc(.2 + clamp(0, var(--p) * 1.6, 1) * .8)); }
+.dish-pan .egg-2 .white { transform: scale(calc(.2 + clamp(0, var(--p) * 1.6 - .3, 1) * .8)); }
+.dish-pan .egg-1 .yolk { transform: scale(clamp(0, calc(var(--p) * 2.4 - .7), 1)); }
+.dish-pan .egg-2 .yolk { transform: scale(clamp(0, calc(var(--p) * 2.4 - 1), 1)); }
+
+/* one book comes up off the shelf */
+.dish-shelf .pick { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * -30px)) rotate(calc(clamp(0, var(--p) * 2 - 1, 1) * -9deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dish .steam path { animation: none; opacity: .8; }
+}
 
 /* ---------- about + foot ---------- */
 .about,
@@ -264,14 +311,13 @@ h2 {
 }
 
 .is-walking .frame > .sky,
-.is-walking .frame > .sun,
 .is-walking .frame > .horizon { display: block; position: absolute; }
 
 .is-walking .sky {
   inset: 0;
   background: var(--sky, var(--dawn));
 }
-/* the ground below the horizon hides the sun until it rises */
+/* the counter the dishes stand on */
 .is-walking .horizon {
   left: 0;
   right: 0;
@@ -280,16 +326,6 @@ h2 {
   z-index: 1;
   background: var(--ground, #151B30);
   border-top: 2px dashed var(--line, rgba(246, 241, 231, .4));
-}
-.is-walking .sun {
-  z-index: 0;
-  left: 74%;
-  top: var(--horizon);
-  width: clamp(90px, 13vmin, 150px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--sun);
-  transform: translate(-50%, calc(-50% - var(--rise, 0px)));
 }
 
 .is-walking .track {
@@ -302,7 +338,7 @@ h2 {
 
 .is-walking .stop {
   flex: none;
-  width: min(80vw, 1120px);
+  width: min(96vw, 1320px);
   height: 100%;
   padding: 0 var(--gutter);
   background: none;
@@ -311,7 +347,7 @@ h2 {
 .is-walking .stop-dawn { width: 100vw; }
 /* room after each scene so a window never reads as the next stop's */
 .is-walking .stop:not(.stop-dawn):not(.stop-next) { padding-right: clamp(96px, 14vw, 220px); }
-.is-walking .stop-next { width: min(70vw, 860px); }
+.is-walking .stop-next { width: min(86vw, 1080px); }
 
 /* station on the horizon */
 .is-walking .stop::before { display: none; }
@@ -340,11 +376,25 @@ h2 {
 
 .is-walking .window {
   width: auto;
-  height: min(40vh, 400px);
+  height: min(36vh, 340px);
   aspect-ratio: 9 / 10;
 }
 .is-walking .window img { width: 100%; height: 100%; object-fit: cover; }
 .is-walking .window-wide { aspect-ratio: 900 / 380; height: min(26vh, 240px); }
+
+.is-walking .dish {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--gutter) + 24px);
+  bottom: calc(100% - var(--horizon) - 4px);
+  width: clamp(150px, 15vw, 210px);
+  margin: 0;
+}
+.is-walking .stop:not(.stop-dawn) .scene { grid-template-columns: minmax(0, 26em) auto; justify-content: start; }
+.is-walking .stop:not(.stop-dawn) .scene { left: calc(var(--gutter) + clamp(150px, 15vw, 210px) + 48px);
+}
+.is-walking .stop-next .dish { width: clamp(170px, 16vw, 220px);
+}
 
 .is-walking .keep {
   position: absolute;
@@ -357,8 +407,8 @@ h2 {
 .is-walking .cue-narrow { display: none; }
 
 /* stops paint their own ink; the frame's ink follows the sky */
-.is-walking .stop-dawn,
-.is-walking .stop-first-light { color: var(--ink-light); }
+.is-walking .stop-dawn { color: var(--ink-light); }
+.is-walking .stop-first-light,
 .is-walking .stop-sunrise,
 .is-walking .stop-morning,
 .is-walking .stop-late,
@@ -366,27 +416,15 @@ h2 {
 
 /* ============================================================
    Flowing down (narrow screens, set by home.js)
-   A fixed sky behind the stops blends from scene to scene and the sun
-   climbs from the bottom right.
+   A fixed colour behind the stops blends from scene to scene.
    clip-path keeps the fixed layers inside the journey.
    ============================================================ */
 .is-flowing .journey { position: relative; clip-path: inset(0); }
 .is-flowing .frame { color: var(--frame-ink, var(--ink-light)); }
 
-.is-flowing .frame > .sky,
-.is-flowing .frame > .sun { display: block; position: fixed; z-index: -1; }
+.is-flowing .frame > .sky { display: block; position: fixed; z-index: -1; }
+.is-flowing .frame > .sky { position: fixed; z-index: -1; }
 .is-flowing .sky { inset: 0; background: var(--sky, var(--dawn)); }
-.is-flowing .sun {
-  right: -6vw;
-  bottom: 0;
-  width: 46vw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--sun);
-  opacity: .9;
-  /* --carry: once the walk ends, the sun leaves with the last scene */
-  transform: translateY(calc(70% - var(--rise, 0px) * .55 - var(--carry, 0px)));
-}
 .is-flowing .stop { background: none; color: inherit; }
 .is-flowing .stop .try { background: var(--frame-ink, var(--ink-light)); color: var(--sky, var(--dawn)); }
 .is-flowing .keep { border-color: currentColor; }

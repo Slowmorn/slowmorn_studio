@@ -1,12 +1,11 @@
-// slowmorn — home: walk the long morning sideways on wide screens.
-// Vertical scroll is mapped 1:1 onto the track's horizontal travel, so
-// the page keeps its native scrollbar, keyboard and find-in-page. The
-// sky colour, the ground and the sun's height follow whichever stop
-// sits at the centre of the screen.
-// Narrow screens keep the vertical walk but flow too (.is-flowing):
-// a fixed sky blends from scene to scene, the sun climbs, and each
-// picture rises in as it arrives.
-// Reduced motion keeps the plain vertical walk from home.css.
+// slowmorn — home: make breakfast along the counter.
+// Wide screens: vertical scroll is mapped 1:1 onto the track's
+// horizontal travel, so the page keeps its native scrollbar, keyboard
+// and find-in-page. Narrow screens keep the vertical walk (.is-flowing).
+// Either way the colour behind blends between the two stops around the
+// middle of the screen, and each stop gets --p (0 → 1) as it arrives,
+// which cooks its dish in home.css. Reduced motion keeps everything
+// still and fully cooked.
 
 (() => {
   const root = document.documentElement;
@@ -45,6 +44,7 @@
         paint();
       } else {
         frame.removeAttribute('style');
+        stops.forEach((s) => s.style.removeProperty('--p'));
         document.querySelector('.top').style.color = '';
       }
       return;
@@ -55,15 +55,29 @@
     paint();
   }
 
-  function setSky(i, t, progress, H) {
+  // how far each dish has cooked: it waits until the dish is well onto
+  // the screen (its centre past 78% of the way across, or down), and is
+  // done once that centre reaches 38%, so the whole move happens in view
+  const dishes = stops.map((s) => s.querySelector('.dish'));
+  function cook(axis) {
+    const size = axis === 'x' ? innerWidth : innerHeight;
+    stops.forEach((s, i) => {
+      const d = dishes[i];
+      if (!d) return;
+      const r = d.getBoundingClientRect();
+      const c = axis === 'x' ? r.left + r.width / 2 : r.top + r.height / 2;
+      const p = Math.min(1, Math.max(0, (size * 0.78 - c) / (size * 0.4)));
+      s.style.setProperty('--p', p.toFixed(3));
+    });
+  }
+
+  function setSky(i, t) {
     const sky = mix(skies[i], skies[i + 1], t);
     const light = inks[t < 0.5 ? i : i + 1] === 'light';
     frame.style.setProperty('--sky', rgb(sky));
     frame.style.setProperty('--ground', rgb(sky, light ? 0.72 : 0.9));
     frame.style.setProperty('--line', light ? 'rgba(246, 241, 231, .42)' : 'rgba(43, 41, 37, .3)');
     frame.style.setProperty('--frame-ink', light ? 'var(--ink-light)' : 'var(--ink)');
-    // the sun starts just under the horizon and climbs most of the sky
-    frame.style.setProperty('--rise', `${Math.round((progress * 0.62 - 0.04) * H)}px`);
     return light;
   }
 
@@ -74,10 +88,8 @@
     let i = 0;
     while (i < tops.length - 2 && c > tops[i + 1]) i++;
     const t = Math.min(1, Math.max(0, (c - tops[i]) / (tops[i + 1] - tops[i] || 1)));
-    const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - innerHeight)));
-    const light = setSky(i, t, progress, innerHeight);
-    // past the end, carry the sun up with the page instead of clipping it
-    frame.style.setProperty('--carry', `${Math.max(0, Math.round(innerHeight - rect.bottom))}px`);
+    const light = setSky(i, t);
+    cook('y');
     // the header rides the first screen only; match it while it shows
     document.querySelector('.top').style.color = light ? '' : 'var(--ink)';
   }
@@ -98,7 +110,8 @@
     const span = centres[i + 1] - centres[i] || 1;
     const t = Math.min(1, Math.max(0, (c - centres[i]) / span));
 
-    const light = setSky(i, t, travel ? x / travel : 0, innerHeight);
+    const light = setSky(i, t);
+    cook('x');
     document.querySelector('.top').style.color = light ? '' : 'var(--ink)';
   }
 
