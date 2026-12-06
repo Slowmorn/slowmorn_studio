@@ -1,47 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Slowmorn Studio</title>
+<title>슬로우모닝: 큰일 앞에서도, 5분만 더</title>
 <link rel="canonical" href="https://slowmorn.com/" />
-<meta name="description" content="Slowmorn Studio — an independent studio making apps and web services, slowly and on purpose." />
-<meta property="og:title" content="Slowmorn Studio" />
-<meta property="og:description" content="An independent studio making apps and web services, slowly and on purpose." />
+<meta name="description" content="결혼 준비 예산표, 부부가 함께 해 보는 육아 시뮬레이터, 수납함 3D 미리 넣어 보기, 2주마다 바뀌는 클래식 서가. 처음 겪는 장면을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남기는 슬로우모닝이에요." />
+<meta property="og:title" content="슬로우모닝" />
+<meta property="og:description" content="큰일 앞에서도, 5분만 더. 처음 겪는 일을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남겨요." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://slowmorn.com/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="theme-color" content="#232946" />
 <meta name="naver-site-verification" content="2e56a8a7f726897e182b0f68eb3095f3017fa489" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/slowmorn-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/slowmorn-192.png" />
 <link rel="apple-touch-icon" href="assets/slowmorn-180.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" />
 <link rel="stylesheet" href="home.css" />
 </head>
 <body>
 
-<div class="ambient" aria-hidden="true"><span></span><span></span></div>
+<a class="skip" href="#journey">본문으로 건너뛰기</a>
 
-<main class="page">
+<header class="top">
+  <a class="mark" href="./" aria-label="슬로우모닝 홈" translate="no">slowmorn</a>
+  <nav class="top-nav" aria-label="주요 메뉴">
+    <a href="#about">소개</a>
+    <a href="mailto:hello@slowmorn.com">문의</a>
+  </nav>
+</header>
 
-  <div class="bar rise">
-    <span>Est. 2026</span>
-  </div>
+<main>
 
-  <div class="center">
-    <h1 class="rise d2">slowmorn studio</h1>
-    <ul class="works rise d3">
-      <li><a href="benedi.html">benedi</a></li>
-      <li><a href="errorspace.html">errorspace</a></li>
-      <li><a href="budget/">budget list</a></li>
-      <li><a href="fit/">select box</a></li>
-    </ul>
-  </div>
+  <!--
+    5분만 더. The home is a morning lock screen: a big clock, and each
+    service waiting as an alarm for a big moment ahead. The one control
+    is "5분만 더": every snooze moves the clock five minutes on and lets
+    a little more light into the sky (home.js). Each alarm carries
+    data-object, the thing to keep later: see assets/catalog.json.
+  -->
+  <section class="lock" id="journey" aria-labelledby="title">
 
-  <footer class="foot rise d3">
-    <span>© 2026 Slowmorn</span>
-    <a class="glass" href="mailto:hello@slowmorn.com">Contact</a>
-  </footer>
+    <div class="clock" aria-hidden="true">
+      <p class="date" data-date>12월 6일 일요일</p>
+      <p class="time" data-time>7:00</p>
+    </div>
+
+    <h1 id="title" class="title">큰일 앞에서도, 5분만 더.</h1>
+
+    <ol class="alarms" aria-label="미리 해 보는 서비스">
+      <li class="alarm" data-object="budget-notebook" data-status="preparing">
+        <a href="budget/">
+          <img class="app" src="budget/favicon.svg" width="40" height="40" alt="" />
+          <span class="from"><span translate="no">버짓리스트</span><span class="when">D-180</span></span>
+          <span class="what">결혼식까지 180일</span>
+          <span class="say">예산부터 미리 짜 볼까요?</span>
+        </a>
+      </li>
+      <li class="alarm" data-object="rehearsal-cards" data-status="preparing">
+        <a href="child/">
+          <img class="app" src="child/favicon.svg" width="40" height="40" alt="" />
+          <span class="from"><span translate="no">패밀리리허설</span><span class="when">8주</span></span>
+          <span class="what">아기가 오기 전에</span>
+          <span class="say">산후조리원, 둘이 미리 정해 봐요.</span>
+        </a>
+      </li>
+      <li class="alarm" data-object="measure-tape" data-status="preparing">
+        <a href="fit/">
+          <img class="app" src="fit/favicon.svg" width="40" height="40" alt="" />
+          <span class="from"><span translate="no">셀렉트박스</span><span class="when">이사 전</span></span>
+          <span class="what">수납함 사기 전에</span>
+          <span class="say">내 수납장에 3D로 먼저 넣어 봐요.</span>
+        </a>
+      </li>
+      <li class="alarm" data-object="book-cards" data-status="preparing">
+        <a href="book/">
+          <img class="app" src="book/assets/icons/icon-192.png" width="40" height="40" alt="" />
+          <span class="from"><span translate="no">The Classics</span><span class="when">오늘</span></span>
+          <span class="what">오늘 읽을 세 권</span>
+          <span class="say">표지의 첫 문장만 보고 골라요.</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="snooze-row">
+      <button class="snooze" type="button" data-snooze>5분만 더</button>
+      <p class="hush" data-hush aria-live="polite">처음 겪는 일은 화면에서 먼저 해 봐요.</p>
+    </div>
+
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">슬로우모닝은</h2>
+    <p>큰일 앞에서 서두르지 않도록 돕는 작은 스튜디오예요. 결혼, 아기, 이사처럼 처음 겪는 일은 미리 해 보면 덜 막막하고, 직접 골라 본 것은 오래 아끼게 되니까요. 화면에서는 미리 해 보는 서비스를, 손에는 그 결정을 남길 물건을 만들어요.</p>
+  </section>
 
 </main>
+
+<footer class="foot">
+  <span class="mark" translate="no">slowmorn</span>
+  <a href="mailto:hello@slowmorn.com">hello@slowmorn.com</a>
+  <small>© 2026 Slowmorn</small>
+</footer>
+
+<script src="home.js" defer></script>
 
 </body>
 </html>
