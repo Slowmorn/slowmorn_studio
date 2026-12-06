@@ -364,6 +364,42 @@ h2 {
 .is-walking .stop-late,
 .is-walking .stop-next { color: var(--ink); }
 
+/* ============================================================
+   Flowing down (narrow screens, set by home.js)
+   A fixed sky behind the stops blends from scene to scene and the sun
+   climbs from the bottom right.
+   clip-path keeps the fixed layers inside the journey.
+   ============================================================ */
+.is-flowing .journey { position: relative; clip-path: inset(0); }
+.is-flowing .frame { color: var(--frame-ink, var(--ink-light)); }
+
+.is-flowing .frame > .sky,
+.is-flowing .frame > .sun { display: block; position: fixed; z-index: -1; }
+.is-flowing .sky { inset: 0; background: var(--sky, var(--dawn)); }
+.is-flowing .sun {
+  right: -6vw;
+  bottom: 0;
+  width: 46vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: .9;
+  /* --carry: once the walk ends, the sun leaves with the last scene */
+  transform: translateY(calc(70% - var(--rise, 0px) * .55 - var(--carry, 0px)));
+}
+.is-flowing .stop { background: none; color: inherit; }
+.is-flowing .stop .try { background: var(--frame-ink, var(--ink-light)); color: var(--sky, var(--dawn)); }
+.is-flowing .keep { border-color: currentColor; }
+
+.is-flowing .stop .window,
+.is-flowing .stop .keep {
+  opacity: 0;
+  transform: translateY(28px) scale(.97);
+  transition: opacity .7s var(--ease), transform .9s var(--ease);
+}
+.is-flowing .stop .window.is-in,
+.is-flowing .stop .keep.is-in { opacity: 1; transform: none; }
+
 /* ---------- smaller screens ---------- */
 @media (max-width: 720px) {
   .about { grid-template-columns: minmax(0, 1fr); }
