@@ -1,26 +1,33 @@
 /* ============================================================
-   slowmorn — home: 바다가 보이는 카페
-   A café window onto a morning sea. Sky, cloud, sea and the window
-   frame are drawn here; the counter, the clay objects and the wind
-   chime are three.js (home.js), which also sets --horizon and
-   --wall-top (px, the counter's top edge) so the painted sea meets
-   the 3D counter, and places one button over each object.
-   Without WebGL (no .is-3d on <html>) the services read as cards.
+   slowmorn — home: 인생이라는 긴 아침
+   A life read as one morning. The path is the horizon; each stop is
+   an hour of light. Default layout is a vertical walk (no script,
+   narrow screens, reduced motion). With .is-walking on <html>
+   (home.js, wide screens) the frame sticks and the path slides
+   sideways while the sky warms and the sun climbs.
    ============================================================ */
 
 :root {
-  --paper:     #F7F6F3;
-  --ink:       #26303A;
-  --ink-soft:  #5E6670;
-  --cream:     #FFF8EE;
-  --coral:     #EE8463;
-  --teal:      #3E9E92;
-  --butter:    #F3C65A;
+  /* the hours */
+  --dawn:        #1D2540;
+  --first-light: #3E3A6E;
+  --sunrise:     #E9A58C;
+  --morning:     #F3D28E;
+  --late:        #CFE2EA;
+  --next:        #EEF2EC;
+
+  --paper:       #F7F6F3;
+  --ink:         #2B2925;
+  --ink-soft:    #5E5A53;
+  --ink-light:   #F6F1E7;
+  --ink-light-soft: #C9C4D8;
+  --sun:         #FFCB6B;
 
   --sans:  'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --serif: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
 
   --gutter: clamp(20px, 5vw, 64px);
+  --horizon: 72%;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -43,29 +50,18 @@ body {
 
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
-button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
-  border-radius: 8px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  border-radius: 4px;
 }
 
 .skip {
   position: absolute;
   left: 12px;
   top: -60px;
-  z-index: 30;
+  z-index: 20;
   padding: 10px 16px;
   border-radius: 6px;
   background: var(--paper);
@@ -74,16 +70,16 @@ button:focus-visible {
 }
 .skip:focus-visible { top: 12px; }
 
-/* ---------- top line ---------- */
+/* ---------- top line: rides over the morning ---------- */
 .top {
   position: absolute;
   inset: 0 0 auto 0;
-  z-index: 20;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(18px, 3vh, 26px) var(--gutter);
-  color: var(--cream);
+  padding: clamp(18px, 3vh, 28px) var(--gutter);
+  color: var(--ink-light);
 }
 .mark {
   font-weight: 700;
@@ -91,320 +87,138 @@ button:focus-visible {
   letter-spacing: -0.03em;
 }
 .top-nav { display: flex; gap: clamp(18px, 2.4vw, 28px); font-size: 15px; }
-.top-nav a { opacity: .85; transition: opacity .2s var(--ease); }
+.top-nav a { opacity: .8; transition: opacity .2s var(--ease); }
 .top-nav a:hover { opacity: 1; }
 
-/* ============================================================
-   The scene
-   ============================================================ */
-.scene {
-  --horizon: 56svh;
-  --wall-top: 76svh;
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: hidden;
-  background: #8E7E6E;
+/* ---------- type ---------- */
+.hour {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  opacity: .72;
 }
-
-/* ---------- sky ---------- */
-.sky {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: var(--horizon);
-  overflow: hidden;
-  background: linear-gradient(to bottom, #3F7F8C 0%, #6FA3AA 38%, #B9CFC6 68%, #F3D6B6 92%, #F8DDB9 100%);
-}
-.sun {
-  position: absolute;
-  left: 22%;
-  bottom: -9vmin;
-  translate: -50% 0;
-  width: 26vmin;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #FFF6DF 0 30%, rgba(255, 228, 180, .55) 45%, rgba(255, 214, 170, 0) 70%);
-}
-.cloud {
-  position: absolute;
-  bottom: -2px;
-  left: 72%;
-  height: calc(100% - 64px);
-  max-height: 150vw;
-  aspect-ratio: 600 / 760;
-  transform: translateX(-50%);
-}
-.birds {
-  position: absolute;
-  left: 18%;
-  top: 22%;
-  width: clamp(54px, 7vw, 96px);
-  fill: none;
-  stroke: rgba(38, 48, 58, .55);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-/* ---------- sea ---------- */
-.sea {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--horizon);
-  bottom: 0;
-  background: linear-gradient(to bottom, #1F6F78 0%, #2A8D8C 40%, #45B0A4 100%);
-}
-.sea::before {
-  /* the horizon line, a touch brighter */
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: rgba(255, 240, 220, .55);
-}
-.glint {
-  position: absolute;
-  left: 22%;
-  top: 0;
-  width: 26vmin;
-  height: 100%;
-  transform: translateX(-50%);
-  background: repeating-linear-gradient(to bottom, rgba(255, 238, 205, .55) 0 2px, transparent 2px 11px);
-          mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 20%, transparent 100%);
-  opacity: .6;
-}
-.swell {
-  position: absolute;
-  inset: 8px 0 0 0;
-  background:
-    repeating-linear-gradient(176deg, transparent 0 18px, rgba(255, 255, 255, .12) 18px 19px, transparent 19px 34px),
-    repeating-linear-gradient(184deg, transparent 0 26px, rgba(10, 60, 70, .14) 26px 28px, transparent 28px 46px);
-  background-size: 220px 100%, 300px 100%;
-  animation: drift 26s linear infinite;
-}
-@keyframes drift { to { background-position: 220px 0, -300px 0; } }
-
-
-/* ---------- the café window: a wooden beam above, posts at the sides ---------- */
-.window-frame {
-  --beam: clamp(58px, 9.5svh, 92px);
-  --post: clamp(12px, 2.6vw, 34px);
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  border-style: solid;
-  border-color: transparent;
-  border-width: var(--beam) var(--post) 0;
-}
-.window-frame::before {
-  /* the wood itself: beam + posts, with grain and a shadowed inner edge */
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--beam)) calc(-1 * var(--post)) 0;
-  background:
-    repeating-linear-gradient(90deg, rgba(60, 34, 18, .14) 0 2px, transparent 2px 23px, rgba(255, 220, 180, .06) 23px 25px, transparent 25px 41px),
-    linear-gradient(#9A6644, #7E4F33);
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% var(--beam) no-repeat,
-    linear-gradient(#000 0 0) left / var(--post) 100% no-repeat,
-    linear-gradient(#000 0 0) right / var(--post) 100% no-repeat;
-          mask:
-    linear-gradient(#000 0 0) top / 100% var(--beam) no-repeat,
-    linear-gradient(#000 0 0) left / var(--post) 100% no-repeat,
-    linear-gradient(#000 0 0) right / var(--post) 100% no-repeat;
-}
-.window-frame::after {
-  /* the glass: a faint sheen and the frame's shadow on it */
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 14px 22px -10px rgba(40, 20, 10, .45), inset 10px 0 18px -10px rgba(40, 20, 10, .35), inset -10px 0 18px -10px rgba(40, 20, 10, .35);
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .10) 38%, transparent 46%, transparent 62%, rgba(255, 255, 255, .06) 66%, transparent 70%);
-}
-
-/* ---------- the 3D counter and things ---------- */
-.stage {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: none;
-}
-.is-3d .stage { display: block; }
-
-/* ---------- words: in the sky without 3D, painted on the wall with it ---------- */
-.words {
-  position: relative;
-  z-index: 5;
-  width: min(100% - 2 * var(--gutter), 34em);
-  margin-inline: auto;
-  padding-top: clamp(84px, 13svh, 128px);
-  text-align: center;
-  color: var(--cream);
-  text-shadow: 0 1px 18px rgba(30, 70, 80, .35);
-}
-.is-3d .words {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--wall-top) + clamp(40px, 7svh, 72px));
-  padding: 0;
-  transform: translateX(-50%);
-  color: #FBEEDC;
-  text-shadow: 0 1px 0 rgba(60, 30, 15, .35);
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 h1 {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(30px, 4vw, 54px);
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  text-wrap: balance;
+  margin-top: 14px;
+  font-size: clamp(44px, 7.4vw, 104px);
+  line-height: 1.08;
 }
-.lede {
-  margin: 12px auto 0;
-  max-width: 22em;
-  font-size: clamp(15px, 1.2vw, 18px);
-  opacity: .92;
+h2 {
+  margin-top: 10px;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.18;
+}
+.words p:not(.hour),
+.scene-next p:not(.hour) {
+  max-width: 24em;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.2vw, 18px);
   text-wrap: pretty;
 }
-.hint {
-  display: none;
-  margin-top: 14px;
-  font-size: 14px;
-  opacity: .8;
-}
-.is-3d .hint { display: block; }
-.hint-tap { display: none; }
-@media (hover: none) {
-  .hint-hover { display: none; }
-  .hint-tap { display: inline; }
+.lede {
+  max-width: 22em;
+  margin-top: 22px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  text-wrap: pretty;
 }
 
-/* ---------- things: cards (fallback) / hotspots over the 3D (.is-3d) ---------- */
-.things {
-  position: relative;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  width: min(100% - 2 * var(--gutter), 1100px);
-  margin: clamp(120px, 30svh, 260px) auto 48px;
-  list-style: none;
-}
-.spot { display: none; }
-
-.card {
-  padding: 18px 20px 16px;
-  border-radius: 20px;
-  background: var(--cream);
-  color: var(--ink);
-  box-shadow: 0 1px 0 #fff inset, 0 22px 44px -22px rgba(20, 40, 50, .55);
-}
-.card-for { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
-.card-name {
-  margin-top: 2px;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
-}
-.card-say { margin-top: 6px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
-.card-go {
+.try {
   display: inline-flex;
-  margin-top: 14px;
-  padding: 9px 18px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 12px 22px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--cream);
-  font-size: 15px;
-  font-weight: 700;
-  transition: transform .2s var(--ease);
+  background: currentColor;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform .25s var(--ease);
 }
-.card-go:hover { transform: translateY(-1px); }
-.card-keep {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(38, 48, 58, .25);
-  font-size: 13px;
-  color: var(--ink-soft);
-}
+/* the pill takes the stop's ink as its fill, the sky as its label */
+.stop .try { background: var(--ink); color: var(--paper); }
+.stop-dawn .try,
+.stop-first-light .try { background: var(--ink-light); color: var(--first-light); }
+.try:hover { transform: translateY(-2px); }
+.scene > .try { justify-self: start; }
 
-/* the name that lights up in turn over each object */
-.tag { display: none; }
-.is-3d .tag {
-  display: block;
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 4px);
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--cream);
+/* ---------- the stops (vertical walk, the default) ---------- */
+.track { list-style: none; }
+
+.stop {
+  position: relative;
+  padding: clamp(96px, 14vh, 140px) var(--gutter) clamp(64px, 10vh, 96px);
+  padding-left: calc(var(--gutter) + 28px);
   color: var(--ink);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 8px 18px -10px rgba(20, 40, 50, .6);
-  opacity: 0;
-  translate: -50% 6px;
-  transition: opacity .35s var(--ease), translate .35s var(--ease);
 }
-.is-3d .thing.is-hint .tag { opacity: 1; translate: -50% 0; }
-.is-3d .thing.is-open .tag { opacity: 0; }
-
-/* with the 3D counter: hotspots over each object, one card at a time */
-.is-3d .scene { height: 100svh; min-height: 560px; }
-.is-3d .things {
+/* the path, drawn down the left edge on narrow screens */
+.stop::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  display: block;
-  width: auto;
-  margin: 0;
-  pointer-events: none;
+  left: calc(var(--gutter) + 5px);
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed currentColor;
+  opacity: .28;
 }
-.is-3d .thing {
+.stop::after {
+  content: "";
   position: absolute;
-  left: var(--x, 50%);
-  top: var(--y, 80%);
-  width: var(--w, 120px);
-  height: var(--h, 120px);
-  transform: translate(-50%, -50%);
-}
-.is-3d .spot {
-  display: block;
-  width: 100%;
-  height: 100%;
+  left: var(--gutter);
+  top: clamp(100px, 14.4vh, 146px);
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  pointer-events: auto;
+  background: currentColor;
 }
-.is-3d .spot:focus-visible { outline: 2px dashed var(--cream); outline-offset: 2px; }
+.stop-dawn::before { top: clamp(100px, 14.4vh, 146px); }
+.stop-next::before { bottom: auto; height: clamp(100px, 14.4vh, 146px); }
 
-.is-3d .card {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 10px);
-  width: min(300px, calc(100vw - 2 * var(--gutter)));
-  translate: calc(-50% + var(--nudge, 0px)) 0;
-  pointer-events: auto;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px) scale(.96);
-  transform-origin: 50% 100%;
-  transition: opacity .22s var(--ease), transform .3s var(--ease), visibility 0s .3s;
+.stop-dawn        { background: var(--dawn);        color: var(--ink-light); }
+.stop-first-light { background: var(--first-light); color: var(--ink-light); }
+.stop-sunrise     { background: var(--sunrise); }
+.stop-morning     { background: var(--morning); }
+.stop-late        { background: var(--late); }
+.stop-next        { background: var(--next); }
+
+.scene { display: grid; gap: 28px; }
+.scene-intro { padding-bottom: 8vh; }
+
+.window {
+  width: min(100%, 420px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 18px 40px -22px rgba(20, 18, 40, .55);
 }
-.is-3d .thing.is-open { z-index: 2; }
-.is-3d .thing.is-open .card {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity .22s var(--ease), transform .3s var(--ease);
+.window img { width: 100%; height: auto; }
+.window-wide { width: min(100%, 520px); }
+
+.keep {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 28px;
+  padding: 10px 16px;
+  border: 1.5px dashed currentColor;
+  border-radius: 8px;
+  font-size: 14px;
 }
+.keep-label { font-weight: 700; }
+.keep-state { opacity: .75; }
+
+.cue { margin-top: 40px; font-size: 15px; opacity: .7; }
+.cue-wide { display: none; }
+
+.frame > .sky,
+.frame > .sun,
+.frame > .horizon { display: none; }
 
 /* ---------- about + foot ---------- */
 .about,
@@ -418,13 +232,7 @@ h1 {
   gap: 12px clamp(24px, 5vw, 80px);
   padding-block: clamp(56px, 10vh, 112px);
 }
-.about h2 {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: clamp(26px, 2.6vw, 34px);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-}
+.about h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); }
 .about p { max-width: 34em; text-wrap: pretty; }
 
 .foot {
@@ -441,6 +249,122 @@ h1 {
 .foot a:hover { color: var(--ink); }
 .foot small { margin-left: auto; font-size: 13px; }
 
+/* ============================================================
+   Walking sideways (wide screens, set by home.js)
+   ============================================================ */
+.is-walking .journey { position: relative; }
+
+.is-walking .frame {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--frame-ink, var(--ink-light));
+}
+
+.is-walking .frame > .sky,
+.is-walking .frame > .sun,
+.is-walking .frame > .horizon { display: block; position: absolute; }
+
+.is-walking .sky {
+  inset: 0;
+  background: var(--sky, var(--dawn));
+}
+/* the ground below the horizon hides the sun until it rises */
+.is-walking .horizon {
+  left: 0;
+  right: 0;
+  top: var(--horizon);
+  bottom: 0;
+  z-index: 1;
+  background: var(--ground, #151B30);
+  border-top: 2px dashed var(--line, rgba(246, 241, 231, .4));
+}
+.is-walking .sun {
+  z-index: 0;
+  left: 74%;
+  top: var(--horizon);
+  width: clamp(90px, 13vmin, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  transform: translate(-50%, calc(-50% - var(--rise, 0px)));
+}
+
+.is-walking .track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.is-walking .stop {
+  flex: none;
+  width: min(80vw, 1120px);
+  height: 100%;
+  padding: 0 var(--gutter);
+  background: none;
+  color: inherit;
+}
+.is-walking .stop-dawn { width: 100vw; }
+/* room after each scene so a window never reads as the next stop's */
+.is-walking .stop:not(.stop-dawn):not(.stop-next) { padding-right: clamp(96px, 14vw, 220px); }
+.is-walking .stop-next { width: min(70vw, 860px); }
+
+/* station on the horizon */
+.is-walking .stop::before { display: none; }
+.is-walking .stop::after {
+  left: var(--gutter);
+  top: var(--horizon);
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+}
+
+.is-walking .scene {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(100% - var(--horizon) + clamp(28px, 5vh, 56px));
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+}
+.is-walking .scene-intro,
+.is-walking .scene-next { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0; }
+/* the opening line hangs from the top so it clears the header */
+.is-walking .scene-intro { bottom: auto; top: clamp(120px, 20vh, 180px); }
+.is-walking .stop:not(.stop-dawn):not(.stop-next) .scene { right: clamp(96px, 14vw, 220px); }
+
+.is-walking .window {
+  width: auto;
+  height: min(40vh, 400px);
+  aspect-ratio: 9 / 10;
+}
+.is-walking .window img { width: 100%; height: 100%; object-fit: cover; }
+.is-walking .window-wide { aspect-ratio: 900 / 380; height: min(26vh, 240px); }
+
+.is-walking .keep {
+  position: absolute;
+  left: calc(var(--gutter) + 32px);
+  top: calc(var(--horizon) + 28px);
+  margin: 0;
+}
+
+.is-walking .cue-wide { display: inline; }
+.is-walking .cue-narrow { display: none; }
+
+/* stops paint their own ink; the frame's ink follows the sky */
+.is-walking .stop-dawn,
+.is-walking .stop-first-light { color: var(--ink-light); }
+.is-walking .stop-sunrise,
+.is-walking .stop-morning,
+.is-walking .stop-late,
+.is-walking .stop-next { color: var(--ink); }
+
+/* ---------- smaller screens ---------- */
 @media (max-width: 720px) {
   .about { grid-template-columns: minmax(0, 1fr); }
 }
@@ -450,10 +374,6 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swell { animation: none; }
-  .is-3d .card { transition: none; }
+  .try { transition: none; }
+  .try:hover { transform: none; }
 }
-
-/* the chime hangs from the top: its tag and card open downward */
-.is-3d .thing-chime .card { bottom: auto; top: calc(100% + 10px); transform-origin: 50% 0; }
-.is-3d .thing-chime .tag { bottom: auto; top: calc(100% + 4px); }
