@@ -1,0 +1,628 @@
+{
+  "layer": {
+    "id": "issues",
+    "label": "Big debates",
+    "label_ko": "나라별 쟁점",
+    "color": "#B79CFF"
+  },
+  "updated": "2026-12-08",
+  "note": "Ongoing national debates. Not tied to one week: every week file loads this list, and items stay until the debate is settled. Update 'updated' and the points when something moves.",
+  "stories": [
+    {
+      "id": "issue_kr_prosecution",
+      "layer": "issues",
+      "place": "Seoul, South Korea",
+      "lat": 37.5,
+      "lon": 127.03,
+      "zoom": 5,
+      "countries": [
+        "410"
+      ],
+      "flags": [
+        "kr"
+      ],
+      "thumbQuery": "scales of justice",
+      "dates": "Ongoing · since Oct 2026",
+      "short": "Life after the prosecution service",
+      "headline": "Korea abolished its prosecution service. Who investigates now?",
+      "points": [
+        "On Oct 2 the 78-year-old Prosecution Service was split in two: a Public Prosecution Office under the Justice Ministry that only charges cases, and a Serious Crimes Investigation Agency under the Interior Ministry.",
+        "Still unsettled: how much prosecutors may investigate on their own, and who checks cases the new agency might bury.",
+        "Critics warn of lost expertise in financial crime and of political influence over the agency's head."
+      ],
+      "context": "Supporters call it the end of an all-powerful prosecution; opponents say cases are already falling through the gaps.",
+      "sources": [
+        {
+          "name": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/southkorea/law-crime/20261015/prosecution-overhaul-raises-fears-of-drug-probe-gaps"
+        },
+        {
+          "name": "Asia Economy",
+          "url": "https://www.asiae.co.kr/en/article/2025092617152647115"
+        }
+      ],
+      "ko": {
+        "place": "서울, 대한민국",
+        "short": "검찰청 폐지, 그 이후",
+        "headline": "검찰청이 사라졌다, 수사는 이제 누가 하나",
+        "points": [
+          "10월 2일 78년 된 검찰청이 폐지되고, 기소만 맡는 공소청(법무부)과 중대범죄수사청(행정안전부)으로 나뉘었다.",
+          "검사의 보완수사권 범위, 수사기관이 덮은 사건을 누가 들여다볼지는 아직 정해지지 않았다.",
+          "금융범죄 수사 역량이 약해지고, 수사청장 인선에 정치가 개입할 수 있다는 우려가 나온다."
+        ],
+        "context": "찬성 측은 '무소불위 검찰'의 종식이라 하고, 반대 측은 벌써 사건이 공백에 빠지고 있다고 본다.",
+        "dates": "진행 중 · 2026년 10월부터"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_kr_prosecution.jpg",
+        "user": "WilliamCho",
+        "page": "https://pixabay.com/photos/justice-statue-lady-justice-2060093/"
+      }
+    },
+    {
+      "id": "issue_kr_nuclear",
+      "layer": "issues",
+      "place": "Gyeongju, South Korea",
+      "lat": 35.84,
+      "lon": 129.21,
+      "zoom": 5,
+      "countries": [
+        "410"
+      ],
+      "flags": [
+        "kr"
+      ],
+      "thumbQuery": "nuclear power plant cooling",
+      "dates": "Ongoing · citizens' panel Dec 11–13",
+      "short": "How much nuclear power?",
+      "headline": "300 citizens will help decide nuclear power's place in Korea's grid",
+      "points": [
+        "A public deliberation committee is running a citizens' panel of 300 people from Dec 11 to 13 and will send recommendations to the government this month.",
+        "The result feeds the 12th basic plan for electricity, due to go to the National Assembly around January.",
+        "The first public debate on Nov 25 turned one-sided after pro-expansion experts boycotted it."
+      ],
+      "context": "At stake is how big a role reactors should play next to renewables in the decades ahead.",
+      "sources": [
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/finance/2026/10/22/korea-picks-nine-experts-for-three-day-nuclear-power-debate"
+        },
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/economy/2026/11/25/first-public-debate-on-koreas-nuclear-future-becomes-one"
+        }
+      ],
+      "ko": {
+        "place": "경주, 대한민국",
+        "short": "원전, 얼마나 늘릴까",
+        "headline": "시민 300명이 원전의 미래를 논의한다",
+        "points": [
+          "원전 공론화위원회가 12월 11~13일 시민참여단 300명의 숙의를 거쳐 이달 안에 정부에 권고안을 낸다.",
+          "결과는 내년 1월 전후 국회에 보고될 제12차 전력수급기본계획에 반영된다.",
+          "11월 25일 첫 공개토론은 원전 확대 측 전문가들이 불참하면서 한쪽 주장만 남았다."
+        ],
+        "context": "앞으로 수십 년간 원전과 재생에너지가 각각 얼마나 비중을 가질지가 쟁점이다.",
+        "dates": "진행 중 · 시민참여단 12월 11~13일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_kr_nuclear.jpg",
+        "user": "distelAPPArath",
+        "page": "https://pixabay.com/photos/nuclear-power-plant-rhine-flow-4535760/"
+      }
+    },
+    {
+      "id": "issue_jp_tax_defense",
+      "layer": "issues",
+      "place": "Tokyo, Japan",
+      "lat": 35.68,
+      "lon": 139.76,
+      "zoom": 5,
+      "countries": [
+        "392"
+      ],
+      "flags": [
+        "jp"
+      ],
+      "thumbQuery": "tokyo skyline night",
+      "dates": "Ongoing · Diet session, December",
+      "short": "Tax cut or defence?",
+      "headline": "Japan argues over a food tax cut and a bigger defence budget at the same time",
+      "points": [
+        "PM Takaichi's government wants to cut the consumption tax on food for two years from April; the upper house resumed debate on Dec 2.",
+        "The size of the next five-year defence plan is still open, with reported figures well below the defence ministry's request.",
+        "Takaichi told parliament the tax cut will not affect the defence discussion; critics doubt both can be paid for."
+      ],
+      "context": "Japan's public debt is already the highest in the developed world.",
+      "sources": [
+        {
+          "name": "The Japan Times",
+          "url": "https://www.japantimes.co.jp/news/2026/12/07/japan/politics/takaichi-tax-cut-defense-spending/"
+        },
+        {
+          "name": "Nikkei Asia",
+          "url": "https://asia.nikkei.com/politics/takaichi-s-tax-cut-push-crowds-out-plans-for-more-defense-spending"
+        }
+      ],
+      "ko": {
+        "place": "도쿄, 일본",
+        "short": "감세냐 국방비냐",
+        "headline": "일본, 식료품 감세와 국방비 증액을 동시에 논쟁 중",
+        "points": [
+          "다카이치 정부는 4월부터 2년간 식료품 소비세를 내리려 하고, 참의원 심의가 12월 2일 재개됐다.",
+          "차기 5년 방위력 정비 규모는 아직 미정이며, 보도된 금액은 방위성 요구보다 크게 낮다.",
+          "다카이치 총리는 감세가 국방 논의에 영향이 없다고 했지만 두 가지를 다 감당할 수 있느냐는 의문이 나온다."
+        ],
+        "context": "일본의 국가부채는 이미 선진국 중 가장 많다.",
+        "dates": "진행 중 · 12월 국회"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_jp_tax_defense.jpg",
+        "user": "LoboStudioHamburg",
+        "page": "https://pixabay.com/photos/tokyo-japan-buildings-city-8650941/"
+      }
+    },
+    {
+      "id": "issue_cn_births",
+      "layer": "issues",
+      "place": "Shanghai, China",
+      "lat": 31.23,
+      "lon": 121.47,
+      "zoom": 5,
+      "countries": [
+        "156"
+      ],
+      "flags": [
+        "cn"
+      ],
+      "thumbQuery": "baby stroller city",
+      "dates": "Ongoing",
+      "short": "Paying for babies",
+      "headline": "China pays parents to have children. Is it enough?",
+      "points": [
+        "Since 2025 parents get a national subsidy of 3,600 yuan a year for each child under three.",
+        "Economists say the sums are too small to move the birth rate; some demographers want a package many times larger.",
+        "Others argue cash matters less than childcare, working hours and education costs."
+      ],
+      "context": "Births keep falling despite the end of the one-child policy a decade ago.",
+      "sources": [
+        {
+          "name": "NBC News",
+          "url": "https://www.nbcnews.com/world/asia/china-unveils-child-care-subsidies-push-boost-fertility-rcna221646"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/economy/china-economy/article/3370991/notable-chinese-demographer-calls-18-fold-increase-nations-childcare-subsidies"
+        }
+      ],
+      "ko": {
+        "place": "상하이, 중국",
+        "short": "출산에 돈을 주면",
+        "headline": "중국, 아이 낳으면 돈 준다… 이걸로 될까",
+        "points": [
+          "2025년부터 만 3세 미만 자녀 1명당 연 3,600위안의 국가 육아보조금이 지급된다.",
+          "경제학자들은 금액이 너무 작아 출산율을 움직이기 어렵다고 보고, 일부 인구학자는 훨씬 큰 지원을 요구한다.",
+          "현금보다 보육, 근로시간, 교육비 문제가 먼저라는 지적도 많다."
+        ],
+        "context": "한 자녀 정책을 폐지한 지 10년이 지났지만 출생아 수는 계속 줄고 있다.",
+        "dates": "진행 중"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_cn_births.jpg",
+        "user": "Surprising_Media",
+        "page": "https://pixabay.com/photos/baby-girl-stroller-child-promenade-9053873/"
+      }
+    },
+    {
+      "id": "issue_in_delimitation",
+      "layer": "issues",
+      "place": "Chennai, India",
+      "lat": 13.08,
+      "lon": 80.27,
+      "zoom": 5,
+      "countries": [
+        "356"
+      ],
+      "flags": [
+        "in"
+      ],
+      "thumbQuery": "india parliament",
+      "dates": "Ongoing · since April 2026",
+      "short": "North vs South: who gets the seats?",
+      "headline": "Redrawing India's parliament pits the populous North against the South",
+      "points": [
+        "Seats follow population, so northern states that grew faster stand to gain and southern states fear losing weight.",
+        "A first amendment failed in April; parliament passed an expansion this month and it now goes to the states.",
+        "The redraw is also tied to reserving a third of seats for women."
+      ],
+      "context": "Southern leaders say they are being punished for slowing population growth; supporters say every vote should count equally.",
+      "sources": [
+        {
+          "name": "Newslaundry",
+          "url": "https://www.newslaundry.com/2026/11/28/what-the-delimitation-fight-means-and-why-this-time-is-different"
+        },
+        {
+          "name": "The Wire",
+          "url": "https://thewire.in/government/more-than-the-north-vs-south-population-divide-delimitation-also-concerns-language"
+        }
+      ],
+      "ko": {
+        "place": "첸나이, 인도",
+        "short": "의석 재조정, 북부 대 남부",
+        "headline": "인도 의석 재조정, 인구 많은 북부와 남부가 맞선다",
+        "points": [
+          "의석은 인구에 비례하기 때문에, 인구가 빨리 는 북부는 의석이 늘고 남부는 영향력이 줄 것을 걱정한다.",
+          "4월 첫 개헌안은 부결됐고, 이달 의회가 의석 확대안을 통과시켜 각 주의 비준만 남았다.",
+          "여성에게 의석 3분의 1을 할당하는 문제도 재조정과 묶여 있다."
+        ],
+        "context": "남부는 인구 억제에 성공한 대가로 불이익을 받는다고 하고, 찬성 측은 한 표의 가치가 같아야 한다고 한다.",
+        "dates": "진행 중 · 2026년 4월부터"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_in_delimitation.jpg",
+        "user": "sarangib",
+        "page": "https://pixabay.com/photos/vikasa-soudha-vidhana-soudha-245037/"
+      }
+    },
+    {
+      "id": "issue_au_socialban",
+      "layer": "issues",
+      "place": "Canberra, Australia",
+      "lat": -35.28,
+      "lon": 149.13,
+      "zoom": 5,
+      "countries": [
+        "036"
+      ],
+      "flags": [
+        "au"
+      ],
+      "thumbQuery": "smartphone apps screen hand",
+      "dates": "Ongoing · one year on Dec 10",
+      "short": "Teen social media ban, a year on",
+      "headline": "A year into Australia's under-16 social media ban, does it work?",
+      "points": [
+        "The ban took effect on Dec 10, 2025; platforms removed about 4.7 million accounts by mid-January.",
+        "A government-commissioned study later found more than eight in ten young teens still on social media.",
+        "The government wants to tighten the law; Reddit is challenging it in the High Court."
+      ],
+      "context": "Other countries, including the UK, are planning similar bans.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/8/3/australias-under-16-social-media-ban-failing-study-shows-what-it-means"
+        },
+        {
+          "name": "KUOW (NPR)",
+          "url": "https://www.kuow.org/stories/australia-plans-to-strengthen-laws-banning-children-from-social-media"
+        }
+      ],
+      "ko": {
+        "place": "캔버라, 호주",
+        "short": "16세 미만 SNS 금지 1년",
+        "headline": "호주 16세 미만 SNS 금지 1년, 효과 있었나",
+        "points": [
+          "2025년 12월 10일 시행 후 1월 중순까지 약 470만 개 계정이 삭제됐다.",
+          "그러나 정부 의뢰 조사에서 어린 10대 10명 중 8명 이상이 여전히 SNS를 쓰고 있었다.",
+          "정부는 법을 더 강화하려 하고, 레딧은 고등법원에 위헌 소송을 냈다."
+        ],
+        "context": "영국 등 다른 나라도 비슷한 금지를 준비하고 있다.",
+        "dates": "진행 중 · 12월 10일 시행 1년"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_au_socialban.jpg",
+        "user": "JESHOOTS-com",
+        "page": "https://pixabay.com/photos/iphone-smartphone-apps-apple-inc-410324/"
+      }
+    },
+    {
+      "id": "issue_us_ai_states",
+      "layer": "issues",
+      "place": "Sacramento, California, USA",
+      "lat": 38.58,
+      "lon": -121.49,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "computer chip circuit",
+      "dates": "Ongoing · since Dec 2025",
+      "short": "Who gets to regulate AI?",
+      "headline": "Washington vs the states: who gets to write America's AI rules?",
+      "points": [
+        "A December 2025 executive order set up a Justice Department task force to challenge state AI laws and tied some federal grants to them.",
+        "States including California and Colorado have kept passing and defending their own AI rules.",
+        "Legal experts say an executive order alone cannot override state law; courts or Congress will have to settle it."
+      ],
+      "context": "AI companies want one national rulebook; states say they cannot wait for Congress.",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2025/12/12/trump-states-defiant-ai-executive-order"
+        },
+        {
+          "name": "Ropes & Gray",
+          "url": "https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation"
+        }
+      ],
+      "ko": {
+        "place": "새크라멘토, 캘리포니아, 미국",
+        "short": "AI 규제는 누가 하나",
+        "headline": "연방정부 대 주정부, 미국의 AI 규칙은 누가 정하나",
+        "points": [
+          "2025년 12월 행정명령으로 법무부에 주(州) AI법 대응 태스크포스가 생기고 일부 연방 보조금이 연계됐다.",
+          "캘리포니아·콜로라도 등은 자체 AI법을 계속 만들고 지키고 있다.",
+          "법률 전문가들은 행정명령만으로는 주법을 무효화할 수 없어 법원이나 의회가 결론을 내야 한다고 본다."
+        ],
+        "context": "AI 기업은 전국 단일 규칙을 원하고, 주정부는 의회를 기다릴 수 없다고 한다.",
+        "dates": "진행 중 · 2025년 12월부터"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_us_ai_states.jpg",
+        "user": "blickpixel",
+        "page": "https://pixabay.com/photos/board-electronics-computer-453758/"
+      }
+    },
+    {
+      "id": "issue_br_workweek",
+      "layer": "issues",
+      "place": "Brasília, Brazil",
+      "lat": -15.79,
+      "lon": -47.88,
+      "zoom": 5,
+      "countries": [
+        "076"
+      ],
+      "flags": [
+        "br"
+      ],
+      "thumbQuery": "brasilia congress",
+      "dates": "Ongoing · transition from Dec 2026",
+      "short": "Goodbye, six-day workweek",
+      "headline": "Brazil ends the six-day workweek. Now comes the switch",
+      "points": [
+        "The Senate voted 75–1 on Oct 14 to end the '6x1' schedule, cutting the maximum week from 44 to 40 hours with two rest days.",
+        "The change phases in, starting with a 42-hour limit about two months after the amendment's publication.",
+        "Employers asked for a longer transition; polls showed about 70% of Brazilians in favour."
+      ],
+      "context": "Ending 6x1 was a central promise in this year's election.",
+      "sources": [
+        {
+          "name": "Mayer Brown",
+          "url": "https://www.mayerbrown.com/en/insights/publications/2026/10/brazilian-congress-approves-the-end-of-the-6x1-work-schedule-and-the-reduction-of-the-workweek-to-40-hours"
+        },
+        {
+          "name": "Latin Times",
+          "url": "https://www.latintimes.com/brazils-senate-votes-75-1-kill-six-day-workweek-what-5x2-shift-means-nearly-15-million-workers-600185"
+        }
+      ],
+      "ko": {
+        "place": "브라질리아, 브라질",
+        "short": "주 6일 근무, 이제 끝",
+        "headline": "브라질, 주 6일 근무 폐지… 이제 전환이 시작된다",
+        "points": [
+          "상원이 10월 14일 75대 1로 '6x1' 근무제 폐지를 통과시켜, 최대 근로시간이 주 44시간에서 40시간으로, 휴일은 이틀로 바뀐다.",
+          "개헌 공포 약 두 달 뒤 주 42시간 상한부터 단계적으로 적용된다.",
+          "기업들은 전환 기간을 늘려 달라고 했고, 여론조사에선 약 70%가 찬성했다."
+        ],
+        "context": "6x1 폐지는 올해 대선의 핵심 공약이었다.",
+        "dates": "진행 중 · 2026년 12월부터 전환"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_br_workweek.jpg",
+        "user": "renatolaky",
+        "page": "https://pixabay.com/photos/national-congress-brasilia-building-5991196/"
+      }
+    },
+    {
+      "id": "issue_gb_settlement",
+      "layer": "issues",
+      "place": "London, UK",
+      "lat": 51.5,
+      "lon": -0.12,
+      "zoom": 5,
+      "countries": [
+        "826"
+      ],
+      "flags": [
+        "gb"
+      ],
+      "thumbQuery": "london westminster",
+      "dates": "Ongoing · rules from December 2026",
+      "short": "10 years to settle",
+      "headline": "Britain doubles the wait for permanent residency",
+      "points": [
+        "The government confirmed on Nov 2 that the standard route to settlement rises from five to ten years.",
+        "Applicants must show earnings, and immigration breaches can push them onto a 20-year path; some care workers are exempted.",
+        "Rule changes are expected to start being laid this month, taking effect through 2027."
+      ],
+      "context": "Immigration has become the defining issue in British politics with the rise of Reform UK.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/3/uk-to-double-wait-for-permanent-residency-with-exemptions-for-care-workers"
+        },
+        {
+          "name": "Farrer & Co",
+          "url": "https://www.farrer.co.uk/news-and-insights/earned-settlement-what-will-the-changes-mean-for-you/"
+        }
+      ],
+      "ko": {
+        "place": "런던, 영국",
+        "short": "영주권까지 10년",
+        "headline": "영국, 영주권 대기 기간을 두 배로",
+        "points": [
+          "정부는 11월 2일 영주권(정착) 기본 요건을 5년에서 10년으로 늘린다고 확정했다.",
+          "소득 요건이 붙고, 체류 위반이 있으면 20년 경로로 밀리며, 일부 돌봄 노동자는 예외다.",
+          "관련 이민규정 개정은 이달부터 차례로 제출돼 2027년에 걸쳐 시행된다."
+        ],
+        "context": "리폼UK의 부상과 함께 이민은 영국 정치의 최대 쟁점이 됐다.",
+        "dates": "진행 중 · 2026년 12월부터 규정 개정"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_gb_settlement.jpg",
+        "user": "12019",
+        "page": "https://pixabay.com/photos/big-ben-bridge-city-sunrise-river-2393098/"
+      }
+    },
+    {
+      "id": "issue_fr_budget",
+      "layer": "issues",
+      "place": "Paris, France",
+      "lat": 48.86,
+      "lon": 2.35,
+      "zoom": 5,
+      "countries": [
+        "250"
+      ],
+      "flags": [
+        "fr"
+      ],
+      "thumbQuery": "paris assemblee nationale",
+      "dates": "Ongoing · budget talks, December",
+      "short": "A budget no one wants",
+      "headline": "France still can't agree a budget — and retirees may pay",
+      "points": [
+        "On Nov 4 the National Assembly unanimously rejected the revenue half of the 2027 budget; the Senate later passed its own version.",
+        "To save money, the government is weighing a smaller pension rise or a cut to retirees' tax allowance; retirees have protested.",
+        "The far-right National Rally says it will vote against but not bring down PM Lecornu."
+      ],
+      "context": "Raising the retirement age is on hold until after the 2027 presidential election.",
+      "sources": [
+        {
+          "name": "Économie Matin",
+          "url": "https://www.economiematin.fr/budget-2027-rejet-unanime-deficit-france-impasse"
+        },
+        {
+          "name": "Courthouse News",
+          "url": "https://www.courthousenews.com/french-retirees-protest-pension-reforms-amid-deepening-budget-crisis/"
+        },
+        {
+          "name": "The Rio Times",
+          "url": "https://www.riotimesonline.com/bardella-rn-budget-vote-censure-signal-lecornu/"
+        }
+      ],
+      "ko": {
+        "place": "파리, 프랑스",
+        "short": "아무도 원치 않는 예산",
+        "headline": "프랑스, 예산안 합의 못 해… 연금생활자 부담 늘 수도",
+        "points": [
+          "하원은 11월 4일 2027년 예산안의 세입 부분을 만장일치로 부결했고, 상원은 자체 수정안을 통과시켰다.",
+          "정부는 연금 인상 폭을 줄이거나 은퇴자 세금 공제를 줄이는 안을 검토 중이며, 연금생활자들이 시위에 나섰다.",
+          "극우 국민연합은 반대표를 던지겠지만 르코르뉘 총리를 끌어내리진 않겠다고 했다."
+        ],
+        "context": "정년 연장은 2027년 대선 이후로 미뤄진 상태다.",
+        "dates": "진행 중 · 12월 예산 협상"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_fr_budget.jpg",
+        "user": "aslanbutlercontact",
+        "page": "https://pixabay.com/photos/politics-building-paris-974735/"
+      }
+    },
+    {
+      "id": "issue_de_service",
+      "layer": "issues",
+      "place": "Berlin, Germany",
+      "lat": 52.52,
+      "lon": 13.4,
+      "zoom": 5,
+      "countries": [
+        "276"
+      ],
+      "flags": [
+        "de"
+      ],
+      "thumbQuery": "soldier boots military",
+      "dates": "Ongoing · since Jan 2026",
+      "short": "Bring back the draft?",
+      "headline": "Germany argues over bringing back compulsory military service",
+      "points": [
+        "Since Jan 1 service is still voluntary, but 18-year-old men must answer a questionnaire on fitness and willingness.",
+        "A needs-based draft would require a new law; the defence ministry said on Nov 20 that recruitment targets were met.",
+        "CSU leader Söder wants compulsory service back; Defence Minister Pistorius is not planning it for now."
+      ],
+      "context": "Students have staged walkouts against any return of conscription.",
+      "sources": [
+        {
+          "name": "Library of Congress",
+          "url": "https://www.loc.gov/item/global-legal-monitor/2026-01-28/germany-act-to-modernize-military-service-enters-into-force/"
+        },
+        {
+          "name": "Wetterauer Zeitung",
+          "url": "https://www.wetterauer-zeitung.de/politik/wehrpflicht-debatte-soeder-und-union-fordern-pflichtdienst-zr-94579635.html"
+        }
+      ],
+      "ko": {
+        "place": "베를린, 독일",
+        "short": "징병제, 다시?",
+        "headline": "독일, 징병제 부활을 두고 논쟁",
+        "points": [
+          "1월 1일부터 복무는 여전히 자원제지만, 18세 남성은 체력과 복무 의사를 묻는 설문에 답해야 한다.",
+          "필요시 징병을 하려면 별도 법이 필요하며, 국방부는 11월 20일 모집 목표를 달성했다고 밝혔다.",
+          "기독사회당(CSU)의 죄더 대표는 의무복무 부활을 요구하고, 피스토리우스 국방장관은 당장은 계획이 없다고 한다."
+        ],
+        "context": "학생들은 징병제 부활에 반대하는 수업 거부 시위를 벌여 왔다.",
+        "dates": "진행 중 · 2026년 1월부터"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_de_service.jpg",
+        "user": "422737",
+        "page": "https://pixabay.com/photos/ordonance-shoes-shoes-combat-boots-919682/"
+      }
+    },
+    {
+      "id": "issue_es_housing",
+      "layer": "issues",
+      "place": "Madrid, Spain",
+      "lat": 40.42,
+      "lon": -3.7,
+      "zoom": 5,
+      "countries": [
+        "724"
+      ],
+      "flags": [
+        "es"
+      ],
+      "thumbQuery": "madrid apartment balconies",
+      "dates": "Ongoing · election Nov 29",
+      "short": "Rent toppled a government",
+      "headline": "Spain's housing crisis brought down a government. Can the next one fix it?",
+      "points": [
+        "Parliament rejected Sánchez's housing decrees in October; he called a snap election and lost on Nov 29.",
+        "The conservative People's Party came first and may need the far-right Vox to govern.",
+        "Rents have nearly doubled in ten years; a quarter of market renters spend over 40% of income on rent."
+      ],
+      "context": "The left backed rent controls and eviction bans; the right promises to build more and cut taxes for young buyers.",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/30/spain-election-feijoo-sanchez.html"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/10/2/spains-parliament-rejects-govt-housing-decrees-amid-mass-protests"
+        }
+      ],
+      "ko": {
+        "place": "마드리드, 스페인",
+        "short": "집값이 정권을 바꿨다",
+        "headline": "스페인, 주거난이 정권을 무너뜨렸다… 다음 정부는 해결할까",
+        "points": [
+          "10월 의회가 산체스 총리의 주거 긴급명령을 부결했고, 조기 총선을 치른 그는 11월 29일 패배했다.",
+          "1위를 한 보수 국민당은 극우 복스와 손잡아야 집권할 수 있을 것으로 보인다.",
+          "임대료는 10년 새 거의 두 배가 됐고, 시장가 세입자 4명 중 1명은 소득의 40% 이상을 월세로 낸다."
+        ],
+        "context": "좌파는 임대료 규제와 퇴거 금지를, 우파는 공급 확대와 청년 구매자 감세를 내세운다.",
+        "dates": "진행 중 · 11월 29일 총선"
+      },
+      "thumb": {
+        "src": "assets/thumbs/issue_es_housing.jpg",
+        "user": "elcodigodebarras",
+        "page": "https://pixabay.com/photos/building-madrid-architecture-urban-470925/"
+      }
+    }
+  ]
+}

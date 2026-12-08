@@ -1,0 +1,12 @@
+# Only the Korean website is published (slowmorn.com/news):
+#   index.html, app.js, style.css, data/, assets/
+# Everything below is local production material and must never be pushed.
+video.html
+vendor/
+pipeline/
+video/
+episodes/
+out/
+README.md
+__pycache__/
+.DS_Store
