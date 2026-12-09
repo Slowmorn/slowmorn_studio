@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://slowmorn.com/</loc><lastmod>2026-10-05</lastmod></url>
+  <url><loc>https://slowmorn.com/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://slowmorn.com/news/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://slowmorn.com/budget/</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://slowmorn.com/budget/planner/</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://slowmorn.com/budget/guide/</loc><lastmod>2026-10-05</lastmod></url>
@@ -16,6 +17,6 @@
   <url><loc>https://slowmorn.com/child/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://slowmorn.com/child/app/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://slowmorn.com/child/privacy/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://slowmorn.com/book/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://slowmorn.com/book/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://slowmorn.com/book/about.html</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
