@@ -12,6 +12,7 @@
   --glass:      rgba(246, 248, 250, .72);
   --glass-line: rgba(29, 26, 24, .07);
 
+  --serif: 'Fraunces', 'Times New Roman', serif;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
@@ -60,7 +61,7 @@ a:focus-visible {
   margin: 0 auto;
   padding: 24px 0;
 }
-.mark { font-weight: 800; font-size: 19px; letter-spacing: -0.045em; }
+.mark { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
 .top-nav { display: flex; gap: 24px; font-size: 15px; color: var(--ink-soft); }
 .top-nav a:hover { color: var(--ink); }
 
@@ -190,7 +191,7 @@ a:focus-visible {
   font-size: 14px;
   color: var(--ink-soft);
 }
-.foot .mark { font-size: 16px; color: var(--ink); }
+.foot .mark { font-size: 22px; color: var(--ink); }
 .foot a:hover { color: var(--ink); }
 .foot small { margin-left: auto; font-size: 13px; }
 
