@@ -1,0 +1,15 @@
+{
+  "_note": "서비스와 짝지은 물건의 단일 목록. status: preparing → reserving(텀블벅) → selling(스마트스토어) → soldout. 결제는 외부 링크로만.",
+  "services": [
+    { "slug": "budget", "name": "버짓리스트", "path": "/budget/", "hour": "여명", "object": "budget-notebook" },
+    { "slug": "child", "name": "패밀리리허설", "path": "/child/", "hour": "해돋이", "object": "rehearsal-cards" },
+    { "slug": "fit", "name": "셀렉트박스", "path": "/fit/", "hour": "아침", "object": "measure-tape" },
+    { "slug": "book", "name": "The Classics", "path": "/book/", "hour": "늦은 아침", "object": "book-cards" }
+  ],
+  "objects": [
+    { "slug": "budget-notebook", "service": "budget", "name": "", "status": "preparing", "page": null, "buy": null },
+    { "slug": "rehearsal-cards", "service": "child", "name": "", "status": "preparing", "page": null, "buy": null },
+    { "slug": "measure-tape", "service": "fit", "name": "", "status": "preparing", "page": null, "buy": null },
+    { "slug": "book-cards", "service": "book", "name": "", "status": "preparing", "page": null, "buy": null }
+  ]
+}

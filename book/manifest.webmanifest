@@ -1,7 +1,7 @@
 {
   "name": "The Classics · slowmorn",
   "short_name": "The Classics",
-  "description": "2주마다 새로 꽂히는 스무 권, 하루 세 권. 슬로우모닝의 클래식 서가.",
+  "description": "읽어야지 했던 고전, 여기서부터. 2주마다 스무 권, 하루 세 권까지 바로 읽어요. 슬로우모언의 클래식티켓.",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,7 @@
   "background_color": "#fdfdfe",
   "theme_color": "#fdfdfe",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "assets/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
