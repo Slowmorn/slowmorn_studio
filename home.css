@@ -145,6 +145,9 @@ a:focus-visible {
   }
 }
 
+/* an odd card out at the end takes the whole row */
+.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 /* cards that are notes rather than tools */
 .card-note { background: rgba(246, 248, 250, .45); }
 .card-note a { min-height: 150px; align-content: end; padding: 20px 22px 22px; }
