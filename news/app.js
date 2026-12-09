@@ -38,7 +38,7 @@
 
   const [data, world] = await Promise.all([
     fetch(`data/${week}.json`).then((r) => r.json()),
-    fetch("data/world-paths.json").then((r) => r.json()), // precomputed by video/scripts/news_world.mjs
+    fetch(LANG === "ko" ? "data/world-paths-ko.json" : "data/world-paths.json").then((r) => r.json()), // precomputed by video/scripts/news_world.mjs
   ]);
   // standing "big debates" layer: not tied to a week, merged into every week's map
   const issues = await fetch("data/issues.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -51,7 +51,9 @@
   const layerLabel = (l) => (LANG === "ko" && l.label_ko ? l.label_ko : l.label);
 
   // ---- map (same projection as the precomputed paths) ----
-  const projection = d3.geoNaturalEarth1().fitExtent([[30, 40], [BW - 30, BH - 40]], { type: "Sphere" });
+  // Korean page: Pacific-centred (150°E), the way world maps are drawn in Korea; must match world-paths-ko.json
+  const CENTRE_LON = LANG === "ko" ? 150 : 0;
+  const projection = d3.geoNaturalEarth1().rotate([-CENTRE_LON, 0]).fitExtent([[30, 40], [BW - 30, BH - 40]], { type: "Sphere" });
   const path = d3.geoPath(projection);
   $("sphere").setAttribute("d", path({ type: "Sphere" }));
   $("graticule").setAttribute("d", path(d3.geoGraticule10()));
