@@ -3,29 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>슬로우모닝: 하루를 차리는 아침처럼</title>
+<title>슬로우모닝: 처음 겪는 일을 먼저 해 보는 작은 도구들</title>
 <link rel="canonical" href="https://slowmorn.com/" />
-<meta name="description" content="결혼 준비 예산표, 부부가 함께 해 보는 육아 시뮬레이터, 수납함 3D 미리 넣어 보기, 2주마다 바뀌는 클래식 서가. 처음 겪는 장면을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남기는 슬로우모닝이에요." />
+<meta name="description" content="결혼 준비 예산표, 부부가 함께 해 보는 육아 시뮬레이터, 수납함 3D 미리 넣어 보기, 2주마다 바뀌는 클래식 서가. 처음 겪는 일을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남기는 슬로우모닝이에요." />
 <meta property="og:title" content="슬로우모닝" />
-<meta property="og:description" content="하루를 차리는 아침처럼. 처음 겪는 일을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남겨요." />
+<meta property="og:description" content="처음 겪는 일, 화면에서 먼저 가볍게 해 봐요. 마음에 든 것은 물건으로 손에 남겨요." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://slowmorn.com/" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="theme-color" content="#3A2A22" />
+<meta name="theme-color" content="#FFFFFF" />
 <meta name="naver-site-verification" content="2e56a8a7f726897e182b0f68eb3095f3017fa489" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/slowmorn-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/slowmorn-192.png" />
 <link rel="apple-touch-icon" href="assets/slowmorn-180.png" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" />
 <link rel="stylesheet" href="home.css" />
 </head>
 <body>
 
-<a class="skip" href="#journey">본문으로 건너뛰기</a>
+<a class="skip" href="#tools">본문으로 건너뛰기</a>
 
 <header class="top">
   <a class="mark" href="./" aria-label="슬로우모닝 홈" translate="no">slowmorn</a>
@@ -38,174 +35,63 @@
 <main>
 
   <!--
-    Making breakfast, one step per service: brew the coffee, toast the
-    bread, fry the eggs, take a book from the shelf. Each dish cooks as
-    its stop arrives (--p, set by home.js). The path is the counter edge. Wide screens walk it sideways (home.js); narrow screens and
-    reduced motion read it top to bottom. The markup is the same list.
-    Each stop carries data-object, the thing to keep: assets/catalog.json.
+    One glass card per tool, two to a row; adding a tool is adding one
+    <li> (its picture is the tool's own og.png). The soft colour behind
+    the glass is body::before in home.css.
+    data-object pairs the tool with the thing to keep: assets/catalog.json.
   -->
-  <section class="journey" id="journey" aria-label="하루를 차리는 아침처럼">
-    <div class="frame">
-      <div class="sky" aria-hidden="true"></div>
-      <div class="horizon" aria-hidden="true"></div>
+  <section class="tools" aria-labelledby="intro-title">
 
-      <ol class="track">
-
-        <li class="stop stop-dawn" data-sky="#3A2A22" data-ink="light">
-          <div class="scene scene-intro">
-            <h1>하루를 차리는<br />아침처럼</h1>
-            <p class="lede">결혼, 아기, 집, 책. 처음 겪는 일을 화면에서 먼저 해 보고, 마음에 든 것은 손에 남겨요.</p>
-            <p class="cue"><span class="cue-wide">스크롤하면 아침상이 차려져요</span><span class="cue-narrow">아래로, 아침상을 차려요</span></p>
-          </div>
-        </li>
-
-        <li class="stop stop-first-light" data-sky="#EADFCB" data-ink="dark" id="budget">
-          <div class="dish dish-coffee" aria-hidden="true">
-            <svg viewBox="0 0 200 220" stroke="#2B2925" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path class="stream" d="M103 61 C 103 76, 101 88, 100 98" fill="none" stroke="#C98A55" stroke-width="5" />
-              <g class="kettle">
-                <g transform="translate(21.5 -4.4) rotate(40 35 28)">
-                  <path d="M66 40 L 94 26" stroke-width="6" />
-                  <path d="M4 12 c-20 0 -20 30 0 30" fill="none" stroke-width="5" />
-                  <rect x="0" y="0" width="70" height="56" rx="14" fill="#E9E2D6" />
-                  <path d="M14 0 q21 -16 42 0" fill="#E9E2D6" />
-                </g>
-              </g>
-              <path d="M54 100 h92 l-14 34 h-64 z" fill="#B97A4E" />
-              <path d="M58 100 h84" stroke="#F6EBDD" stroke-width="4" />
-              <path class="drip" d="M100 136 V 208" fill="none" stroke="#6B3F26" stroke-width="4" />
-              <defs><clipPath id="mug-in"><path d="M62 146 h76 v52 a12 12 0 0 1 -12 12 h-52 a12 12 0 0 1 -12 -12 z" /></clipPath></defs>
-              <g clip-path="url(#mug-in)"><rect class="coffee" x="58" y="146" width="84" height="70" fill="#6B3F26" stroke="none" /></g>
-              <path d="M62 146 h76 v52 a12 12 0 0 1 -12 12 h-52 a12 12 0 0 1 -12 -12 z" fill="none" />
-              <path d="M138 158 h8 a12 12 0 0 1 0 24 h-8" fill="none" />
-            </svg>
-          </div>
-          <div class="scene">
-            <div class="words">
-              <h2>예산표,<br />체크리스트 만들기</h2>
-              <p>결혼 준비부터 출산·육아 준비까지, 할 일과 예산을 한눈에 펼쳐 봐요.</p>
-              <a class="try" href="budget/"><span translate="no">버짓리스트</span> 써 보기</a>
-            </div>
-            <figure class="window window-screen">
-              <video class="clip" src="assets/home/budget.mp4" poster="assets/home/budget-poster.jpg" width="1124" height="1412" muted loop playsinline preload="none" disablepictureinpicture aria-label="버짓리스트 화면 녹화. 출산·육아 준비 목록에서 산모, 출산 가방, 아기옷, 수면 분류를 차례로 눌러 할 일을 훑어봐요."></video>
-            </figure>
-          </div>
-          <div class="keep" data-object="budget-notebook" data-status="preparing">
-            <span class="keep-label">손에 남길 물건</span>
-            <span class="keep-state">준비하고 있어요</span>
-          </div>
-        </li>
-
-        <li class="stop stop-sunrise" data-sky="#EBC193" data-ink="dark" id="child">
-          <div class="dish dish-toaster" aria-hidden="true">
-            <svg viewBox="0 0 220 190" stroke="#2B2925" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <g class="steam" fill="none" stroke-width="2.5"><path d="M82 14 q-5 -8 1 -15" /><path d="M104 10 q-5 -8 1 -15" /><path d="M126 14 q-5 -8 1 -15" /></g>
-              <g class="toast toast-1"><path d="M66 70 v-26 a16 16 0 0 1 32 0 v26 z" fill="#D9A066" /></g>
-              <g class="toast toast-2"><path d="M110 70 v-26 a16 16 0 0 1 32 0 v26 z" fill="#C98A50" /></g>
-              <rect x="40" y="70" width="128" height="96" rx="26" fill="#9FC4D9" />
-              <path d="M62 70 h40 M106 70 h40" stroke-width="6" />
-              <path class="lever" d="M168 104 h16" stroke-width="5" />
-              <rect x="56" y="150" width="96" height="10" rx="5" fill="#7FA8C0" stroke="none" />
-              <circle cx="78" cy="116" r="4" fill="#2B2925" />
-            </svg>
-          </div>
-          <div class="scene">
-            <div class="words">
-              <h2>아기 오기 전<br />미리 맞춰 보기</h2>
-              <p>임신 4주부터 만 3세까지 시간을 미리 흘려 보며, 할 일과 살 것을 같이 정해요.</p>
-              <a class="try" href="child/"><span translate="no">패밀리리허설</span> 써 보기</a>
-            </div>
-            <figure class="window window-screen">
-              <video class="clip" src="assets/home/family.mp4" poster="assets/home/family-poster.jpg" width="1124" height="1412" muted loop playsinline preload="none" disablepictureinpicture aria-label="패밀리리허설 화면 녹화. 임신 6주에서 8주로 시간이 흐르며 할 일 카드가 쌓이고, 산후조리원을 몇 주로 할지 고르는 결정 창이 열려요."></video>
-            </figure>
-          </div>
-          <div class="keep" data-object="rehearsal-cards" data-status="preparing">
-            <span class="keep-label">손에 남길 물건</span>
-            <span class="keep-state">준비하고 있어요</span>
-          </div>
-        </li>
-
-        <li class="stop stop-morning" data-sky="#F6D47E" data-ink="dark" id="fit">
-          <div class="dish dish-pan" aria-hidden="true">
-            <svg viewBox="0 0 220 180" stroke="#2B2925" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M150 104 l58 -10" stroke-width="10" stroke="#2B2925" />
-              <ellipse cx="94" cy="110" rx="82" ry="40" fill="#3F3A36" />
-              <ellipse cx="94" cy="104" rx="70" ry="31" fill="#5A534D" stroke="none" />
-              <g class="egg egg-1"><path class="white" d="M38 102 c-6 -16 18 -24 30 -18 c14 -8 32 2 26 16 c8 14 -14 24 -28 18 c-14 6 -34 -2 -28 -16 z" fill="#FFFDF7" /><circle class="yolk" cx="64" cy="102" r="10" fill="#F6B42A" /></g>
-              <g class="egg egg-2"><path class="white" d="M96 100 c-4 -16 20 -22 32 -14 c14 -6 30 6 24 18 c6 14 -16 22 -30 16 c-14 6 -32 -4 -26 -20 z" fill="#FFFDF7" /><circle class="yolk" cx="122" cy="102" r="10" fill="#F6B42A" /></g>
-              <g class="steam" fill="none" stroke-width="2.5"><path d="M50 60 q-4 -8 2 -14" /><path d="M96 54 q-4 -8 2 -14" /><path d="M140 58 q-4 -8 2 -14" /></g>
-            </svg>
-          </div>
-          <div class="scene">
-            <div class="words">
-              <h2>수납함을<br />3D로 미리 넣어 보기</h2>
-              <p>수납함을 사기 전에, 내 수납장 치수에 3D로 먼저 넣어 봐요.</p>
-              <a class="try" href="fit/"><span translate="no">셀렉트박스</span> 써 보기</a>
-            </div>
-            <figure class="window window-screen">
-              <video class="clip" src="assets/home/box.mp4" poster="assets/home/box-poster.jpg" width="1124" height="1412" muted loop playsinline preload="none" disablepictureinpicture aria-label="셀렉트박스 화면 녹화. 가로 110, 깊이 40, 높이 30cm 수납장에 수납함 여덟 개를 넣고 3D로 이리저리 돌려 봐요."></video>
-            </figure>
-          </div>
-          <div class="keep" data-object="measure-tape" data-status="preparing">
-            <span class="keep-label">손에 남길 물건</span>
-            <span class="keep-state">준비하고 있어요</span>
-          </div>
-        </li>
-
-        <li class="stop stop-late" data-sky="#CFE2D6" data-ink="dark" id="book">
-          <div class="dish dish-shelf" aria-hidden="true">
-            <svg viewBox="0 0 220 180" stroke="#2B2925" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="20" y="30" width="180" height="134" rx="6" fill="#C7A27C" />
-              <rect x="30" y="40" width="160" height="110" fill="#EAD9BF" stroke="none" />
-              <path d="M30 150 h160" />
-              <rect x="36" y="72" width="18" height="78" rx="2" fill="#6E8FB5" />
-              <rect x="56" y="62" width="14" height="88" rx="2" fill="#E8735A" />
-              <rect x="72" y="80" width="20" height="70" rx="2" fill="#F2D27A" />
-              <rect x="114" y="74" width="14" height="76" rx="2" fill="#D9A066" />
-              <rect x="130" y="84" width="20" height="66" rx="2" fill="#B5A1C9" />
-              <rect x="152" y="66" width="16" height="84" rx="2" fill="#8C5A3C" />
-              <path d="M174 150 v-22 h10 v22" fill="#FFFBF4" />
-              <g class="pick"><rect x="94" y="66" width="18" height="84" rx="2" fill="#3F6B5A" /><path d="M98 80 h10 M98 86 h10" stroke="#F6F0E6" stroke-width="2" /></g>
-            </svg>
-          </div>
-          <div class="scene">
-            <div class="words">
-              <h2>하루 세 권,<br />클래식 고르기</h2>
-              <p>2주마다 새로 꽂히는 스무 권 가운데, 표지의 한 줄만 보고 하루 세 권을 골라요.</p>
-              <a class="try" href="book/"><span translate="no">클래식티켓</span> 써 보기</a>
-            </div>
-            <figure class="window window-screen" style="--shape: 1124 / 1574">
-              <video class="clip" src="assets/home/classics.mp4" poster="assets/home/classics-poster.jpg" width="1124" height="1574" muted loop playsinline preload="none" disablepictureinpicture aria-label="클래식티켓 화면 녹화. 나라별 책 카드를 넘기다 하나를 고르면 승차권 모양 카드가 열리고, 뜯어서 읽기 시작을 누르면 본문이 펼쳐져요."></video>
-            </figure>
-          </div>
-          <div class="keep" data-object="book-cards" data-status="preparing">
-            <span class="keep-label">손에 남길 물건</span>
-            <span class="keep-state">준비하고 있어요</span>
-          </div>
-        </li>
-
-        <li class="stop stop-next" data-sky="#F6F0E6" data-ink="dark">
-          <div class="dish dish-plate" aria-hidden="true">
-            <svg viewBox="0 0 220 160" stroke="#2B2925" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="104" cy="104" rx="76" ry="30" fill="#FFFBF4" />
-              <ellipse cx="104" cy="100" rx="48" ry="17" fill="none" stroke-dasharray="5 6" stroke-width="2" opacity=".6" />
-              <path d="M196 70 v62 M188 70 v16 a8 8 0 0 0 16 0 v-16" fill="none" />
-            </svg>
-          </div>
-          <div class="scene scene-next">
-            <h2>식탁에 한 자리가<br />아직 비어 있어요.</h2>
-            <p>새 서비스와 손에 남길 첫 물건이 나오면 이 식탁에 가장 먼저 올릴게요.</p>
-            <a class="try" href="mailto:hello@slowmorn.com?subject=%EC%8A%AC%EB%A1%9C%EC%9A%B0%EB%AA%A8%EB%8B%9D%20%EC%86%8C%EC%8B%9D%20%EB%B0%9B%EA%B8%B0">소식 받을 메일 남기기</a>
-          </div>
-        </li>
-
-      </ol>
+    <div class="intro">
+      <h1 id="intro-title">처음 겪는 일,<br />먼저 가볍게 해 봐요.</h1>
+      <p>결혼 준비, 아기 맞을 준비, 집 정리, 책 고르기. 작은 도구로 미리 해 보고, 마음에 든 것은 물건으로 손에 남겨요.</p>
     </div>
+
+    <ul class="cards" id="tools" aria-label="도구">
+
+        <li class="card" data-object="budget-notebook">
+          <a href="budget/">
+            <img src="budget/og.png" width="1200" height="630" alt="버짓리스트: 결혼·출산·육아 준비 예산표와 체크리스트" />
+            <span class="label"><b translate="no">버짓리스트</b><span>예산표, 체크리스트 만들기</span></span>
+          </a>
+        </li>
+        <li class="card" data-object="rehearsal-cards">
+          <a href="child/">
+            <img src="child/og.png" width="1200" height="630" alt="패밀리리허설: 아기가 오기 전에, 둘이 먼저 맞춰 봐요" />
+            <span class="label"><b translate="no">패밀리리허설</b><span>아기 오기 전 미리 맞춰 보기</span></span>
+          </a>
+        </li>
+        <li class="card" data-object="measure-tape">
+          <a href="fit/">
+            <img src="fit/og.png" width="1200" height="630" alt="셀렉트박스: 수납함, 사기 전에 넣어 보세요" loading="lazy" />
+            <span class="label"><b translate="no">셀렉트박스</b><span>수납함을 3D로 미리 넣어 보기</span></span>
+          </a>
+        </li>
+        <li class="card" data-object="book-cards">
+          <a href="book/">
+            <img src="book/og.png" width="1200" height="630" alt="클래식티켓: 표지의 한 줄만 보고 오늘의 클래식을 골라요" loading="lazy" />
+            <span class="label"><b translate="no">클래식티켓</b><span>하루 세 권, 클래식 고르기</span></span>
+          </a>
+        </li>
+
+        <li class="card card-note">
+          <a href="mailto:hello@slowmorn.com?subject=%EC%8A%AC%EB%A1%9C%EC%9A%B0%EB%AA%A8%EB%8B%9D%20%EC%86%8C%EC%8B%9D%20%EB%B0%9B%EA%B8%B0">
+            <span class="note"><b>다음 도구</b>새 도구가 나오면 메일로 먼저 알려 드려요.<i>소식 받기</i></span>
+          </a>
+        </li>
+        <li class="card card-note">
+          <a href="#about">
+            <span class="note"><b>손에 남길 물건</b>도구마다 짝이 될 물건을 하나씩 만들고 있어요.<i>준비하고 있어요</i></span>
+          </a>
+        </li>
+
+    </ul>
+
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">
     <h2 id="about-title">슬로우모닝은</h2>
-    <p>큰일 앞에서 서두르지 않도록 돕는 작은 스튜디오예요. 처음 겪는 일은 미리 해 보면 덜 막막하고, 직접 골라 본 것은 오래 아끼게 되니까요. 화면에서는 미리 해 보는 서비스를, 손에는 그 결정을 남길 물건을 만들어요.</p>
+    <p>큰일 앞에서 서두르지 않도록 돕는 작은 스튜디오예요. 처음 겪는 일은 미리 해 보면 덜 막막하고, 직접 골라 본 것은 오래 아끼게 되니까요. 화면에서는 미리 해 보는 도구를, 손에는 그 결정을 남길 물건을 만들어요.</p>
   </section>
 
 </main>
@@ -216,6 +102,5 @@
   <small>© 2026 Slowmorn</small>
 </footer>
 
-<script src="home.js" defer></script>
 </body>
 </html>

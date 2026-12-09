@@ -1,296 +1,189 @@
 /* ============================================================
-   slowmorn — home: 하루를 차리는 아침처럼
-   Making breakfast, one step per big moment. Each stop pairs a service
-   with a step (coffee, toast, eggs, a book) and its dish cooks as
-   the stop arrives: --p goes 0 → 1 (home.js; 1 without script or with
-   reduced motion). The path is the counter edge. Default layout is a
-   vertical walk; with .is-walking (wide screens) the frame sticks and
-   the counter slides sideways; with .is-flowing (narrow screens) the
-   colour behind follows the scene.
+   slowmorn — home: glass cards
+   One frosted card per tool, two to a row, so a new tool is one more
+   card, on a plain white page.
    ============================================================ */
 
 :root {
-  /* one colour per step: dark roast, oat, toast, yolk, shelf green, milk */
-  --dawn:        #3A2A22;
-  --first-light: #EADFCB;
-  --sunrise:     #EBC193;
-  --morning:     #F6D47E;
-  --late:        #CFE2D6;
-  --next:        #F6F0E6;
+  --paper:    #FFFFFF;
+  --ink:      #1D1A18;
+  --ink-soft: #5F6468;
 
-  --paper:       #F7F6F3;
-  --ink:         #2B2925;
-  --ink-soft:    #5E5A53;
-  --ink-light:   #F6F1E7;
+  --glass:      rgba(246, 248, 250, .72);
+  --glass-line: rgba(29, 26, 24, .07);
 
-  --sans:  'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --serif: 'Hahmlet', 'Noto Serif KR', 'Apple SD Gothic Neo', serif;
-
-  --gutter: clamp(20px, 5vw, 64px);
-  --horizon: 72%;
+  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
-}
 
+  --w: min(960px, calc(100vw - 40px));
+  --gap: 18px;
+}
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
-html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
 }
 
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
 
 a:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .skip {
-  position: absolute;
-  left: 12px;
-  top: -60px;
-  z-index: 20;
-  padding: 10px 16px;
-  border-radius: 6px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
+  position: absolute; left: 12px; top: -60px; z-index: 20;
+  padding: 10px 16px; border-radius: 8px;
+  background: var(--ink); color: var(--paper); font-weight: 600;
 }
 .skip:focus-visible { top: 12px; }
 
-/* ---------- top line: rides over the morning ---------- */
+/* ---------- top line ---------- */
 .top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(18px, 3vh, 28px) var(--gutter);
-  color: var(--ink-light);
+  width: var(--w);
+  margin: 0 auto;
+  padding: 24px 0;
 }
-.mark {
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.03em;
-}
-.top-nav { display: flex; gap: clamp(18px, 2.4vw, 28px); font-size: 15px; }
-.top-nav a { opacity: .8; transition: opacity .2s var(--ease); }
-.top-nav a:hover { opacity: 1; }
+.mark { font-weight: 800; font-size: 19px; letter-spacing: -0.045em; }
+.top-nav { display: flex; gap: 24px; font-size: 15px; color: var(--ink-soft); }
+.top-nav a:hover { color: var(--ink); }
 
-/* ---------- type ---------- */
-h1, h2 {
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  min-width: 0;
+/* ---------- intro and cards ---------- */
+.tools {
+  width: var(--w);
+  margin: 0 auto;
+  padding-top: clamp(28px, 7vh, 72px);
 }
-h1 {
-  margin-top: 14px;
-  font-size: clamp(44px, 7.4vw, 104px);
-  line-height: 1.08;
+
+.intro {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+  padding-bottom: clamp(36px, 6vh, 56px);
 }
-h2 {
-  margin-top: 10px;
-  font-size: clamp(30px, 3.6vw, 52px);
+.intro h1 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  font-weight: 800;
   line-height: 1.18;
+  letter-spacing: -0.045em;
 }
-.words p,
-.scene-next p {
-  max-width: 24em;
-  margin-top: 16px;
-  font-size: clamp(16px, 1.2vw, 18px);
-  text-wrap: pretty;
-}
-.lede {
-  max-width: 22em;
-  margin-top: 22px;
-  font-size: clamp(17px, 1.5vw, 21px);
-  text-wrap: pretty;
+.intro p { color: var(--ink-soft); text-wrap: pretty; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-.try {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 26px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: currentColor;
-  font-size: 16px;
-  font-weight: 600;
-  transition: transform .25s var(--ease);
+/* a card: frosted glass with a bright edge */
+.card {
+  border-radius: 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 1px 2px rgba(30, 40, 60, .04),
+    0 14px 32px -20px rgba(30, 40, 60, .16);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease);
 }
-/* the pill takes the stop's ink as its fill, the sky as its label */
-.stop .try { background: var(--ink); color: var(--paper); }
-.stop-dawn .try { background: var(--ink-light); color: var(--dawn); }
-.try:hover { transform: translateY(-2px); }
-.scene > .try { justify-self: start; }
 
-/* ---------- the stops (vertical walk, the default) ---------- */
-.track { list-style: none; }
-
-.stop {
-  position: relative;
-  padding: clamp(96px, 14vh, 140px) var(--gutter) clamp(64px, 10vh, 96px);
-  padding-left: calc(var(--gutter) + 28px);
-  color: var(--ink);
+.card a {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  padding: 12px 12px 18px;
+  border-radius: inherit;
 }
-/* the path, drawn down the left edge on narrow screens */
-.stop::before {
-  content: "";
-  position: absolute;
-  left: calc(var(--gutter) + 5px);
-  top: 0;
-  bottom: 0;
-  border-left: 2px dashed currentColor;
-  opacity: .28;
-}
-.stop::after {
-  content: "";
-  position: absolute;
-  left: var(--gutter);
-  top: clamp(100px, 14.4vh, 146px);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.stop-dawn::before { top: clamp(100px, 14.4vh, 146px); }
-.stop-next::before { bottom: auto; height: clamp(100px, 14.4vh, 146px); }
+.card a:focus-visible { outline-offset: 3px; }
 
-.stop-dawn        { background: var(--dawn);        color: var(--ink-light); }
-.stop-first-light { background: var(--first-light); }
-.stop-sunrise     { background: var(--sunrise); }
-.stop-morning     { background: var(--morning); }
-.stop-late        { background: var(--late); }
-.stop-next        { background: var(--next); }
-
-.scene { display: grid; gap: 28px; }
-.scene-intro { padding-bottom: 8vh; }
-
-.window {
-  width: min(100%, 420px);
-  overflow: hidden;
-  border-radius: 10px;
+.card img {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 18px 40px -22px rgba(20, 18, 40, .55);
+  box-shadow: 0 0 0 1px rgba(30, 40, 60, .06);
 }
-.window img { width: 100%; height: auto; }
-.window video { display: block; width: 100%; height: auto; }
-/* a screen recording from the service itself, recorded at phone size */
-.window-screen { width: min(100%, 380px); }
 
-.keep {
-  display: inline-flex;
+.label {
+  display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-top: 28px;
-  padding: 10px 16px;
-  border: 1.5px dashed currentColor;
-  border-radius: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 0 6px;
+}
+.label b { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.label span { font-size: 13px; color: var(--ink-soft); }
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      0 1px 2px rgba(30, 40, 60, .04),
+      0 24px 48px -18px rgba(30, 40, 60, .24);
+  }
+}
+
+/* cards that are notes rather than tools */
+.card-note { background: rgba(246, 248, 250, .45); }
+.card-note a { min-height: 150px; align-content: end; padding: 20px 22px 22px; }
+.note {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
   font-size: 14px;
+  line-height: 1.55;
 }
-.keep-label { font-weight: 700; }
-.keep-state { opacity: .75; }
-
-.cue { margin-top: 40px; font-size: 15px; opacity: .7; }
-.cue-wide { display: none; }
-
-.frame > .sky,
-.frame > .horizon { display: none; }
-
-/* ---------- the dishes: each cooks as its stop arrives (--p 0 → 1) ---------- */
-/* the cooking follows the scroll; --p defaults to 1, so no script or
-   reduced motion shows every dish done */
-.stop { --p: 1; }
-.dish { width: clamp(150px, 40vw, 200px); margin-bottom: 18px; }
-.dish svg { display: block; width: 100%; height: auto; overflow: visible; }
-.dish svg * { transform-box: fill-box; transform-origin: 50% 50%; }
-/* drawn-in transforms (transform="…") keep plain SVG geometry */
-.dish svg [transform] { transform-box: view-box; transform-origin: 0 0; }
-
-/* steam shows once the dish is done, and keeps curling up on its own */
-.dish .steam { opacity: clamp(0, calc(var(--p) * 4 - 3), 1); }
-.dish .steam path { transform-origin: 50% 100%; animation: steam 2.4s ease-in-out infinite; }
-.dish .steam path:nth-child(2) { animation-delay: -.8s; }
-.dish .steam path:nth-child(3) { animation-delay: -1.6s; }
-@keyframes steam {
-  0%   { transform: translateY(6px) scaleX(1); opacity: 0; }
-  35%  { opacity: .85; }
-  100% { transform: translateY(-12px) scaleX(-1); opacity: 0; }
+.note b { color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.note i {
+  margin-top: 4px;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 700;
 }
 
-/* coffee: the kettle tips in, the water runs with the scroll, the mug fills */
-.dish-coffee .kettle { transform-box: view-box; transform-origin: 56px 24px; transform: rotate(calc((1 - clamp(0, var(--p) * 4, 1)) * -25deg)); }
-.dish-coffee .stream {
-  stroke-dasharray: 6 8;
-  stroke-dashoffset: calc(var(--p) * -168px);
-  opacity: clamp(0, calc(var(--p) * 5 - 1), 1);
-}
-/* drops fall from the dripper all the way down; the coffee drawn over
-   them hides whatever is below its surface, so they always land on it */
-.dish-coffee .drip {
-  stroke-dasharray: 4 10;
-  stroke-dashoffset: calc(var(--p) * -168px);
-  opacity: clamp(0, calc(var(--p) * 4 - 1.2), 1);
-}
-.dish-coffee .coffee { transform: translateY(calc(58px - clamp(0, var(--p) * 1.25 - .25, 1) * 46px)); }
-
-/* toast: the lever goes down, then both slices pop, one after the other */
-.dish-toaster .lever { transform: translateY(calc(clamp(0, var(--p) * 3, 1) * 22px - clamp(0, var(--p) * 2 - 1, 1) * 22px)); }
-.dish-toaster .toast-1 { transform: translateY(calc(32px - clamp(0, var(--p) * 2.2 - 1, 1) * 32px)); }
-.dish-toaster .toast-2 { transform: translateY(calc(32px - clamp(0, var(--p) * 2.2 - 1.2, 1) * 32px)); }
-
-/* eggs: the whites spread, then the yolks set */
-.dish-pan .egg-1 .white { transform: scale(calc(.2 + clamp(0, var(--p) * 1.6, 1) * .8)); }
-.dish-pan .egg-2 .white { transform: scale(calc(.2 + clamp(0, var(--p) * 1.6 - .3, 1) * .8)); }
-.dish-pan .egg-1 .yolk { transform: scale(clamp(0, calc(var(--p) * 2.4 - .7), 1)); }
-.dish-pan .egg-2 .yolk { transform: scale(clamp(0, calc(var(--p) * 2.4 - 1), 1)); }
-
-/* one book comes up off the shelf */
-.dish-shelf .pick { transform-origin: 50% 100%; transform: translateY(calc(var(--p) * -30px)) rotate(calc(clamp(0, var(--p) * 2 - 1, 1) * -9deg)); }
-
-@media (prefers-reduced-motion: reduce) {
-  .dish .steam path { animation: none; opacity: .8; }
-}
-
-/* ---------- about + foot ---------- */
-.about,
-.foot {
-  width: min(100% - 2 * var(--gutter), 1240px);
-  margin-inline: auto;
-}
+/* ---------- about, foot ---------- */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 12px clamp(24px, 5vw, 80px);
-  padding-block: clamp(56px, 10vh, 112px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px 40px;
+  width: var(--w);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 120px) 0;
 }
-.about h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); }
-.about p { max-width: 34em; text-wrap: pretty; }
+.about h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.about p { color: var(--ink-soft); text-wrap: pretty; }
 
 .foot {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px 28px;
-  padding-block: 28px clamp(28px, 5vh, 48px);
-  border-top: 1px solid #E4E1DA;
+  gap: 10px 24px;
+  width: var(--w);
+  margin: 0 auto;
+  padding: 24px 0 44px;
+  border-top: 1px solid rgba(29, 26, 24, .12);
   font-size: 14px;
   color: var(--ink-soft);
 }
@@ -298,159 +191,19 @@ h2 {
 .foot a:hover { color: var(--ink); }
 .foot small { margin-left: auto; font-size: 13px; }
 
-/* ============================================================
-   Walking sideways (wide screens, set by home.js)
-   ============================================================ */
-.is-walking .journey { position: relative; }
-
-.is-walking .frame {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  color: var(--frame-ink, var(--ink-light));
-}
-
-.is-walking .frame > .sky,
-.is-walking .frame > .horizon { display: block; position: absolute; }
-
-.is-walking .sky {
-  inset: 0;
-  background: var(--sky, var(--dawn));
-}
-/* the counter the dishes stand on */
-.is-walking .horizon {
-  left: 0;
-  right: 0;
-  top: var(--horizon);
-  bottom: 0;
-  z-index: 1;
-  background: var(--ground, #151B30);
-  border-top: 2px dashed var(--line, rgba(246, 241, 231, .4));
-}
-
-.is-walking .track {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  height: 100%;
-  will-change: transform;
-}
-
-.is-walking .stop {
-  flex: none;
-  width: min(96vw, 1320px);
-  height: 100%;
-  padding: 0 var(--gutter);
-  background: none;
-  color: inherit;
-}
-.is-walking .stop-dawn { width: 100vw; }
-/* room after each scene so a window never reads as the next stop's */
-.is-walking .stop:not(.stop-dawn):not(.stop-next) { padding-right: clamp(96px, 14vw, 220px); }
-.is-walking .stop-next { width: min(86vw, 1080px); }
-
-/* station on the horizon */
-.is-walking .stop::before { display: none; }
-.is-walking .stop::after {
-  left: var(--gutter);
-  top: var(--horizon);
-  width: 16px;
-  height: 16px;
-  transform: translateY(-50%);
-}
-
-.is-walking .scene {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: calc(100% - var(--horizon) + clamp(28px, 5vh, 56px));
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: clamp(24px, 4vw, 64px);
-}
-.is-walking .scene-intro,
-.is-walking .scene-next { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0; }
-/* the opening line hangs from the top so it clears the header */
-.is-walking .scene-intro { bottom: auto; top: clamp(120px, 20vh, 180px); }
-.is-walking .stop:not(.stop-dawn):not(.stop-next) .scene { right: clamp(96px, 14vw, 220px); }
-
-.is-walking .window {
-  width: auto;
-  height: min(36vh, 340px);
-  aspect-ratio: 9 / 10;
-}
-.is-walking .window img { width: 100%; height: 100%; object-fit: cover; }
-.is-walking .window video { width: 100%; height: 100%; object-fit: cover; }
-.is-walking .window-screen { aspect-ratio: var(--shape, 1124 / 1412); height: min(46vh, 400px); }
-
-.is-walking .dish {
-  position: absolute;
-  z-index: 1;
-  left: calc(var(--gutter) + 24px);
-  bottom: calc(100% - var(--horizon) - 4px);
-  width: clamp(150px, 15vw, 210px);
-  margin: 0;
-}
-.is-walking .stop:not(.stop-dawn) .scene { grid-template-columns: minmax(0, 26em) auto; justify-content: start; }
-.is-walking .stop:not(.stop-dawn) .scene { left: calc(var(--gutter) + clamp(150px, 15vw, 210px) + 48px);
-}
-.is-walking .stop-next .dish { width: clamp(170px, 16vw, 220px);
-}
-
-.is-walking .keep {
-  position: absolute;
-  left: calc(var(--gutter) + 32px);
-  top: calc(var(--horizon) + 28px);
-  margin: 0;
-}
-
-.is-walking .cue-wide { display: inline; }
-.is-walking .cue-narrow { display: none; }
-
-/* stops paint their own ink; the frame's ink follows the sky */
-.is-walking .stop-dawn { color: var(--ink-light); }
-.is-walking .stop-first-light,
-.is-walking .stop-sunrise,
-.is-walking .stop-morning,
-.is-walking .stop-late,
-.is-walking .stop-next { color: var(--ink); }
-
-/* ============================================================
-   Flowing down (narrow screens, set by home.js)
-   A fixed colour behind the stops blends from scene to scene.
-   clip-path keeps the fixed layers inside the journey.
-   ============================================================ */
-.is-flowing .journey { position: relative; clip-path: inset(0); }
-.is-flowing .frame { color: var(--frame-ink, var(--ink-light)); }
-
-.is-flowing .frame > .sky { display: block; position: fixed; z-index: -1; }
-.is-flowing .frame > .sky { position: fixed; z-index: -1; }
-.is-flowing .sky { inset: 0; background: var(--sky, var(--dawn)); }
-.is-flowing .stop { background: none; color: inherit; }
-.is-flowing .stop .try { background: var(--frame-ink, var(--ink-light)); color: var(--sky, var(--dawn)); }
-.is-flowing .keep { border-color: currentColor; }
-
-.is-flowing .stop .window,
-.is-flowing .stop .keep {
-  opacity: 0;
-  transform: translateY(28px) scale(.97);
-  transition: opacity .7s var(--ease), transform .9s var(--ease);
-}
-.is-flowing .stop .window.is-in,
-.is-flowing .stop .keep.is-in { opacity: 1; transform: none; }
-
-/* ---------- smaller screens ---------- */
-@media (max-width: 720px) {
+/* ---------- phones: one card a row ---------- */
+@media (max-width: 640px) {
+  :root { --gap: 12px; }
+  .intro p { font-size: 15px; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { border-radius: 20px; }
+  .card a { padding: 10px 10px 16px; gap: 12px; }
+  .card-note a { min-height: 0; padding: 18px; }
   .about { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  body { font-size: 16px; }
   .foot small { margin-left: 0; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .try { transition: none; }
-  .try:hover { transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
