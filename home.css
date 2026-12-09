@@ -13,6 +13,7 @@
   --glass-line: rgba(29, 26, 24, .07);
 
   --serif: 'Fraunces', 'Times New Roman', serif;
+  --myeongjo: 'Hahmlet', 'Nanum Myeongjo', serif;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 
@@ -79,12 +80,13 @@ a:focus-visible {
   padding-bottom: clamp(36px, 6vh, 56px);
 }
 .intro h1 {
+  font-family: var(--myeongjo);
   font-size: clamp(34px, 4.6vw, 56px);
-  font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
 }
-.intro p { color: var(--ink-soft); text-wrap: pretty; }
+.intro p { font-family: var(--myeongjo); font-size: 17px; line-height: 1.75; color: var(--ink-soft); text-wrap: pretty; }
 
 .cards {
   display: grid;
@@ -167,25 +169,14 @@ a:focus-visible {
   font-weight: 700;
 }
 
-/* ---------- about, foot ---------- */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 12px 40px;
-  width: var(--w);
-  margin: 0 auto;
-  padding: clamp(72px, 12vh, 120px) 0;
-}
-.about h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
-.about p { color: var(--ink-soft); text-wrap: pretty; }
-
+/* ---------- foot ---------- */
 .foot {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10px 24px;
   width: var(--w);
-  margin: 0 auto;
+  margin: clamp(64px, 10vh, 104px) auto 0;
   padding: 24px 0 44px;
   border-top: 1px solid rgba(29, 26, 24, .12);
   font-size: 14px;
@@ -203,7 +194,6 @@ a:focus-visible {
   .card { border-radius: 20px; }
   .card a { padding: 10px 10px 16px; gap: 12px; }
   .card-note a { min-height: 0; padding: 18px; }
-  .about { grid-template-columns: minmax(0, 1fr); }
   .foot small { margin-left: 0; width: 100%; }
 }
 
