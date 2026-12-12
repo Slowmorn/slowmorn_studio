@@ -274,3 +274,5 @@ body.web.narrow .callout .t { padding-left: 46px; }
 body.web.narrow #tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 body.web.narrow #tabs::-webkit-scrollbar { display: none; }
 body.web.narrow .tab { padding: 0 10px; flex: none; }
+#card .credit a { color: inherit; text-decoration: none; }
+#card .credit a:hover { text-decoration: underline; }

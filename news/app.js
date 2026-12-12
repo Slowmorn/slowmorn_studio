@@ -7,11 +7,11 @@
   const params = new URLSearchParams(location.search);
   const MODE = document.body.dataset.mode || (params.get("mode") === "video" ? "video" : "web");
   const LANG = document.body.dataset.lang || "en";
-  const week = params.get("week") || "2026-12-01_07";
+  const week = params.get("week") || "2026-12-06_12";
   document.body.classList.add(MODE);
   const UI = {
-    en: { series: "THIS WEEK ON THE MAP", all: "All", sources: "Sources: ", photo: (u) => `Photo: ${u} / Pixabay (illustrative)`, stories: (n) => `${n} stories`, more: (c, n) => `More from ${c} · ${n}` },
-    ko: { series: "이번 주 세계 지도", all: "전체", sources: "출처: ", photo: (u) => `사진: ${u} / Pixabay (참고 이미지)`, stories: (n) => `${n}건`, more: (c, n) => `${c} 다른 소식 ${n}건` },
+    en: { series: "THIS WEEK ON THE MAP", all: "All", sources: "Sources: ", photo: (t) => t.source === "Wikimedia Commons" ? `Photo: ${t.user} / Wikimedia Commons (${t.license})` : `Photo: ${t.user} / Pixabay (illustrative)`, stories: (n) => `${n} stories`, more: (c, n) => `More from ${c} · ${n}` },
+    ko: { series: "이번 주 세계 지도", all: "전체", sources: "출처: ", photo: (t) => t.source === "Wikimedia Commons" ? `사진: ${t.user} / 위키미디어 커먼즈 (${t.license})` : `사진: ${t.user} / Pixabay (참고 이미지)`, stories: (n) => `${n}건`, more: (c, n) => `${c} 다른 소식 ${n}건` },
   }[LANG];
   if (params.has("clean")) document.body.classList.add("clean");
 
@@ -193,7 +193,9 @@
     for (const iso of s.countries) countryEl.get(iso)?.classList.add("lit");
     $("card").style.setProperty("--c", color);
     $("cThumb").src = s.thumb ? s.thumb.src : "";
-    $("cCredit").textContent = s.thumb ? UI.photo(s.thumb.user) : "";
+    // photo credit links to the source page (CC licences require attribution with a link)
+    const cr = $("cCredit"); cr.textContent = "";
+    if (s.thumb) { const a = el("a", null, UI.photo(s.thumb)); a.href = s.thumb.page; a.target = "_blank"; a.rel = "noopener"; cr.appendChild(a); }
     $("cFlags").replaceChildren(...s.flags.map((cc) => Object.assign(el("i"), { style: `background-image:url(${flagUrl(cc)})` })));
     $("cLayer").textContent = layerLabel(LAYER[s.layer]);
     $("cLayer").style.background = color;

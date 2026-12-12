@@ -1,0 +1,1932 @@
+{
+  "week": "2026-12-06_12",
+  "label": "Dec 6 – 12, 2026",
+  "label_ko": "2026년 12월 6일 – 12일",
+  "title": "This Week on the Map",
+  "alsoThisWeek": [
+    {
+      "place": "Krasnodar Krai, Russia",
+      "lat": 45.22,
+      "lon": 39.22,
+      "text": "Drones hit a Rosneft oil depot in Dinskaya",
+      "src": "https://news.liga.net/en/war/news/drones-attacked-a-rosneft-oil-depot-in-russias-krasnodar-krai"
+    },
+    {
+      "place": "Cabo Delgado, Mozambique",
+      "lat": -13.0,
+      "lon": 39.0,
+      "text": "Insurgent attacks displace nearly 55,000 people (UN OCHA)",
+      "src": "https://thedefensepost.com/2026/12/09/insurgent-attacks-northern-mozambique/"
+    }
+  ],
+  "layers": [
+    {
+      "id": "economy",
+      "label": "Economy",
+      "color": "#4ADE9B",
+      "label_ko": "경제"
+    },
+    {
+      "id": "society",
+      "label": "Society",
+      "color": "#FF8A6B",
+      "label_ko": "사회"
+    },
+    {
+      "id": "tech",
+      "label": "Tech & Science",
+      "color": "#FF7AC6",
+      "label_ko": "테크·과학"
+    },
+    {
+      "id": "culture",
+      "label": "Culture & Content",
+      "color": "#C8E06A",
+      "label_ko": "문화·콘텐츠"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "color": "#5BD3E6",
+      "label_ko": "기타"
+    }
+  ],
+  "stories": [
+    {
+      "id": "fed",
+      "layer": "economy",
+      "place": "Washington, D.C., US",
+      "lat": 38.89,
+      "lon": -77.04,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "us dollar bills",
+      "dates": "Dec 9",
+      "short": "Fed raises rates again",
+      "headline": "The Fed raises rates for the second time this year",
+      "points": [
+        "The Federal Reserve lifted its key rate by a quarter point to 4.00–4.25%, in a unanimous 12–0 vote.",
+        "Officials' projections point to more hikes in 2027.",
+        "It went ahead despite President Trump's renewed calls for lower borrowing costs."
+      ],
+      "context": "Higher US rates pull money toward the dollar and raise borrowing costs well beyond America.",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+        },
+        {
+          "name": "J.P. Morgan (Chase)",
+          "url": "https://www.chase.com/personal/investments/learning-and-insights/article/december-2026-federal-reserve-raises-rates-25-basis-points"
+        }
+      ],
+      "ko": {
+        "place": "미국 워싱턴 D.C.",
+        "short": "미국 연준, 또 금리 인상",
+        "headline": "미국 연준, 올해 두 번째 금리 인상",
+        "points": [
+          "연준이 기준금리를 0.25%p 올려 4.00~4.25%로 정했다. 위원 12명 전원 찬성이었다.",
+          "위원들의 전망은 2027년에도 추가 인상을 가리킨다.",
+          "트럼프 대통령이 다시 금리 인하를 요구했지만 인상을 강행했다."
+        ],
+        "context": "미국 금리가 오르면 돈이 달러로 몰리고, 다른 나라의 대출 비용도 함께 오른다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/fed.jpg",
+        "user": "Federalreserve",
+        "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
+        "source": "Wikimedia Commons",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "boc",
+      "layer": "economy",
+      "place": "Ottawa, Canada",
+      "lat": 45.42,
+      "lon": -75.7,
+      "zoom": 4,
+      "countries": [
+        "124"
+      ],
+      "flags": [
+        "ca"
+      ],
+      "thumbQuery": "ottawa parliament",
+      "dates": "Dec 9",
+      "short": "Canada hikes again",
+      "headline": "Canada raises rates for a second meeting in a row",
+      "points": [
+        "The Bank of Canada raised its policy rate by a quarter point to 2.75%.",
+        "Governor Tiff Macklem said the hike leans against inflation risks, as energy prices tied to the Iran conflict push costs up.",
+        "Economists expect a pause at the next decision in late January."
+      ],
+      "context": "Its first hike came in October, ending a long run of cuts.",
+      "sources": [
+        {
+          "name": "Bank of Canada",
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+        },
+        {
+          "name": "Advisor.ca",
+          "url": "https://www.advisor.ca/economy/economic-indicators/boc-set-for-final-interest-rate-decision-of-the-year/"
+        }
+      ],
+      "ko": {
+        "place": "캐나다 오타와",
+        "short": "캐나다도 연속 금리 인상",
+        "headline": "캐나다 중앙은행, 두 번 연속 금리 인상",
+        "points": [
+          "캐나다 중앙은행이 기준금리를 0.25%p 올려 2.75%로 정했다.",
+          "매클럼 총재는 이란 전쟁으로 오른 에너지 가격이 물가를 밀어 올릴 위험에 미리 대응한 것이라고 설명했다.",
+          "경제학자들은 1월 말 다음 회의에서는 동결할 것으로 본다."
+        ],
+        "context": "10월 첫 인상으로 그동안 이어진 금리 인하 흐름이 끝났다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/boc.jpg",
+        "user": "Colin Rose from Montreal, Canada",
+        "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Canada_Building_Ottawa_(1).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "rba",
+      "layer": "economy",
+      "place": "Sydney, Australia",
+      "lat": -33.87,
+      "lon": 151.21,
+      "zoom": 4,
+      "countries": [
+        "036"
+      ],
+      "flags": [
+        "au"
+      ],
+      "thumbQuery": "sydney skyline",
+      "dates": "Dec 8",
+      "short": "Australia holds at 18-year high",
+      "headline": "Australia holds rates at their highest since 2008",
+      "points": [
+        "The Reserve Bank of Australia kept its cash rate at 4.85%, a unanimous decision.",
+        "It follows five rate hikes this year.",
+        "Governor Michele Bullock warned 2027 will be a difficult year, with inflation seen above 3% for most of it."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "NAB",
+          "url": "https://www.nab.com.au/news/interest-rates/rba-leaves-the-cash-rate-unchanged-as-expected"
+        },
+        {
+          "name": "SBS News",
+          "url": "https://www.sbs.com.au/news/live-blog/rba-december-2026-interest-rates-decision-live/68mnpoxct"
+        },
+        {
+          "name": "Savings.com.au",
+          "url": "https://www.savings.com.au/news/rba-holds-rates-at-final-meeting-of-2026"
+        }
+      ],
+      "ko": {
+        "place": "호주 시드니",
+        "short": "호주, 18년 만의 고금리 유지",
+        "headline": "호주 중앙은행, 2008년 이후 최고 금리에서 동결",
+        "points": [
+          "호주 중앙은행이 기준금리를 4.85%로 동결했다. 만장일치였다.",
+          "올해에만 다섯 번 금리를 올린 뒤의 첫 동결이다.",
+          "불럭 총재는 내년 물가가 대부분 3%를 넘을 것이라며 2027년이 힘든 해가 될 것이라고 말했다."
+        ],
+        "context": "",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/rba.jpg",
+        "user": "pattyjansen",
+        "page": "https://pixabay.com/photos/sydney-opera-house-sydney-354375/"
+      }
+    },
+    {
+      "id": "oil",
+      "layer": "economy",
+      "place": "Strait of Hormuz",
+      "lat": 26.6,
+      "lon": 56.3,
+      "zoom": 4,
+      "countries": [
+        "364",
+        "512",
+        "784"
+      ],
+      "flags": [
+        "ir"
+      ],
+      "thumbQuery": "oil tanker sea",
+      "dates": "Dec 10 · Dec 11",
+      "short": "Oil drops 6%",
+      "headline": "Oil falls 6% to its lowest since August",
+      "points": [
+        "The US House voted 213–208 for a resolution to stop military operations against Iran unless Congress authorises them (Dec 10).",
+        "The same day, Israel's parliament replaced Prime Minister Netanyahu.",
+        "Brent crude fell about 6% to $84.77 a barrel on Dec 11 as the war premium faded."
+      ],
+      "context": "The House measure still needs the Senate and would likely face a veto; analysts say tanker traffic through Hormuz is not back to normal.",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html"
+        },
+        {
+          "name": "Al-Monitor",
+          "url": "https://www.al-monitor.com/originals/2026/12/oil-plunges-nearly-6-after-iran-war-powers-vote-netanyahu-ouster"
+        }
+      ],
+      "ko": {
+        "place": "호르무즈 해협",
+        "short": "유가 6% 급락",
+        "headline": "국제유가 6% 급락, 8월 이후 최저",
+        "points": [
+          "미국 하원이 의회 승인 없는 대이란 군사작전을 멈추라는 결의안을 213 대 208로 통과시켰다 (12월 10일).",
+          "같은 날 이스라엘 의회는 네타냐후 총리를 교체했다.",
+          "전쟁 위험 프리미엄이 빠지면서 12월 11일 브렌트유가 약 6% 내린 배럴당 84.77달러에 마감했다."
+        ],
+        "context": "하원 결의안은 상원을 통과해야 하고 대통령 거부권도 남아 있다. 호르무즈 해협 유조선 통행은 아직 정상이 아니다.",
+        "dates": "12월 10일 · 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/oil.jpg",
+        "user": "MODIS Land Rapid Response Team, NASA GSFC",
+        "page": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg",
+        "source": "Wikimedia Commons",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "china_trade",
+      "layer": "economy",
+      "place": "Beijing, China",
+      "lat": 39.9,
+      "lon": 116.4,
+      "zoom": 4,
+      "countries": [
+        "156"
+      ],
+      "flags": [
+        "cn"
+      ],
+      "thumbQuery": "container port cranes",
+      "dates": "Dec 8",
+      "short": "China's exports jump 30%",
+      "headline": "China's exports jump 30% as its trade surplus nears a record",
+      "points": [
+        "November exports rose 30.2% from a year earlier to $429.7 billion; imports rose 41.8%.",
+        "Exports to the US were up 40.2%, to the EU up 24.6%.",
+        "The surplus for January–November reached $1.16 trillion, close to last year's record."
+      ],
+      "context": "Demand for AI hardware — chips, servers, routers — is a big part of the surge.",
+      "sources": [
+        {
+          "name": "South China Morning Post",
+          "url": "https://scmp.com/economy/china-economy/article/3377216/china-exports-jump-302-imports-surge-418-november-trade-surplus-nears-record"
+        },
+        {
+          "name": "AP (via AJC)",
+          "url": "https://www.ajc.com/news/2026/12/chinas-trade-surplus-is-on-track-for-a-record-year-as-november-exports-soar/"
+        }
+      ],
+      "ko": {
+        "place": "중국 베이징",
+        "short": "중국 수출 30% 급증",
+        "headline": "중국 수출 30% 급증, 무역흑자 사상 최대 눈앞",
+        "points": [
+          "11월 수출이 1년 전보다 30.2% 늘어난 4,297억 달러를 기록했다. 수입은 41.8% 늘었다.",
+          "미국으로의 수출은 40.2%, 유럽연합으로는 24.6% 늘었다.",
+          "1~11월 무역흑자는 1조 1,600억 달러로 지난해 기록에 바짝 다가섰다."
+        ],
+        "context": "반도체, 서버, 라우터 같은 AI 장비 수요가 급증세를 이끌었다.",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/china_trade.jpg",
+        "user": "LoboStudioHamburg",
+        "page": "https://pixabay.com/photos/port-container-ship-night-7418239/"
+      }
+    },
+    {
+      "id": "japan_gdp",
+      "layer": "economy",
+      "place": "Tokyo, Japan",
+      "lat": 35.69,
+      "lon": 139.69,
+      "zoom": 4,
+      "countries": [
+        "392"
+      ],
+      "flags": [
+        "jp"
+      ],
+      "thumbQuery": "tokyo street",
+      "dates": "Dec 8",
+      "short": "Japan's economy shrank more",
+      "headline": "Japan's economy shrank more than first thought",
+      "points": [
+        "Revised data show GDP fell at an annualised 0.8% in July–September, worse than the first estimate of 0.1%.",
+        "Weaker exports and companies running down stock dragged growth.",
+        "Business investment was revised up slightly."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/business/business-news/2026/12/08/japan039s-q3-gdp-contracts-more-than-initially-estimated-on-weak-exports"
+        },
+        {
+          "name": "Hürriyet Daily News",
+          "url": "https://www.hurriyetdailynews.com/japans-third-quarter-contraction-revised-down-to-0-8-percent-230290"
+        }
+      ],
+      "ko": {
+        "place": "일본 도쿄",
+        "short": "일본 성장률, 더 나빴다",
+        "headline": "일본 3분기 경제, 처음 발표보다 더 줄었다",
+        "points": [
+          "수정 집계에서 7~9월 GDP가 연율 0.8% 감소했다. 처음 발표한 0.1% 감소보다 나쁘다.",
+          "수출 부진과 기업들의 재고 감소가 성장률을 끌어내렸다.",
+          "기업 설비투자는 소폭 상향 수정됐다."
+        ],
+        "context": "",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/japan_gdp.jpg",
+        "user": "thepoorphotographer",
+        "page": "https://pixabay.com/photos/tokyo-woman-market-city-people-4436914/"
+      }
+    },
+    {
+      "id": "brazil_tax",
+      "layer": "economy",
+      "place": "São Paulo, Brazil",
+      "lat": -23.55,
+      "lon": -46.63,
+      "zoom": 4,
+      "countries": [
+        "076"
+      ],
+      "flags": [
+        "br"
+      ],
+      "thumbQuery": "sao paulo brazil",
+      "dates": "Dec 7",
+      "short": "Brazil to tax big tech and banks",
+      "headline": "Brazil plans new taxes on big tech and banks; stocks slide",
+      "points": [
+        "The Lula government unveiled the second stage of its budget package.",
+        "It raises banks' profit-based social contribution from 20% to 25% and adds a levy on big tech's revenue in Brazil.",
+        "The Ibovespa fell 0.83% as bank shares dropped."
+      ],
+      "context": "Washington has said a digital levy would discriminate against US companies.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/brazil-proposes-tax-on-big-tech-companies"
+        },
+        {
+          "name": "Times Brasil (CNBC)",
+          "url": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-cai-083-apos-pacote-fiscal-frustrar-mercado-com-mais-impostos-para-bancos-e-investidores/"
+        }
+      ],
+      "ko": {
+        "place": "브라질 상파울루",
+        "short": "브라질, 빅테크·은행에 새 세금",
+        "headline": "브라질, 빅테크와 은행에 세금 더 걷는다… 증시 하락",
+        "points": [
+          "룰라 정부가 재정 건전화 대책 2단계를 내놨다.",
+          "은행의 이익 기반 사회기여금을 20%에서 25%로 올리고, 빅테크의 브라질 매출에 새 부담금을 매긴다.",
+          "은행주가 떨어지면서 보베스파 지수가 0.83% 내렸다."
+        ],
+        "context": "미국은 디지털 부담금이 미국 기업을 차별한다고 반발해 왔다.",
+        "dates": "12월 7일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/brazil_tax.jpg",
+        "user": "Rafael Matsunaga",
+        "page": "https://commons.wikimedia.org/wiki/File:Sao_Paulo_Stock_Exchange.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "id": "israel_pm",
+      "layer": "society",
+      "place": "Jerusalem, Israel",
+      "lat": 31.78,
+      "lon": 35.22,
+      "zoom": 4,
+      "countries": [
+        "376"
+      ],
+      "flags": [
+        "il"
+      ],
+      "thumbQuery": "jerusalem old city",
+      "dates": "Dec 10",
+      "short": "Eisenkot replaces Netanyahu",
+      "headline": "Israel's parliament ousts Netanyahu; Eisenkot is prime minister",
+      "points": [
+        "The Knesset approved Gadi Eisenkot's government 58–50.",
+        "Eisenkot was sworn in as Israel's 15th prime minister right after the vote.",
+        "His minority government relies on abstentions from Arab parties and support from an ultra-Orthodox party."
+      ],
+      "context": "Last week he told the president he had formed a government, hours before his deadline.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+        },
+        {
+          "name": "PBS NewsHour (AP)",
+          "url": "https://www.pbs.org/newshour/world/eisenkot-sworn-in-as-israels-next-prime-minister-after-winning-vote-in-parliament"
+        },
+        {
+          "name": "UPI",
+          "url": "https://www.upi.com/Top_News/World-News/2026/12/10/knesset-vote-for-new-coaltion-government/2701796894290"
+        }
+      ],
+      "ko": {
+        "place": "이스라엘 예루살렘",
+        "short": "네타냐후 퇴진, 아이젠코트 총리 취임",
+        "headline": "이스라엘 의회, 네타냐후 끌어내리고 아이젠코트 정부 승인",
+        "points": [
+          "크네세트(의회)가 가디 아이젠코트 정부를 찬성 58, 반대 50으로 승인했다.",
+          "아이젠코트는 표결 직후 이스라엘의 15번째 총리로 취임했다.",
+          "과반에 못 미치는 소수 정부라 아랍계 정당의 기권과 초정통파 정당의 지지에 기대고 있다."
+        ],
+        "context": "지난주 그는 마감 몇 시간 전 대통령에게 정부 구성 성공을 알렸다.",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/israel_pm.jpg",
+        "user": "Ronen Horesh",
+        "page": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_(R_H_3639).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "korea_court",
+      "layer": "society",
+      "place": "National Assembly, Seoul",
+      "lat": 37.53,
+      "lon": 126.91,
+      "zoom": 4,
+      "countries": [
+        "410"
+      ],
+      "flags": [
+        "kr"
+      ],
+      "thumbQuery": "court gavel",
+      "dates": "Dec 10",
+      "short": "Korea impeaches its chief justice",
+      "headline": "South Korea's parliament impeaches the chief justice — a first",
+      "points": [
+        "The motion against Chief Justice Jo Hee-de passed with 169 votes; the main opposition People Power Party did not vote.",
+        "It is the first time a chief justice has been impeached; his duties are suspended until the Constitutional Court rules.",
+        "The ruling bloc cites six grounds, including inaction during the December 2024 martial law bid."
+      ],
+      "context": "Critics, including a UN special rapporteur, warn the move threatens judicial independence.",
+      "sources": [
+        {
+          "name": "News1",
+          "url": "https://www.news1.kr/politics/assembly/6382824"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/south-koreas-governing-party-files-motion-to-impeach-chief-justice"
+        }
+      ],
+      "ko": {
+        "place": "서울 국회",
+        "short": "조희대 대법원장 탄핵소추",
+        "headline": "국회, 조희대 대법원장 탄핵소추안 가결… 헌정사 처음",
+        "points": [
+          "탄핵소추안이 찬성 169표로 통과됐다. 국민의힘은 표결에 참여하지 않았다.",
+          "대법원장 탄핵소추안이 가결된 것은 헌정사상 처음이다. 헌법재판소 결정 때까지 직무가 정지되고 천대엽 대법관이 권한을 대행한다.",
+          "여당은 12·3 비상계엄 당시 사법부 수호 조치를 하지 않은 점 등 6가지 사유를 들었다."
+        ],
+        "context": "유엔 특별보고관 등은 사법부 독립을 해칠 수 있다고 우려했다.",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/korea_court.jpg",
+        "user": "Seoul Institute",
+        "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_of_Korea_(2020).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "riyadh_tower",
+      "layer": "society",
+      "place": "Riyadh, Saudi Arabia",
+      "lat": 24.71,
+      "lon": 46.68,
+      "zoom": 4,
+      "countries": [
+        "682",
+        "887"
+      ],
+      "flags": [
+        "sa",
+        "ye"
+      ],
+      "thumbQuery": "riyadh skyline night",
+      "dates": "Dec 9",
+      "short": "Houthis hit Riyadh's Kingdom Tower",
+      "headline": "Houthi strike hits Riyadh's Kingdom Tower, wounding 13",
+      "points": [
+        "The landmark skyscraper was damaged a day after the Houthis called it a 'legitimate target'; six of the wounded were foreigners.",
+        "It was the third strike on a building in Riyadh's Olaya district in under a week.",
+        "A Saudi strike on a power station in Sanaa the same day killed eight, according to the Houthi health ministry."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site"
+        },
+        {
+          "name": "The National",
+          "url": "https://www.thenationalnews.com/news/gulf/2026/12/09/latest-saudi-arabia-photos-kingdom-tower-riyadh-houthi-strike/"
+        }
+      ],
+      "ko": {
+        "place": "사우디아라비아 리야드",
+        "short": "후티, 리야드 킹덤타워 타격",
+        "headline": "후티 공격에 리야드 킹덤타워 파손, 13명 부상",
+        "points": [
+          "후티가 '정당한 표적'이라고 경고한 다음 날 랜드마크 빌딩이 공격받았다. 부상자 중 6명은 외국인이다.",
+          "리야드 올라야 지구 건물이 공격받은 것은 일주일도 안 돼 세 번째다.",
+          "같은 날 사우디군이 예멘 사나의 발전소를 공습해 8명이 숨졌다고 후티 보건부가 밝혔다."
+        ],
+        "context": "",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/riyadh_tower.jpg",
+        "user": "Wajahat Mahmood from Perth, Australia",
+        "page": "https://commons.wikimedia.org/wiki/File:Kingdom_Centre,_Riyadh_(6129688934).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 2.0"
+      }
+    },
+    {
+      "id": "beirut",
+      "layer": "society",
+      "place": "Beirut, Lebanon",
+      "lat": 33.89,
+      "lon": 35.5,
+      "zoom": 4,
+      "countries": [
+        "422"
+      ],
+      "flags": [
+        "lb"
+      ],
+      "thumbQuery": "lebanon beirut",
+      "dates": "Dec 9",
+      "short": "Hezbollah supporters block Beirut",
+      "headline": "Hezbollah supporters shut Beirut's roads for hours",
+      "points": [
+        "Protesters blocked roads around the capital, including the airport road, with burning tyres and earth barricades.",
+        "It was the ninth and largest day of protests; the army reopened most roads after several hours.",
+        "The trigger: the government sent the seizure of a Hezbollah explosives shipment to a judicial body."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/9/beirut-roads-reopen-after-ninth-and-largest-day-of-hezbollah-protests"
+        },
+        {
+          "name": "Al-Monitor",
+          "url": "https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-block-roads-hours-show-force-against-govt"
+        }
+      ],
+      "ko": {
+        "place": "레바논 베이루트",
+        "short": "헤즈볼라 지지자들, 베이루트 봉쇄",
+        "headline": "헤즈볼라 지지자들, 베이루트 도로 몇 시간 봉쇄",
+        "points": [
+          "시위대가 불타는 타이어와 흙더미로 공항 도로를 비롯한 수도 주변 도로를 막았다.",
+          "9일째 이어진 시위 중 최대 규모였다. 군이 몇 시간 뒤 대부분의 도로를 다시 열었다.",
+          "정부가 압수한 헤즈볼라 폭발물 사건을 사법기관에 넘긴 것이 시위의 발단이다."
+        ],
+        "context": "",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/beirut.jpg",
+        "user": "djedj",
+        "page": "https://pixabay.com/photos/building-facade-wall-stone-3678421/"
+      }
+    },
+    {
+      "id": "pak_afg",
+      "layer": "society",
+      "place": "Pakistan–Afghanistan border",
+      "lat": 30.3,
+      "lon": 64.5,
+      "zoom": 4,
+      "countries": [
+        "586",
+        "004"
+      ],
+      "flags": [
+        "pk",
+        "af"
+      ],
+      "thumbQuery": "desert mountains",
+      "dates": "Dec 7 – 9",
+      "short": "Pakistan and Afghanistan trade strikes",
+      "headline": "Pakistan and Afghanistan trade airstrikes after a mine attack",
+      "points": [
+        "Pakistan said its airstrikes in Afghanistan killed more than 36 militants linked to last week's attack on the Reko Diq mine.",
+        "Afghanistan said it struck Pakistan's Balochistan province in return; neither side's tolls can be independently checked.",
+        "Islamabad calls the border conflict an 'open war'; hundreds have died since February."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/news/world/2026/12/09/afghanistan-says-it-struck-targets-in-pakistan039s-balochistan-in-retaliation-for-airstrikes"
+        },
+        {
+          "name": "GV Wire (AP)",
+          "url": "https://gvwire.com/2026/12/08/afghanistan-says-it-struck-targets-in-pakistans-balochistan-in-retaliation-for-airstrikes/"
+        }
+      ],
+      "ko": {
+        "place": "파키스탄·아프가니스탄 국경",
+        "short": "파키스탄–아프간, 공습 주고받아",
+        "headline": "광산 공격 뒤, 파키스탄과 아프가니스탄 공습 주고받아",
+        "points": [
+          "파키스탄은 지난주 레코딕 광산 공격과 연계된 무장대원 36명 이상을 아프간 공습으로 사살했다고 밝혔다.",
+          "아프가니스탄은 보복으로 파키스탄 발루치스탄주를 공격했다고 밝혔다. 양측 피해 규모는 독립적으로 확인되지 않았다.",
+          "파키스탄 정부는 이 국경 분쟁을 '전면전'이라 부른다. 2월 이후 수백 명이 숨졌다."
+        ],
+        "context": "",
+        "dates": "12월 7~9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/pak_afg.jpg",
+        "user": "Makalu",
+        "page": "https://pixabay.com/photos/pakistan-mountains-sand-desert-10389998/"
+      }
+    },
+    {
+      "id": "putin",
+      "layer": "society",
+      "place": "Moscow, Russia",
+      "lat": 55.75,
+      "lon": 37.62,
+      "zoom": 4,
+      "countries": [
+        "643"
+      ],
+      "flags": [
+        "ru"
+      ],
+      "thumbQuery": "moscow kremlin",
+      "dates": "Dec 10",
+      "short": "Putin: war ends with all of Donbas",
+      "headline": "Putin says the war ends only when Russia takes all of Donbas",
+      "points": [
+        "At his four-hour year-end news conference, Putin called the capture of Ukraine's Donbas 'inevitable'.",
+        "He claimed Russia has far more battlefield nuclear weapons than NATO.",
+        "He forecast about 1% growth for 2026 and admitted a 'small' fuel shortage after Ukrainian strikes on refineries."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/10/g-s1-158613/russia-putin-end-of-year-news-conference"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/10/russia-putin-annual-news-conference-ukraine-war.html"
+        },
+        {
+          "name": "PBS NewsHour (AP)",
+          "url": "https://www.pbs.org/newshour/world/putin-boasts-about-russias-position-in-ukraine-and-nuclear-arsenal-in-his-year-end-news-conference"
+        }
+      ],
+      "ko": {
+        "place": "러시아 모스크바",
+        "short": "푸틴 \"돈바스 다 가져야 끝\"",
+        "headline": "푸틴 \"돈바스 전체를 차지해야 전쟁 끝난다\"",
+        "points": [
+          "푸틴 대통령은 4시간 동안 이어진 연말 기자회견에서 우크라이나 돈바스 점령이 '불가피하다'고 말했다.",
+          "러시아의 전술핵무기가 나토보다 훨씬 많다고 과시했다.",
+          "올해 성장률은 1% 안팎으로 내다봤고, 우크라이나의 정유시설 공격으로 '약간의' 연료 부족이 있다고 인정했다."
+        ],
+        "context": "",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/putin.jpg",
+        "user": "Kremlin.ru",
+        "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2025-12-02).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "ebola",
+      "layer": "society",
+      "place": "Eastern DR Congo",
+      "lat": -0.9,
+      "lon": 29.2,
+      "zoom": 4,
+      "countries": [
+        "180"
+      ],
+      "flags": [
+        "cd"
+      ],
+      "thumbQuery": "medical protective suit",
+      "dates": "Dec 9",
+      "short": "WHO asks for a truce to fight Ebola",
+      "headline": "WHO chief asks the UN to demand a truce to fight Ebola in Congo",
+      "points": [
+        "The WHO head urged the Security Council to demand a ceasefire of at least six months in eastern Congo.",
+        "Fighting has cut off several health zones; WHO warned containment could become 'nearly impossible'.",
+        "As of Dec 2, the outbreak had 12,550 cases and 6,209 deaths."
+      ],
+      "context": "It is the fastest-growing Ebola outbreak on record, caused by the Bundibugyo virus, which has no approved vaccine.",
+      "sources": [
+        {
+          "name": "AP (via AJC)",
+          "url": "https://www.ajc.com/news/2026/12/un-health-chief-urges-un-to-demand-a-truce-to-tackle-ebola-epidemic-in-congo/"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/8/ebola-outbreak-set-to-worsen-in-drc-amid-ongoing-clashes-who-warns"
+        }
+      ],
+      "ko": {
+        "place": "콩고민주공화국 동부",
+        "short": "WHO \"에볼라 막으려면 휴전을\"",
+        "headline": "WHO 사무총장 \"에볼라 대응 위해 콩고 휴전 요구해 달라\"",
+        "points": [
+          "WHO 사무총장이 유엔 안보리에 콩고 동부에서 최소 6개월 휴전을 요구해 달라고 호소했다.",
+          "교전으로 여러 보건 구역이 고립됐고, WHO는 확산 억제가 '거의 불가능'해질 수 있다고 경고했다.",
+          "12월 2일 기준 확진 12,550명, 사망 6,209명이다."
+        ],
+        "context": "기록상 가장 빠르게 번지는 에볼라 유행이다. 원인인 분디부교 바이러스에는 승인된 백신이 없다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/ebola.jpg",
+        "user": "CDC/Cynthia Goldsmith",
+        "page": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg",
+        "source": "Wikimedia Commons",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "broadcom",
+      "layer": "tech",
+      "place": "Palo Alto, California, US",
+      "lat": 37.44,
+      "lon": -122.14,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "computer chip circuit",
+      "dates": "Dec 9",
+      "short": "Broadcom's AI chip sales triple",
+      "headline": "Broadcom's AI chip revenue more than triples",
+      "points": [
+        "Quarterly AI chip revenue rose 245% from a year earlier to $22.3 billion.",
+        "Total revenue nearly doubled to $35.4 billion.",
+        "It expects about $26 billion in AI chip revenue next quarter."
+      ],
+      "context": "Broadcom designs custom AI chips for big tech companies, a rival path to Nvidia's GPUs.",
+      "sources": [
+        {
+          "name": "Broadcom",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026"
+        },
+        {
+          "name": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/news/world/2026/12/10/broadcom-quarterly-revenue-surges-97-pct-on-strong-ai-chip-demand"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 팰로앨토",
+        "short": "브로드컴 AI 칩 매출 3배",
+        "headline": "브로드컴, AI 칩 매출 1년 새 3배 넘게",
+        "points": [
+          "분기 AI 반도체 매출이 1년 전보다 245% 늘어난 223억 달러를 기록했다.",
+          "전체 매출은 거의 두 배인 354억 달러로 늘었다.",
+          "다음 분기 AI 반도체 매출은 약 260억 달러로 예상했다."
+        ],
+        "context": "브로드컴은 빅테크 기업용 맞춤형 AI 칩을 설계한다. 엔비디아 GPU와 다른 길이다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/broadcom.jpg",
+        "user": "blickpixel",
+        "page": "https://pixabay.com/photos/board-electronics-computer-453758/"
+      }
+    },
+    {
+      "id": "bepicolombo",
+      "layer": "tech",
+      "place": "Mercury (ESA control, Darmstadt)",
+      "lat": 49.87,
+      "lon": 8.62,
+      "zoom": 4,
+      "countries": [
+        "276"
+      ],
+      "flags": [
+        "eu",
+        "jp"
+      ],
+      "thumbQuery": "mercury planet",
+      "dates": "Dec 9",
+      "short": "Two spacecraft now orbit Mercury",
+      "headline": "Europe and Japan's Mercury probes split into two orbiters",
+      "points": [
+        "ESA's MPO and Japan's Mio separated in orbit around Mercury late on Dec 9; JAXA picked up Mio's first signal about an hour later.",
+        "It makes BepiColombo the first mission with two spacecraft orbiting Mercury at once.",
+        "The pair arrived on Nov 21 after an eight-year trip; science starts in April 2027."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "ESA",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury"
+        },
+        {
+          "name": "Nature",
+          "url": "https://www.nature.com/articles/d41586-026-03803-8"
+        }
+      ],
+      "ko": {
+        "place": "수성 (독일 다름슈타트 ESA 관제센터)",
+        "short": "수성 궤도에 탐사선 두 대",
+        "headline": "유럽·일본 수성 탐사선, 두 대로 분리 성공",
+        "points": [
+          "유럽우주국의 MPO와 일본의 미오(Mio)가 12월 9일 밤 수성 궤도에서 분리됐다. 약 1시간 뒤 JAXA가 미오의 첫 신호를 받았다.",
+          "베피콜롬보는 탐사선 두 대가 동시에 수성을 도는 첫 임무가 됐다.",
+          "8년 비행 끝에 11월 21일 수성에 도착했고, 본격 관측은 2027년 4월부터다."
+        ],
+        "context": "",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/bepicolombo.jpg",
+        "user": "ESA/BepiColombo/MTM",
+        "page": "https://commons.wikimedia.org/wiki/File:BepiColombo_hugs_Mercury_ESA24939504.png",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 3.0 igo"
+      }
+    },
+    {
+      "id": "nobel_peace",
+      "layer": "other",
+      "place": "Oslo, Norway",
+      "lat": 59.91,
+      "lon": 10.73,
+      "zoom": 4,
+      "countries": [
+        "578"
+      ],
+      "flags": [
+        "no",
+        "za"
+      ],
+      "thumbQuery": "oslo city hall",
+      "dates": "Dec 10",
+      "short": "Navi Pillay receives the Peace Prize",
+      "headline": "Navi Pillay receives the Nobel Peace Prize in Oslo",
+      "points": [
+        "South African jurist Navi Pillay, 85, received the prize at Oslo City Hall.",
+        "She is a former UN human rights chief; the committee honoured her work for peace through international law.",
+        "2026 marks 125 years of the Peace Prize."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Nobel Prize",
+          "url": "https://www.nobelprize.org/prizes/peace/2026/prize-announcement/"
+        },
+        {
+          "name": "The Korea Herald",
+          "url": "https://biz.heraldcorp.com/article/10898006"
+        }
+      ],
+      "ko": {
+        "place": "노르웨이 오슬로",
+        "short": "나비 필레이, 노벨평화상 수상",
+        "headline": "나비 필레이, 오슬로에서 노벨평화상 받아",
+        "points": [
+          "남아프리카공화국 출신 법률가 나비 필레이(85)가 오슬로 시청에서 상을 받았다.",
+          "유엔 인권최고대표를 지냈고, 국제법을 통한 평화에 힘쓴 공로를 인정받았다.",
+          "올해는 노벨평화상 125주년이다."
+        ],
+        "context": "",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/nobel_peace.jpg",
+        "user": "Jonathan Mazin",
+        "page": "https://commons.wikimedia.org/wiki/File:Navi_Pillay_at_the_2026_Nobel_Peace_Prize_Ceremony.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "mexico_wage",
+      "layer": "economy",
+      "place": "Mexico City, Mexico",
+      "lat": 19.43,
+      "lon": -99.13,
+      "zoom": 4,
+      "countries": [
+        "484"
+      ],
+      "flags": [
+        "mx"
+      ],
+      "thumbQuery": "mexico city",
+      "dates": "Dec 7",
+      "short": "Mexico lifts minimum wage 10.5%",
+      "headline": "Mexico raises the minimum wage 10.5% and starts cutting the work week",
+      "points": [
+        "From Jan 1 the daily minimum wage rises 10.5% to 348.12 pesos (about $17.60); in the northern border zone it rises 5%.",
+        "The standard work week drops from 48 to 46 hours in 2027, on a path to 40 hours by 2030.",
+        "It is the ninth straight year of increases of at least 10%; the main employers' group backed the deal."
+      ],
+      "context": "Some business voices warn double-digit rises may become hard to sustain.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/7/mexico-raises-minimum-wage-by-10-5-percent-for-2027"
+        },
+        {
+          "name": "Mexico News Daily",
+          "url": "https://mexiconewsdaily.com/politics/sheinbaum-minimum-wage-increase-mondays-mananera-recapped/"
+        }
+      ],
+      "ko": {
+        "place": "멕시코 멕시코시티",
+        "short": "멕시코 최저임금 10.5% 인상",
+        "headline": "멕시코, 최저임금 10.5% 올리고 근로시간 줄이기 시작",
+        "points": [
+          "1월 1일부터 하루 최저임금이 10.5% 오른 348.12페소(약 17.6달러)가 된다. 북부 국경지대는 5% 오른다.",
+          "주당 법정 근로시간은 2027년 48시간에서 46시간으로 줄고, 2030년까지 40시간으로 낮춘다.",
+          "9년 연속 10% 이상 인상이다. 주요 경영자 단체도 합의에 동의했다."
+        ],
+        "context": "일부 기업인들은 두 자릿수 인상이 계속되기는 어렵다고 경고한다.",
+        "dates": "12월 7일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/mexico_wage.jpg",
+        "user": "José Luiz",
+        "page": "https://commons.wikimedia.org/wiki/File:Zocalo_-_West_Side_-_Mexico_2024.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "afd_saxony",
+      "layer": "society",
+      "place": "Magdeburg, Saxony-Anhalt, Germany",
+      "lat": 52.13,
+      "lon": 11.63,
+      "zoom": 4,
+      "countries": [
+        "276"
+      ],
+      "flags": [
+        "de"
+      ],
+      "thumbQuery": "magdeburg germany",
+      "dates": "Dec 8",
+      "short": "Far-right AfD takes a German state",
+      "headline": "Germany's far-right AfD takes power in a state for the first time",
+      "points": [
+        "Saxony-Anhalt's parliament elected the AfD's Ulrich Siegmund, 36, as premier with 44 votes in a second round, two more than needed.",
+        "It is the first far-right state government in Germany since World War II.",
+        "Chancellor Friedrich Merz called it 'a profound turning point'; protesters clashed with police after the vote."
+      ],
+      "context": "The state's intelligence service classifies the local AfD branch as confirmed right-wing extremist; the party is contesting that in court.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt"
+        },
+        {
+          "name": "deutschland.de",
+          "url": "https://www.deutschland.de/en/topic/politics/saxony-anhalt-state-premier-siegmund-afd-election"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://cbsnews.com/news/afd-german-election-saxony-anhalt"
+        }
+      ],
+      "ko": {
+        "place": "독일 작센안할트주 마그데부르크",
+        "short": "독일 극우 AfD, 첫 주정부 장악",
+        "headline": "독일 극우 AfD, 처음으로 주정부 권력 잡았다",
+        "points": [
+          "작센안할트주 의회가 2차 투표에서 AfD의 울리히 지크문트(36)를 주총리로 뽑았다. 필요한 42표보다 2표 많은 44표였다.",
+          "2차 세계대전 이후 독일에서 극우 정당이 주정부를 이끄는 것은 처음이다.",
+          "메르츠 총리는 '중대한 전환점'이라고 말했고, 표결 뒤 시위대와 경찰이 충돌했다."
+        ],
+        "context": "주 정보기관은 이 지역 AfD를 '확인된 극우 단체'로 분류하고 있고, 당은 법원에서 다투고 있다.",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/afd_saxony.jpg",
+        "user": "Roy Zuo",
+        "page": "https://commons.wikimedia.org/wiki/File:(2026)_AfD_Ulrich_Siegmund_160704907.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "nk_missiles",
+      "layer": "society",
+      "place": "Pyongyang, North Korea",
+      "lat": 39.03,
+      "lon": 125.75,
+      "zoom": 4,
+      "countries": [
+        "408"
+      ],
+      "flags": [
+        "kp"
+      ],
+      "thumbQuery": "missile launch",
+      "dates": "Dec 9",
+      "short": "North Korea fires missiles again",
+      "headline": "North Korea fires ballistic missiles days after Kim's China trip",
+      "points": [
+        "North Korea fired several short-range ballistic missiles toward the sea off its east coast.",
+        "They were its first public ballistic launches in about 40 days, days after Kim Jong Un's state visit to Beijing.",
+        "Seoul convened an emergency security meeting and urged Pyongyang to stop."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "South China Morning Post",
+          "url": "https://www.scmp.com/news/asia/east-asia/article/3377444/north-korea-fires-multiple-ballistic-missiles-towards-east-sea-seoul-says"
+        },
+        {
+          "name": "AP (via AJC)",
+          "url": "https://www.ajc.com/news/2026/12/north-korea-resumes-missile-tests-days-after-leader-kims-visit-to-china/"
+        }
+      ],
+      "ko": {
+        "place": "북한 평양",
+        "short": "북한, 탄도미사일 또 발사",
+        "headline": "김정은 방중 며칠 만에, 북한 탄도미사일 발사",
+        "points": [
+          "북한이 동해상으로 단거리 탄도미사일 여러 발을 쏘았다.",
+          "공개적인 탄도미사일 발사는 약 40일 만이다. 김정은의 중국 국빈 방문 며칠 뒤다.",
+          "정부는 긴급 안보회의를 열고 북한에 즉각 중단을 촉구했다."
+        ],
+        "context": "",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/nk_missiles.jpg",
+        "user": "geralt",
+        "page": "https://pixabay.com/photos/rocket-launch-sky-danger-2692779/"
+      }
+    },
+    {
+      "id": "megaspeed",
+      "layer": "tech",
+      "place": "New York, US",
+      "lat": 40.71,
+      "lon": -74.01,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us",
+        "cn"
+      ],
+      "thumbQuery": "server room data center",
+      "dates": "Dec 8",
+      "short": "$2.5bn Nvidia server smuggling case",
+      "headline": "US charges a Chinese CEO over $2.5bn of Nvidia servers sent to China",
+      "points": [
+        "A new indictment adds a Chinese executive accused of financing server purchases for Singapore cloud firm Megaspeed and shipping them to China.",
+        "Prosecutors say about $2.5 billion of servers with Nvidia's top AI chips were diverted, with 'dummy' servers staged to fool auditors.",
+        "No one at Nvidia or Megaspeed is charged; Nvidia says it is cooperating."
+      ],
+      "context": "US export rules bar sending Nvidia's most advanced AI chips to China.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+        },
+        {
+          "name": "AP (via Anchorage Daily News)",
+          "url": "https://www.adn.com/business-economy/2026/12/08/chinese-ceo-working-on-behalf-of-megaspeed-diverted-nvidia-ai-chips-to-china-us-indictment-alleges/"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/08/doj-links-megaspeed-to-multibillion-dollar-nvidia-chip-smuggling-scheme/"
+        }
+      ],
+      "ko": {
+        "place": "미국 뉴욕",
+        "short": "25억 달러 엔비디아 서버 밀반출 기소",
+        "headline": "미국, 엔비디아 서버 25억 달러어치 中 반출 혐의로 중국인 CEO 기소",
+        "points": [
+          "새 공소장은 싱가포르 클라우드 업체 메가스피드를 위해 서버 구매 자금을 대고 중국으로 보낸 혐의로 중국인 경영자를 추가 기소했다.",
+          "검찰은 엔비디아 최신 AI 칩이 들어간 서버 약 25억 달러어치가 빼돌려졌고, 감사를 속이려 '가짜 서버'까지 세워 뒀다고 본다.",
+          "엔비디아나 메가스피드 직원은 기소되지 않았다. 엔비디아는 수사에 협조하고 있다고 밝혔다."
+        ],
+        "context": "미국 수출 규제는 엔비디아의 최첨단 AI 칩을 중국에 보내는 것을 막고 있다.",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/megaspeed.jpg",
+        "user": "极客湾Geekerwan",
+        "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_025.png",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 3.0"
+      }
+    },
+    {
+      "id": "uk_socialban",
+      "layer": "tech",
+      "place": "London, UK",
+      "lat": 51.51,
+      "lon": -0.09,
+      "zoom": 4,
+      "countries": [
+        "826"
+      ],
+      "flags": [
+        "gb"
+      ],
+      "thumbQuery": "teenager smartphone",
+      "dates": "Dec 8",
+      "short": "UK sets date for under-16 social ban",
+      "headline": "UK sets May 2027 start for its under-16 social media ban",
+      "points": [
+        "Rules laid in Parliament set the ban to start on May 26, 2027.",
+        "Up to about 200 services could be covered, including TikTok, YouTube, Instagram, Discord and Pinterest; messaging apps like WhatsApp are not meant to be.",
+        "Platforms that break the rules face fines of up to 10% of global revenue."
+      ],
+      "context": "The UK is modelling the ban on Australia's, which has been in force for a year.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027"
+        },
+        {
+          "name": "Malay Mail (Reuters)",
+          "url": "https://www.malaymail.com/news/world/2026/12/08/uk-to-ban-social-media-for-children-under-16-from-may-2027/246398"
+        }
+      ],
+      "ko": {
+        "place": "영국 런던",
+        "short": "영국, 16세 미만 SNS 금지 날짜 확정",
+        "headline": "영국, 16세 미만 SNS 금지 2027년 5월 시행",
+        "points": [
+          "의회에 제출된 시행령은 2027년 5월 26일부터 금지를 시작하도록 했다.",
+          "틱톡, 유튜브, 인스타그램, 디스코드, 핀터레스트 등 최대 약 200개 서비스가 대상이 될 수 있다. 왓츠앱 같은 메신저는 빠진다.",
+          "규정을 어긴 플랫폼은 전 세계 매출의 최대 10%를 벌금으로 낼 수 있다."
+        ],
+        "context": "영국은 1년째 시행 중인 호주의 금지 제도를 본떴다.",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/uk_socialban.jpg",
+        "user": "ghcassel",
+        "page": "https://pixabay.com/photos/girls-cell-phones-sitting-3481791/"
+      }
+    },
+    {
+      "id": "kaani",
+      "layer": "other",
+      "place": "Laamu Atoll, Maldives",
+      "lat": 1.86,
+      "lon": 73.52,
+      "zoom": 4,
+      "countries": [
+        "462",
+        "144"
+      ],
+      "flags": [
+        "mv",
+        "lk"
+      ],
+      "thumbQuery": "maldives island storm",
+      "dates": "Dec 9 – 11",
+      "short": "Rare cyclone hits the Maldives",
+      "headline": "Cyclone Kaani makes a rare landfall in the Maldives",
+      "points": [
+        "The storm crossed the southern atolls on Dec 11, the first major storm to hit the islands since 1878.",
+        "The president declared a state of disaster the day before; more than 5,000 people spent the night in shelters.",
+        "No deaths were reported; earlier it affected about 23,000 people in Sri Lanka."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "AP (via News4Jax)",
+          "url": "https://www.news4jax.com/news/2026/12/11/cyclone-kaani-makes-rare-landfall-in-maldives-but-no-significant-damage-reported/"
+        },
+        {
+          "name": "Maldives Independent",
+          "url": "https://maldivesindependent.com/kaani"
+        },
+        {
+          "name": "The Star",
+          "url": "https://www.thestar.com.my/news/world/2026/12/09/cyclone-kaani-affects-23000-sri-lankans-with-over-2400-evacuated"
+        }
+      ],
+      "ko": {
+        "place": "몰디브 라무 환초",
+        "short": "몰디브에 드문 사이클론 상륙",
+        "headline": "사이클론 '카아니', 몰디브에 이례적 상륙",
+        "points": [
+          "사이클론이 12월 11일 남부 환초를 지나갔다. 대형 폭풍이 몰디브에 상륙한 것은 1878년 이후 처음이다.",
+          "대통령은 하루 전 재난 사태를 선포했고, 5,000명 넘게 대피소에서 밤을 보냈다.",
+          "사망자는 보고되지 않았다. 앞서 스리랑카에서도 약 2만 3천 명이 피해를 입었다."
+        ],
+        "context": "",
+        "dates": "12월 9~11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/kaani.jpg",
+        "user": "NOAA-21 / VIIRS",
+        "page": "https://commons.wikimedia.org/wiki/File:Kaani_and_Bertrand_2026-12-08_0810Z.png",
+        "source": "Wikimedia Commons",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "game_awards",
+      "layer": "culture",
+      "place": "Los Angeles, California, US",
+      "lat": 34.04,
+      "lon": -118.27,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "video game controller",
+      "dates": "Dec 10",
+      "short": "GTA VI wins Game of the Year",
+      "headline": "'Grand Theft Auto VI' sweeps The Game Awards",
+      "points": [
+        "Rockstar's GTA VI won Game of the Year at the ceremony in Los Angeles.",
+        "It was Rockstar's first Game of the Year and Best Game Direction win.",
+        "Phantom Blade Zero won Best Action Game; Marvel's Wolverine won for accessibility."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/10/g-s1-158848/game-awards-2026-winners-nominees"
+        },
+        {
+          "name": "Billboard",
+          "url": "https://www.billboard.com/music/awards/2026-game-awards-full-nominations-list-winners-list-1236402883/"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 로스앤젤레스",
+        "short": "GTA 6, 올해의 게임",
+        "headline": "'GTA 6', 더 게임 어워드 휩쓸었다",
+        "points": [
+          "락스타의 GTA 6가 로스앤젤레스에서 열린 시상식에서 올해의 게임에 뽑혔다.",
+          "락스타가 올해의 게임과 최우수 게임 디렉션상을 받은 것은 처음이다.",
+          "최우수 액션 게임은 '팬텀 블레이드 제로', 접근성 혁신상은 '마블 울버린'이 받았다."
+        ],
+        "context": "",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/game_awards.jpg",
+        "user": "InspiredImages",
+        "page": "https://pixabay.com/photos/ps4-playstation-playstation-4-2326616/"
+      }
+    },
+    {
+      "id": "golden_globes",
+      "layer": "culture",
+      "place": "Beverly Hills, California, US",
+      "lat": 34.07,
+      "lon": -118.4,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "cinema film reel",
+      "dates": "Dec 7",
+      "short": "'The Odyssey' leads Golden Globe nods",
+      "headline": "'The Odyssey' leads the Golden Globe nominations",
+      "points": [
+        "'The Odyssey' earned nine nominations, including best picture and best director.",
+        "On TV, 'Beef' leads with five nominations.",
+        "The ceremony is on Jan 10, 2027, the first big stop of awards season."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "NPR (via KUOW)",
+          "url": "https://www.kuow.org/npr-news/2026-12-07/2027-golden-globe-nominations-the-full-list"
+        },
+        {
+          "name": "ABC7",
+          "url": "https://abc7.com/story/2027-golden-globes-every-nominee-film-television-podcast/20127867/"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 비벌리힐스",
+        "short": "골든글로브 후보, '오디세이' 최다",
+        "headline": "골든글로브 후보 발표, '오디세이' 9개 부문 최다",
+        "points": [
+          "영화 '오디세이'가 작품상과 감독상을 포함해 9개 부문 후보에 올랐다.",
+          "TV 부문에서는 '성난 사람들(Beef)'이 5개로 가장 많다.",
+          "시상식은 2027년 1월 10일이다. 할리우드 시상식 시즌의 첫 관문이다."
+        ],
+        "context": "",
+        "dates": "12월 7일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/golden_globes.jpg",
+        "user": "15299",
+        "page": "https://pixabay.com/photos/film-photography-negatives-102681/"
+      }
+    },
+    {
+      "id": "netflix_worldcup",
+      "layer": "culture",
+      "place": "Los Gatos, California, US",
+      "lat": 37.24,
+      "lon": -121.96,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "soccer stadium",
+      "dates": "Dec 11",
+      "short": "Netflix lands World Cup rights",
+      "headline": "Netflix reportedly wins US rights to the 2030 and 2034 World Cups",
+      "points": [
+        "Netflix beat Fox and Amazon for the US media rights to the 2030 and 2034 men's World Cups, Bloomberg reported.",
+        "The New York Times put the price at more than $3.5 billion.",
+        "Netflix shares rose about 3% on the reports."
+      ],
+      "context": "Live sport is the biggest push yet by streamers into territory long held by TV networks.",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://bloomberg.com/news/articles/2026-12-11/netflix-wins-rights-to-fifa-men-s-world-cup-outbidding-fox"
+        },
+        {
+          "name": "GuruFocus",
+          "url": "https://www.gurufocus.com/news/9253113/why-netflix-nflx-stock-is-up-today-wins-2030-2034-world-cup-rights"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 로스가토스",
+        "short": "넷플릭스, 월드컵 중계권 확보",
+        "headline": "넷플릭스, 2030·2034 월드컵 미국 중계권 따냈다",
+        "points": [
+          "넷플릭스가 폭스와 아마존을 제치고 2030·2034년 남자 월드컵 미국 중계권을 따냈다고 블룸버그가 보도했다.",
+          "뉴욕타임스는 계약 규모가 35억 달러를 넘는다고 전했다.",
+          "보도 이후 넷플릭스 주가는 약 3% 올랐다."
+        ],
+        "context": "스트리밍 업체들이 TV 방송사의 영역이던 스포츠 생중계로 가장 크게 뛰어든 사례다.",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/netflix_worldcup.jpg",
+        "user": "Coolcaesar at English Wikipedia",
+        "page": "https://commons.wikimedia.org/wiki/File:Netflix_headquarters.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "indonesia_vp",
+      "layer": "society",
+      "place": "Jakarta, Indonesia",
+      "lat": -6.21,
+      "lon": 106.85,
+      "zoom": 4,
+      "countries": [
+        "360"
+      ],
+      "flags": [
+        "id"
+      ],
+      "thumbQuery": "jakarta skyline",
+      "dates": "Dec 11",
+      "short": "Indonesia picks a new vice president",
+      "headline": "Indonesia's assembly picks a new vice president as Prabowo tightens his grip",
+      "points": [
+        "The People's Consultative Assembly chose Agriculture Minister Andi Amran Sulaiman, one of two candidates put forward by President Prabowo.",
+        "It is the country's first indirect vote for a national leader in 25 years.",
+        "The seat opened when Gibran Rakabuming Raka resigned in November under mounting pressure from lawmakers."
+      ],
+      "context": "Prabowo has separately accused a former national police chief of plotting against him; the claims have not been independently verified.",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-11/indonesia-picks-agriculture-minister-amran-as-prabowo-s-vice-president"
+        },
+        {
+          "name": "NPR (via KUNR)",
+          "url": "https://www.kunr.org/world-headlines/2026-12-11/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/asia/southeast-asia/article/3375506/indonesias-prabowo-names-2-vp-candidates-replace-gibran"
+        }
+      ],
+      "ko": {
+        "place": "인도네시아 자카르타",
+        "short": "인도네시아, 새 부통령 선출",
+        "headline": "인도네시아 국민협의회, 새 부통령 선출… 프라보워 권력 강화",
+        "points": [
+          "국민협의회가 프라보워 대통령이 추천한 후보 2명 중 안디 암란 술라이만 농업부 장관을 부통령으로 뽑았다.",
+          "국가 지도자를 간접 선거로 뽑은 것은 25년 만이다.",
+          "기브란 라카부밍 라카 전 부통령이 의회 압박 속에 11월 사임하면서 자리가 비었다."
+        ],
+        "context": "프라보워는 전 경찰청장이 자신을 겨냥한 음모를 꾸몄다고 주장했지만, 독립적으로 확인되지는 않았다.",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/indonesia_vp.jpg",
+        "user": "Biro Pers, Media, dan Informasi Sekretariat Presiden",
+        "page": "https://commons.wikimedia.org/wiki/File:Pelantikan_Andi_Amran_Sulaiman_sebagai_Wakil_Presiden_RI_(2026).jpg",
+        "source": "Wikimedia Commons",
+        "license": "Public domain"
+      }
+    },
+    {
+      "id": "thai_censure",
+      "layer": "society",
+      "place": "Bangkok, Thailand",
+      "lat": 13.76,
+      "lon": 100.5,
+      "zoom": 4,
+      "countries": [
+        "764"
+      ],
+      "flags": [
+        "th"
+      ],
+      "thumbQuery": "bangkok city",
+      "dates": "Dec 7 – 11",
+      "short": "Thai PM survives no-confidence vote",
+      "headline": "Thailand's Prime Minister Anutin survives a no-confidence vote",
+      "points": [
+        "After a four-day debate, Prime Minister Anutin Charnvirakul won the vote 346 to 148.",
+        "The opposition had targeted him and 17 ministers over corruption and the economy.",
+        "His coalition has held a comfortable majority since a snap election in February."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/7/thailand-pm-anutin-charnvirakul-faces-no-confidence-debate-in-parliament"
+        },
+        {
+          "name": "The Thaiger",
+          "url": "https://thethaiger.com/"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://scmp.com/week-asia/politics/article/3377109/thai-pm-faces-no-confidence-debate-over-corruption-and-economy"
+        }
+      ],
+      "ko": {
+        "place": "태국 방콕",
+        "short": "태국 총리, 불신임 표결 통과",
+        "headline": "태국 아누틴 총리, 불신임 표결 넘었다",
+        "points": [
+          "나흘간의 토론 끝에 아누틴 찬위라꾼 총리가 346 대 148로 표결을 통과했다.",
+          "야당은 부패와 경제 문제를 들어 총리와 장관 17명을 불신임 대상으로 삼았다.",
+          "연립정부는 2월 조기 총선 이후 안정적인 과반을 유지하고 있다."
+        ],
+        "context": "",
+        "dates": "12월 7~11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/thai_censure.jpg",
+        "user": "Supanut Arunoprayote",
+        "page": "https://commons.wikimedia.org/wiki/File:Sappaya-Sapasathan_(I).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "malaysia_myanmar",
+      "layer": "society",
+      "place": "Kuala Lumpur, Malaysia",
+      "lat": 3.14,
+      "lon": 101.69,
+      "zoom": 4,
+      "countries": [
+        "458",
+        "104"
+      ],
+      "flags": [
+        "my",
+        "mm"
+      ],
+      "thumbQuery": "kuala lumpur",
+      "dates": "Dec 7",
+      "short": "Malaysia sends more migrants to Myanmar",
+      "headline": "Malaysia sends more Myanmar nationals back to the war-torn country",
+      "points": [
+        "Malaysia began a second round of repatriations of Myanmar nationals.",
+        "Rights groups warn returnees may face danger in a country still at civil war.",
+        "Myanmar's economy may grow only about 1% as the war drags on, Bloomberg reports."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "The Manila Times (AFP)",
+          "url": "https://www.manilatimes.net/2026/12/08/world/asia-oceania/malaysia-sends-more-myanmar-nationals-home/2484974"
+        },
+        {
+          "name": "The Star",
+          "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/asean-news-headlines-at-10pm-on-tuesday-dec-8-2026"
+        }
+      ],
+      "ko": {
+        "place": "말레이시아 쿠알라룸푸르",
+        "short": "말레이시아, 미얀마인 추가 송환",
+        "headline": "말레이시아, 내전 중인 미얀마로 미얀마인 추가 송환",
+        "points": [
+          "말레이시아가 미얀마인 2차 송환을 시작했다.",
+          "인권단체들은 아직 내전 중인 나라로 돌아가는 이들이 위험해질 수 있다고 경고한다.",
+          "블룸버그는 전쟁이 길어지면서 미얀마 경제 성장률이 1% 안팎에 그칠 수 있다고 보도했다."
+        ],
+        "context": "",
+        "dates": "12월 7일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/malaysia_myanmar.jpg",
+        "user": "Walkerssk",
+        "page": "https://pixabay.com/photos/kuala-lumpur-petronas-twin-towers-1820944/"
+      }
+    },
+    {
+      "id": "transnet",
+      "layer": "economy",
+      "place": "Durban, South Africa",
+      "lat": -29.87,
+      "lon": 31.03,
+      "zoom": 4,
+      "countries": [
+        "710"
+      ],
+      "flags": [
+        "za"
+      ],
+      "thumbQuery": "shipping containers stacked",
+      "dates": "Dec 6",
+      "short": "Cyberattack shuts South Africa's ports",
+      "headline": "Cyberattack forces South Africa's port operator to declare force majeure",
+      "points": [
+        "Transnet Port Terminals said malware hit its terminal operating system, disrupting its container terminals.",
+        "It declared force majeure, meaning it is not liable for delays caused by events beyond its control.",
+        "It began restoring terminals in phases, starting with Durban."
+      ],
+      "context": "Durban is sub-Saharan Africa's busiest container port; Transnet also suffered a cyberattack in 2021.",
+      "sources": [
+        {
+          "name": "EWN",
+          "url": "https://ewn.co.za/2026/12/06/transnet-port-terminals-declares-force-majeure-after-cyberattack-disrupts-five-container-terminals"
+        },
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/south-africa-port-operator-declares-force-majeure-cyberattack"
+        },
+        {
+          "name": "Cyprus Mail (Reuters)",
+          "url": "https://cyprus-mail.com/2026/12/06/south-africas-transnet-declares-force-majeure-after-cybersecurity-incident"
+        }
+      ],
+      "ko": {
+        "place": "남아프리카공화국 더반",
+        "short": "사이버 공격에 남아공 항만 마비",
+        "headline": "사이버 공격에 남아공 항만 운영사 '불가항력' 선언",
+        "points": [
+          "트랜스넷 항만터미널은 악성코드가 터미널 운영 시스템을 공격해 컨테이너 터미널 운영이 차질을 빚었다고 밝혔다.",
+          "불가항력을 선언했다. 통제할 수 없는 사건으로 생긴 지연에 책임을 지지 않는다는 뜻이다.",
+          "더반부터 단계적으로 터미널 운영을 되살리고 있다."
+        ],
+        "context": "더반은 사하라 이남 아프리카에서 가장 붐비는 컨테이너 항구다. 트랜스넷은 2021년에도 사이버 공격을 당했다.",
+        "dates": "12월 6일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/transnet.jpg",
+        "user": "Pechristener",
+        "page": "https://commons.wikimedia.org/wiki/File:Container-Terminal_Durban.JPG",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "id": "kenya_cbk",
+      "layer": "economy",
+      "place": "Nairobi, Kenya",
+      "lat": -1.29,
+      "lon": 36.82,
+      "zoom": 4,
+      "countries": [
+        "404"
+      ],
+      "flags": [
+        "ke"
+      ],
+      "thumbQuery": "nairobi skyline",
+      "dates": "Dec 9",
+      "short": "Kenya holds rates as inflation rises",
+      "headline": "Kenya holds its key rate as inflation edges above target",
+      "points": [
+        "The Central Bank of Kenya kept its benchmark rate at 8.75%, its fifth hold in a row.",
+        "Inflation rose to 7.6% in November, just above the bank's 7.5% upper limit.",
+        "Kenya is in talks with the IMF over a new programme, with public debt around $104 billion."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Central Bank of Kenya",
+          "url": "https://centralbank.go.ke/wp-content/uploads/comm_12749/MPC-Press-Release-Meeting-of-December-9-2026-1.pdf"
+        },
+        {
+          "name": "Kenyans.co.ke",
+          "url": "https://kenyans.co.ke/news/130148-cbk-retains-central-bank-rate-875-inflation-rises-76"
+        }
+      ],
+      "ko": {
+        "place": "케냐 나이로비",
+        "short": "케냐, 물가 올라 금리 동결",
+        "headline": "케냐 중앙은행, 물가 목표 넘자 금리 동결",
+        "points": [
+          "케냐 중앙은행이 기준금리를 8.75%로 유지했다. 다섯 번 연속 동결이다.",
+          "11월 물가상승률이 7.6%로 올라 중앙은행의 상한선 7.5%를 살짝 넘었다.",
+          "케냐는 IMF와 새 지원 프로그램을 협상 중이다. 공공부채는 약 1,040억 달러다."
+        ],
+        "context": "",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/kenya_cbk.jpg",
+        "user": "ninastock",
+        "page": "https://pixabay.com/photos/nairobi-kenya-street-crowded-2770345/"
+      }
+    },
+    {
+      "id": "tnf_skims",
+      "layer": "culture",
+      "place": "Denver, Colorado, US",
+      "lat": 39.74,
+      "lon": -104.99,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "winter ski jacket snow",
+      "dates": "Dec 10",
+      "short": "The North Face × SKIMS winter drop",
+      "headline": "The North Face and SKIMS drop their third winter collaboration",
+      "points": [
+        "The third limited-edition winter collection went on sale online and at select stores worldwide.",
+        "It features a camouflage print made for the collaboration.",
+        "It lands in the Christmas shopping season, when brand collaborations are a big driver of holiday sales."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Hypebae",
+          "url": "https://hypebae.com/2026/12/the-north-face-skims-collaboration-puffer-jacket-camo-gloves-ski-release-date-where-to-buy"
+        },
+        {
+          "name": "Hypebeast",
+          "url": "https://hypebeast.com/2026/12/the-north-face-skims-winter-2026-collaboration-collection-release-info"
+        }
+      ],
+      "ko": {
+        "place": "미국 콜로라도주 덴버",
+        "short": "노스페이스×스킴스 겨울 협업",
+        "headline": "노스페이스와 스킴스, 세 번째 겨울 협업 컬렉션 출시",
+        "points": [
+          "세 번째 한정판 겨울 컬렉션이 온라인과 전 세계 일부 매장에서 판매를 시작했다.",
+          "이번 협업을 위해 만든 카무플라주(위장) 무늬가 특징이다.",
+          "브랜드 협업이 연말 매출을 끌어올리는 크리스마스 쇼핑 시즌에 맞춰 나왔다."
+        ],
+        "context": "",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/tnf_skims.jpg",
+        "user": "茅野ふたば",
+        "page": "https://commons.wikimedia.org/wiki/File:The_North_Face_Clothes_Store_(2024-11-30).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "id": "turner_prize",
+      "layer": "culture",
+      "place": "Middlesbrough, UK",
+      "lat": 54.57,
+      "lon": -1.23,
+      "zoom": 4,
+      "countries": [
+        "826"
+      ],
+      "flags": [
+        "gb"
+      ],
+      "thumbQuery": "art gallery exhibition",
+      "dates": "Dec 10",
+      "short": "Simeon Barclay wins the Turner Prize",
+      "headline": "Simeon Barclay wins the 2026 Turner Prize",
+      "points": [
+        "The British artist won for 'The Ruin', a performance exploring class, identity and post-industrial northern England.",
+        "He receives £25,000; the award was presented in Middlesbrough by Skin of Skunk Anansie.",
+        "The shortlisted works stay on show at MIMA until March 29, 2027."
+      ],
+      "context": "The Turner Prize is Britain's best-known contemporary art award; next year it moves to Tate St Ives.",
+      "sources": [
+        {
+          "name": "Tate",
+          "url": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/10/simeon-barclay-wins-turner-prize-2026-for-work-exploring-british-identity"
+        }
+      ],
+      "ko": {
+        "place": "영국 미들즈브러",
+        "short": "터너상, 시미언 바클레이 수상",
+        "headline": "2026 터너상, 시미언 바클레이 수상",
+        "points": [
+          "영국 작가 시미언 바클레이가 계급, 정체성, 산업이 쇠퇴한 잉글랜드 북부를 다룬 퍼포먼스 '더 루인'으로 상을 받았다.",
+          "상금은 2만 5천 파운드다. 시상은 미들즈브러에서 밴드 스컹크 아난시의 스킨이 맡았다.",
+          "후보작들은 2027년 3월 29일까지 MIMA 미술관에서 전시된다."
+        ],
+        "context": "터너상은 영국에서 가장 유명한 현대미술상이다. 내년에는 테이트 세인트아이브스에서 열린다.",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/turner_prize.jpg",
+        "user": "Stinglehammer",
+        "page": "https://commons.wikimedia.org/wiki/File:MIMA_in_Middlesbrough.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "india_boxoffice",
+      "layer": "culture",
+      "place": "Mumbai, India",
+      "lat": 19.08,
+      "lon": 72.88,
+      "zoom": 4,
+      "countries": [
+        "356"
+      ],
+      "flags": [
+        "in"
+      ],
+      "thumbQuery": "cinema theater seats",
+      "dates": "Dec 7",
+      "short": "India's biggest box office year ever",
+      "headline": "2026 becomes India's biggest box office year ever",
+      "points": [
+        "Indian cinemas have already taken more than in any previous year, with weeks still to go.",
+        "'Dhurandhar 2' alone earned about one rupee in every ten.",
+        "December could be the year's biggest month, with 'Avengers: Doomsday' and Shah Rukh Khan's 'King' due before Christmas."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Business Today",
+          "url": "https://www.businesstoday.in/trending/box-office/photo/2026-is-indias-biggest-box-office-year-ever-and-dhurandhar-2-earned-rs1-of-every-rs10-571659-2026-12-07"
+        },
+        {
+          "name": "Sacnilk",
+          "url": "https://www.sacnilk.com/news/december-eyes-years-biggest-box-office-month-in-india-as-dunesday-king-and-others-raise-the-stakes"
+        }
+      ],
+      "ko": {
+        "place": "인도 뭄바이",
+        "short": "인도, 역대 최대 박스오피스",
+        "headline": "2026년, 인도 영화 흥행 역대 최대의 해",
+        "points": [
+          "인도 극장 매출이 연말을 몇 주 남기고 이미 역대 어느 해보다 많아졌다.",
+          "영화 '두란다르 2' 한 편이 전체 매출의 약 10분의 1을 벌었다.",
+          "크리스마스 전 '어벤져스: 둠스데이'와 샤룩 칸의 '킹'이 개봉해 12월이 올해 최대의 달이 될 수 있다."
+        ],
+        "context": "",
+        "dates": "12월 7일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/india_boxoffice.jpg",
+        "user": "onkelglocke",
+        "page": "https://pixabay.com/photos/movie-theater-curtain-theatre-movie-4609877/"
+      }
+    },
+    {
+      "id": "pokopia_xmas",
+      "layer": "culture",
+      "place": "Kyoto, Japan",
+      "lat": 34.97,
+      "lon": 135.76,
+      "zoom": 4,
+      "countries": [
+        "392"
+      ],
+      "flags": [
+        "jp"
+      ],
+      "thumbQuery": "christmas decoration toys",
+      "dates": "Dec 11",
+      "short": "Pokémon Pokopia's Christmas",
+      "headline": "Pokémon Pokopia rolls out Christmas events in the game and in Tokyo stores",
+      "points": [
+        "Nintendo started 'Delibird's Gift Swap', a Christmas event in the Switch 2 game, on Dec 11; a New Year event follows on Dec 26.",
+        "In Tokyo, the LUMINE department stores run a Pokopia Christmas tie-up with stamp rallies, exclusive goods and Pikachu meet-and-greets.",
+        "The game also won Best Sim/Strategy at The Game Awards this week."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Siliconera",
+          "url": "https://www.siliconera.com/pokemon-pokopia-delibird-events-appear-for-christmas-and-new-years/"
+        },
+        {
+          "name": "Essential Japan",
+          "url": "https://essential-japan.com/news/pokemon-pokopia-announces-new-christmas-event-starring-pikachu-ditto-and-peakychu/"
+        }
+      ],
+      "ko": {
+        "place": "일본 교토",
+        "short": "포켓몬 포코피아의 크리스마스",
+        "headline": "포켓몬 '포코피아', 게임 속과 도쿄 매장에서 크리스마스 이벤트",
+        "points": [
+          "닌텐도가 12월 11일 스위치 2 게임 속 크리스마스 이벤트 '딜리버드의 선물 교환'을 시작했다. 12월 26일에는 새해 이벤트가 이어진다.",
+          "도쿄 루미네 백화점은 스탬프 랠리, 한정 굿즈, 피카츄 만남 행사를 담은 포코피아 크리스마스 협업을 연다.",
+          "이 게임은 이번 주 더 게임 어워드에서 최우수 심/전략 게임상도 받았다."
+        ],
+        "context": "",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/pokopia_xmas.jpg",
+        "user": "Alexas_Fotos",
+        "page": "https://pixabay.com/photos/christmas-santa-claus-993304/"
+      }
+    }
+  ]
+}
