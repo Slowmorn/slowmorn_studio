@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ErrorSpace · This week's world news, on one map</title>
+<link rel="canonical" href="https://slowmorn.com/news/global/" />
+<meta name="description" content="This week's world news on one map. Economy, markets, society, tech, culture and each country's big debates, pinned by flag, with key points and sources." />
+<meta property="og:title" content="ErrorSpace · This week's world news, on one map" />
+<meta property="og:site_name" content="ErrorSpace" />
+<meta property="og:description" content="This week's world news on one map. Tap a flag for the key points and sources." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://slowmorn.com/news/global/" />
+<meta property="og:image" content="https://slowmorn.com/news/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ErrorSpace: this week's world news on one map" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" hreflang="ko" href="https://slowmorn.com/news/" />
+<link rel="alternate" hreflang="en" href="https://slowmorn.com/news/global/" />
+<!-- Google Analytics 4 (same property as the Korean page; split by the /news/global/ path) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZB0D0NTBJ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZB0D0NTBJ8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../style.css?v=16" />
+</head>
+<body data-mode="web" data-lang="en" data-root="../">
+<div id="viewport">
+  <div id="stage">
+    <svg id="map" width="1920" height="1080">
+      <defs>
+        <radialGradient id="oceanGlow" cx="50%" cy="45%" r="70%">
+          <stop offset="0%" stop-color="#13233F" />
+          <stop offset="100%" stop-color="#0B1426" />
+        </radialGradient>
+        <clipPath id="flagClip" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5" /></clipPath>
+      </defs>
+      <rect id="bg" width="1920" height="1080" fill="url(#oceanGlow)" />
+      <g id="world">
+        <path id="sphere" />
+        <path id="graticule" />
+        <g id="countries"></g>
+      </g>
+      <g id="leaders"></g>
+      <g id="pins"></g>
+    </svg>
+
+    <div id="callouts"></div>
+
+    <header id="brand">
+      <div class="series" id="series"></div>
+      <div class="week" id="weekLabel"></div>
+    </header>
+
+    <nav id="tabs" aria-label="Categories"></nav>
+    <div id="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset view">⤢</button></div>
+
+    <article id="card" class="hidden">
+      <div id="related" hidden></div>
+      <div class="thumb"><img id="cThumb" alt="" /><span class="credit" id="cCredit"></span><button id="cClose" aria-label="Close">×</button></div>
+      <div class="body">
+        <div class="card-top">
+          <span class="flags" id="cFlags"></span>
+          <span class="chip" id="cLayer"></span>
+          <span class="date" id="cDate"></span>
+        </div>
+        <div class="place" id="cPlace"></div>
+        <h1 id="cHead"></h1>
+        <ul id="cPoints"></ul>
+        <p class="context" id="cContext"></p>
+        <div class="sources" id="cSources"></div>
+      </div>
+    </article>
+
+    <div id="mark">ERRORSPACE</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js"></script>
+<script src="../app.js?v=16"></script>
+</body>
+</html>

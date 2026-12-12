@@ -7,6 +7,7 @@
   const params = new URLSearchParams(location.search);
   const MODE = document.body.dataset.mode || (params.get("mode") === "video" ? "video" : "web");
   const LANG = document.body.dataset.lang || "en";
+  const ROOT = document.body.dataset.root || ""; // "../" on the English page at /news/global/
   const week = params.get("week") || "2026-12-06_12";
   document.body.classList.add(MODE);
   const UI = {
@@ -37,15 +38,15 @@
   sizeStage();
 
   const [data, world] = await Promise.all([
-    fetch(`data/${week}.json`).then((r) => r.json()),
-    fetch(LANG === "ko" ? "data/world-paths-ko.json" : "data/world-paths.json").then((r) => r.json()), // precomputed by video/scripts/news_world.mjs
+    fetch(`${ROOT}data/${week}.json`).then((r) => r.json()),
+    fetch(ROOT + (LANG === "ko" ? "data/world-paths-ko.json" : "data/world-paths.json")).then((r) => r.json()), // precomputed by video/scripts/news_world.mjs
   ]);
   // standing "big debates" layer: not tied to a week, merged into every week's map
-  const issues = await fetch("data/issues.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const issues = await fetch(`${ROOT}data/issues.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (issues) { data.layers.push(issues.layer); data.stories.push(...issues.stories); }
   const stories = data.stories;
   const LAYER = Object.fromEntries(data.layers.map((l) => [l.id, l]));
-  const flagUrl = (cc) => `assets/flags/${cc}.svg`;
+  const flagUrl = (cc) => `${ROOT}assets/flags/${cc}.svg`;
   // localized story / layer text: Korean fields live under s.ko, English at the top level
   const tx = (s, key) => (LANG === "ko" && s.ko && s.ko[key] != null ? s.ko[key] : s[key]);
   const layerLabel = (l) => (LANG === "ko" && l.label_ko ? l.label_ko : l.label);
@@ -85,7 +86,7 @@
     const c = el("div", "callout");
     c.style.setProperty("--c", LAYER[s.layer].color);
     const img = el("div", "img");
-    if (s.thumb) img.style.backgroundImage = `url(${s.thumb.src})`;
+    if (s.thumb) img.style.backgroundImage = `url(${ROOT}${s.thumb.src})`;
     for (const cc of s.flags.slice(0, 2)) { const f = el("div", "flag"); f.style.backgroundImage = `url(${flagUrl(cc)})`; img.appendChild(f); }
     c.append(img, el("div", "t", tx(s, "short") || tx(s, "headline")), el("div", "p", tx(s, "place")));
     c.onclick = () => openStory(i);
@@ -192,7 +193,7 @@
     for (const c of countryEl.values()) c.classList.remove("lit");
     for (const iso of s.countries) countryEl.get(iso)?.classList.add("lit");
     $("card").style.setProperty("--c", color);
-    $("cThumb").src = s.thumb ? s.thumb.src : "";
+    $("cThumb").src = s.thumb ? ROOT + s.thumb.src : "";
     // photo credit links to the source page (CC licences require attribution with a link)
     const cr = $("cCredit"); cr.textContent = "";
     if (s.thumb) { const a = el("a", null, UI.photo(s.thumb)); a.href = s.thumb.page; a.target = "_blank"; a.rel = "noopener"; cr.appendChild(a); }
