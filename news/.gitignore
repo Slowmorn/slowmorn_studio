@@ -1,5 +1,5 @@
 # Only the Korean website is published (slowmorn.com/news):
-#   index.html, app.js, style.css, data/, assets/
+#   index.html, app.js, style.css, data/, assets/, sources/ (English source pages for the videos)
 # Everything below is local production material and must never be pushed.
 video.html
 vendor/
