@@ -56,7 +56,7 @@ svg { position: absolute; inset: 0; display: block; }
 }
 .callout .flag + .flag { left: 40px; }
 .callout .t { padding: 24px 14px 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.22; }
-.callout .p { padding: 0 14px; position: absolute; bottom: 12px; font-size: 13px; color: var(--dim); letter-spacing: 0.02em; }
+.callout .p { padding: 0 14px; position: absolute; left: 0; right: 0; bottom: 12px; font-size: 13px; color: var(--dim); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line: never runs into a two-line title */
 
 /* header */
 #brand { position: absolute; left: 64px; top: 48px; }
