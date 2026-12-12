@@ -27,6 +27,12 @@
       "label_ko": "경제"
     },
     {
+      "id": "markets",
+      "label": "Markets",
+      "color": "#5B8CFF",
+      "label_ko": "증시"
+    },
+    {
       "id": "society",
       "label": "Society",
       "color": "#FF8A6B",
@@ -103,6 +109,281 @@
         "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
         "source": "Wikimedia Commons",
         "license": "Public domain"
+      }
+    },
+    {
+      "id": "us_cpi",
+      "layer": "economy",
+      "place": "Suitland, Maryland, US (BLS)",
+      "lat": 38.85,
+      "lon": -76.93,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "grocery shopping cart",
+      "dates": "Dec 10",
+      "short": "US inflation holds at 3.7%",
+      "headline": "US inflation holds at 3.7% as core prices pick up",
+      "points": [
+        "Consumer prices were 3.7% higher than a year earlier in November, unchanged from September.",
+        "Core inflation, which leaves out food and energy, rose to 2.9% from 2.6%.",
+        "Prices fell 0.1% over the month as gasoline dropped 8.6%, but energy is still up 13.9% on the year."
+      ],
+      "context": "The figures came a day after the Fed raised rates to fight inflation.",
+      "sources": [
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/cpi-inflation-november-2026.html"
+        }
+      ],
+      "ko": {
+        "place": "미국 메릴랜드주 수틀랜드 (노동통계국)",
+        "short": "미국 물가 3.7% 유지",
+        "headline": "미국 물가 3.7% 그대로… 근원물가는 올랐다",
+        "points": [
+          "11월 소비자물가가 1년 전보다 3.7% 올라 9월과 같았다.",
+          "식품·에너지를 뺀 근원물가는 2.6%에서 2.9%로 올랐다.",
+          "휘발유가 8.6% 내리면서 한 달 물가는 0.1% 떨어졌지만, 에너지는 1년 전보다 여전히 13.9% 높다."
+        ],
+        "context": "연준이 물가를 잡겠다며 금리를 올린 다음 날 나온 수치다.",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/us_cpi.jpg",
+        "user": "652234",
+        "page": "https://pixabay.com/photos/shopping-carts-grocery-shopping-1275480/"
+      }
+    },
+    {
+      "id": "wallstreet",
+      "layer": "markets",
+      "place": "Wall Street, New York, US",
+      "lat": 40.706,
+      "lon": -74.009,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "stock exchange trading",
+      "dates": "Dec 10 – 11",
+      "short": "Dow drops 1,600 points on AI fears",
+      "headline": "Wall Street's worst day in weeks: the Dow drops nearly 1,600 points",
+      "points": [
+        "On Dec 10 the Dow fell about 1,587 points (3.1%), the Nasdaq 3% and the S&P 500 2.9%, a day after the Fed raised rates and signalled more.",
+        "The trigger: Nvidia-backed Nscale paused building a West Virginia data center for Anthropic while it seeks financing; Nvidia shares fell about 5.5%.",
+        "The S&P 500 ended the week down about 3%."
+      ],
+      "context": "Investors are asking how the AI building boom will be paid for, now that money is getting more expensive.",
+      "sources": [
+        {
+          "name": "KAKE (CNN)",
+          "url": "https://www.kake.com/news/business/dow-tumbles-almost-1-600-points-as-rate-hike-reality-collides-with-ai-worries/article_6b38e589-b34e-5a4c-90f9-6299f6381d81.html"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/dow-jones-suffers-worst-day-000100207.html"
+        },
+        {
+          "name": "CEO Economy",
+          "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-11"
+        }
+      ],
+      "ko": {
+        "place": "미국 뉴욕 월스트리트",
+        "short": "다우 1,600포인트 급락",
+        "headline": "AI 우려에 다우 1,600포인트 급락… 몇 주 만의 최악의 날",
+        "points": [
+          "12월 10일 다우지수가 약 1,587포인트(3.1%), 나스닥이 3%, S&P 500이 2.9% 떨어졌다. 연준이 금리를 올리고 추가 인상을 예고한 다음 날이다.",
+          "엔비디아가 투자한 엔스케일이 자금 조달을 이유로 앤트로픽용 웨스트버지니아 데이터센터 공사를 멈춘 것이 방아쇠가 됐다. 엔비디아 주가는 약 5.5% 내렸다.",
+          "S&P 500은 한 주 동안 약 3% 하락했다."
+        ],
+        "context": "돈을 빌리는 비용이 오르는 가운데, AI 인프라 투자 붐에 드는 돈을 어떻게 댈지 투자자들이 따지기 시작했다.",
+        "dates": "12월 10~11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/wallstreet.jpg",
+        "user": "Arild Vågen",
+        "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_August_2017_02.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "korea_markets",
+      "layer": "markets",
+      "place": "Busan, South Korea (Korea Exchange)",
+      "lat": 35.15,
+      "lon": 129.06,
+      "zoom": 4,
+      "countries": [
+        "410"
+      ],
+      "flags": [
+        "kr"
+      ],
+      "thumbQuery": "stock ticker board",
+      "dates": "Dec 9 · Dec 11",
+      "short": "Kospi's 'Black Friday': −5.4%",
+      "headline": "Korea's 'Black Friday': the Kospi plunges 5.4%",
+      "points": [
+        "On Dec 11 the Kospi fell 5.36% (287 points) to 5,064, wiping out the week's gains.",
+        "Samsung Electronics and SK Hynix led the fall as the AI sell-off spread from Wall Street.",
+        "Foreign investors had already sold for four days in a row by Dec 9, dumping SK Hynix and Samsung shares."
+      ],
+      "context": "Chips now make up nearly half of Korea's exports, so AI worries hit Korean stocks hard.",
+      "sources": [
+        {
+          "name": "JKN",
+          "url": "https://news.jkn.co.kr/editions/english/post/1159074"
+        },
+        {
+          "name": "Money Today",
+          "url": "https://www.mt.co.kr/article/2026120915511056128"
+        },
+        {
+          "name": "The Thursday Times",
+          "url": "https://thursdaytimes.com/2026/12/11/news/economy/kospi-taiwan-nikkei-fall-ai-funding-fears-11-december/"
+        }
+      ],
+      "ko": {
+        "place": "부산 (한국거래소)",
+        "short": "코스피 '블랙 프라이데이' −5.4%",
+        "headline": "코스피 '블랙 프라이데이'… 하루 5.4% 폭락",
+        "points": [
+          "12월 11일 코스피가 5.36%(287포인트) 떨어진 5,064에 마감해 이번 주 상승분을 모두 잃었다.",
+          "월가의 AI주 급락이 번지면서 삼성전자와 SK하이닉스가 하락을 이끌었다.",
+          "외국인은 9일까지 나흘 연속 순매도하며 SK하이닉스와 삼성전자를 대량으로 팔았다."
+        ],
+        "context": "반도체가 한국 수출의 절반 가까이를 차지해 AI 우려에 한국 증시가 크게 흔들린다.",
+        "dates": "12월 9일 · 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/korea_markets.jpg",
+        "user": "AhmadArdity",
+        "page": "https://pixabay.com/photos/business-stock-finance-market-1730089/"
+      }
+    },
+    {
+      "id": "asia_markets",
+      "layer": "markets",
+      "place": "Taipei, Taiwan",
+      "lat": 25.03,
+      "lon": 121.56,
+      "zoom": 4,
+      "countries": [
+        "158",
+        "392",
+        "344"
+      ],
+      "flags": [
+        "tw",
+        "jp"
+      ],
+      "thumbQuery": "stock market chart screen",
+      "dates": "Dec 11",
+      "short": "Taiwan −5.3%, Nikkei −3.8%",
+      "headline": "Asia's chip markets slide: Taiwan down 5.3%, Japan 3.8%",
+      "points": [
+        "Taiwan's Taiex fell 5.3% to 36,814, home to TSMC and other chipmakers that supply the AI boom.",
+        "Japan's Nikkei dropped 3.8% to 57,565; Hong Kong's Hang Seng slipped about 0.9%.",
+        "The sell-off followed Wall Street's AI rout and fears of higher US interest rates."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "The Thursday Times",
+          "url": "https://thursdaytimes.com/2026/12/11/news/economy/kospi-taiwan-nikkei-fall-ai-funding-fears-11-december/"
+        },
+        {
+          "name": "JKN",
+          "url": "https://news.jkn.co.kr/editions/english/post/1159074"
+        },
+        {
+          "name": "Business Recorder (Reuters)",
+          "url": "https://www.brecorder.com/news/40453269/emerging-asia-stocks-hit-two-week-low"
+        }
+      ],
+      "ko": {
+        "place": "대만 타이베이",
+        "short": "대만 −5.3%, 닛케이 −3.8%",
+        "headline": "아시아 반도체 증시 급락… 대만 5.3%, 일본 3.8% 하락",
+        "points": [
+          "TSMC 등 AI 붐에 반도체를 대는 기업이 모인 대만 자취안지수가 5.3% 떨어진 36,814에 마감했다.",
+          "일본 닛케이는 3.8% 내린 57,565, 홍콩 항셍은 약 0.9% 내렸다.",
+          "월가의 AI주 급락과 미국 금리 추가 인상 우려가 아시아로 번졌다."
+        ],
+        "context": "",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/asia_markets.jpg",
+        "user": "Pexels",
+        "page": "https://pixabay.com/photos/blur-chart-computer-data-finance-1853262/"
+      }
+    },
+    {
+      "id": "europe_markets",
+      "layer": "markets",
+      "place": "Frankfurt, Germany",
+      "lat": 50.11,
+      "lon": 8.68,
+      "zoom": 4,
+      "countries": [
+        "276",
+        "250",
+        "724"
+      ],
+      "flags": [
+        "de",
+        "eu"
+      ],
+      "thumbQuery": "frankfurt skyline",
+      "dates": "Dec 11",
+      "short": "European stocks end the week lower",
+      "headline": "European stocks slide as the AI sell-off spreads",
+      "points": [
+        "Germany's DAX fell 1.1% on Friday, the weakest of Europe's main indexes.",
+        "Every major European index ended the week below the previous Friday; Spain's IBEX lost about 2.2% on the week.",
+        "Chip-linked stocks led the falls as global risk appetite dropped."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Saxo",
+          "url": "https://www.home.saxo/content/articles/macro/market-quick-take---nosedive-in-global-risk-sentiment-continues---11-december-2026-11122026"
+        },
+        {
+          "name": "Edge Consultancy",
+          "url": "https://edgeconsultancykw.com/europe-market-wrap-11-december-2026/"
+        }
+      ],
+      "ko": {
+        "place": "독일 프랑크푸르트",
+        "short": "유럽 증시도 주간 하락",
+        "headline": "AI 매도세 번지며 유럽 증시도 하락",
+        "points": [
+          "독일 DAX지수가 금요일 1.1% 떨어져 유럽 주요 지수 중 가장 약했다.",
+          "유럽 주요 지수는 모두 지난주 금요일보다 낮게 한 주를 마쳤다. 스페인 IBEX는 한 주 동안 약 2.2% 내렸다.",
+          "전 세계 투자 심리가 얼어붙으면서 반도체 관련주가 하락을 이끌었다."
+        ],
+        "context": "",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/europe_markets.jpg",
+        "user": "Bru-nO",
+        "page": "https://pixabay.com/photos/frankfurt-bridge-river-night-3581739/"
       }
     },
     {
@@ -214,6 +495,63 @@
       }
     },
     {
+      "id": "brazil_selic",
+      "layer": "economy",
+      "place": "Brasília, Brazil (central bank)",
+      "lat": -15.8,
+      "lon": -47.86,
+      "zoom": 4,
+      "countries": [
+        "076"
+      ],
+      "flags": [
+        "br"
+      ],
+      "thumbQuery": "brazil real money",
+      "dates": "Dec 9",
+      "short": "Brazil holds rates at 13.75%",
+      "headline": "Brazil holds its key rate at 13.75% at the year's last meeting",
+      "points": [
+        "Brazil's central bank kept the Selic rate at 13.75%, its second hold in a row.",
+        "It said rates remain 'substantially contractionary' and gave no date for resuming cuts.",
+        "The rate started the year at 15%."
+      ],
+      "context": "Markets had hoped for faster cuts this year; the decision was widely expected.",
+      "sources": [
+        {
+          "name": "Times Brasil (CNBC)",
+          "url": "https://timesbrasil.com.br/brasil/copom-mantem-selic-em-1375-ao-ano-pela-segunda-reuniao-consecutiva/"
+        },
+        {
+          "name": "B3 Bora Investir",
+          "url": "https://borainvestir.b3.com.br/noticias/na-ultima-reuniao-do-ano-copom-mantem-selic-em-1375-ao-ano/"
+        },
+        {
+          "name": "Forbes Brasil",
+          "url": "https://forbes.com.br/forbes-money/2026/12/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/"
+        }
+      ],
+      "ko": {
+        "place": "브라질 브라질리아 (중앙은행)",
+        "short": "브라질 금리 13.75% 동결",
+        "headline": "브라질, 올해 마지막 회의서 기준금리 13.75% 동결",
+        "points": [
+          "브라질 중앙은행이 기준금리(셀릭)를 13.75%로 유지했다. 두 번 연속 동결이다.",
+          "금리가 여전히 '상당히 긴축적'이라며 인하 재개 시점은 밝히지 않았다.",
+          "올해 초 금리는 15%였다."
+        ],
+        "context": "시장은 올해 더 빠른 인하를 기대했지만, 이번 결정은 예상대로였다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/brazil_selic.jpg",
+        "user": "Banco Central do Brasil",
+        "page": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_%22Sede%22_do_Banco_Central_do_Brasil_em_Bras%C3%ADlia_(cropped).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
       "id": "oil",
       "layer": "economy",
       "place": "Strait of Hormuz",
@@ -237,7 +575,7 @@
         "The same day, Israel's parliament replaced Prime Minister Netanyahu.",
         "Brent crude fell about 6% to $84.77 a barrel on Dec 11 as the war premium faded."
       ],
-      "context": "The House measure still needs the Senate and would likely face a veto; analysts say tanker traffic through Hormuz is not back to normal.",
+      "context": "Tensions stayed high: on Dec 9 Iran's Guard said two tankers hit mines in the strait, Qatar accused Iran of attacking one of its gas tankers, and Washington added new sanctions on Iranian oil.",
       "sources": [
         {
           "name": "CNBC",
@@ -246,6 +584,10 @@
         {
           "name": "Al-Monitor",
           "url": "https://www.al-monitor.com/originals/2026/12/oil-plunges-nearly-6-after-iran-war-powers-vote-netanyahu-ouster"
+        },
+        {
+          "name": "CNBC (Dec 9)",
+          "url": "https://cnbc.com/2026/12/09/iran-trump-war-oil-hormuz.html"
         }
       ],
       "ko": {
@@ -257,7 +599,7 @@
           "같은 날 이스라엘 의회는 네타냐후 총리를 교체했다.",
           "전쟁 위험 프리미엄이 빠지면서 12월 11일 브렌트유가 약 6% 내린 배럴당 84.77달러에 마감했다."
         ],
-        "context": "하원 결의안은 상원을 통과해야 하고 대통령 거부권도 남아 있다. 호르무즈 해협 유조선 통행은 아직 정상이 아니다.",
+        "context": "긴장은 여전하다. 9일 이란 혁명수비대는 해협에서 유조선 2척이 기뢰에 부딪혔다고 했고, 카타르는 이란이 자국 가스 운반선을 공격했다고 비난했으며, 미국은 이란 석유에 추가 제재를 내렸다.",
         "dates": "12월 10일 · 11일"
       },
       "thumb": {
@@ -693,6 +1035,61 @@
       }
     },
     {
+      "id": "colombia_drone",
+      "layer": "society",
+      "place": "Pasto, Colombia",
+      "lat": 1.21,
+      "lon": -77.28,
+      "zoom": 4,
+      "countries": [
+        "170"
+      ],
+      "flags": [
+        "co"
+      ],
+      "thumbQuery": "quadcopter drone flying",
+      "dates": "Dec 9",
+      "short": "Drone targets Colombia's president",
+      "headline": "Drone attack targets Colombian president's helicopter; a woman is killed",
+      "points": [
+        "President Abelardo de la Espriella said a drone was aimed at his helicopter during a visit to Pasto.",
+        "He said air defences sent it off course; it crashed a few blocks away, killing a woman and critically injuring another person.",
+        "He called it a terrorist attack; no group has been confirmed as responsible."
+      ],
+      "context": "The Nariño region is home to FARC dissident and ELN guerrilla groups.",
+      "sources": [
+        {
+          "name": "Buenos Aires Times",
+          "url": "https://www.batimes.com.ar/news/latin-america/colombian-presidents-helicopter-targeted-in-drone-strike-one-dead.phtml"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://es.euronews.com/2026/12/09/ataque-dron-contra-helicoptero-espriella-deja-mujer-muerta-herido-grave"
+        },
+        {
+          "name": "CNN Chile",
+          "url": "https://www.cnnchile.com/mundo/colombia-mujer-muere-en-ataque-de-dron-presuntamente-dirigido-al-presidente-de-la-espriella/"
+        }
+      ],
+      "ko": {
+        "place": "콜롬비아 파스토",
+        "short": "콜롬비아 대통령 노린 드론 공격",
+        "headline": "콜롬비아 대통령 헬기 노린 드론 공격… 민간인 1명 사망",
+        "points": [
+          "아벨라르도 데 라 에스프리에야 대통령은 파스토 방문 중 드론이 자신의 헬기를 노렸다고 밝혔다.",
+          "방공 장비 때문에 드론이 빗나가 몇 블록 떨어진 곳에 떨어졌고, 여성 1명이 숨지고 1명이 크게 다쳤다고 했다.",
+          "대통령은 테러라고 불렀지만, 배후는 아직 확인되지 않았다."
+        ],
+        "context": "나리뇨 지역에는 콜롬비아무장혁명군(FARC) 잔당과 민족해방군(ELN)이 활동한다.",
+        "dates": "12월 9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/colombia_drone.jpg",
+        "user": "Powie",
+        "page": "https://pixabay.com/photos/drone-camera-flying-sky-1080844/"
+      }
+    },
+    {
       "id": "putin",
       "layer": "society",
       "place": "Moscow, Russia",
@@ -750,6 +1147,59 @@
       }
     },
     {
+      "id": "ukraine_swap",
+      "layer": "society",
+      "place": "Kyiv, Ukraine",
+      "lat": 50.45,
+      "lon": 30.52,
+      "zoom": 4,
+      "countries": [
+        "804",
+        "643"
+      ],
+      "flags": [
+        "ua",
+        "ru"
+      ],
+      "thumbQuery": "ukraine flag",
+      "dates": "Dec 11",
+      "short": "Biggest prisoner swap of the war",
+      "headline": "Ukraine and Russia agree the war's largest prisoner swap",
+      "points": [
+        "Presidents Trump and Zelensky announced that 3,404 prisoners will come home, 1,702 from each side.",
+        "Zelensky also backed a US plan for holiday ceasefires around Christmas and New Year.",
+        "Fighting goes on: Zelensky cited a single day of 28 ballistic and more than 30 cruise missiles fired at Ukraine."
+      ],
+      "context": "Broader peace talks remain stuck; Zelensky said Putin may not be ready to negotiate until spring.",
+      "sources": [
+        {
+          "name": "Kyiv Independent",
+          "url": "https://kyivindependent.com/trump-zelensky-announce-largest-prisoner-exchange-of-russias-war/"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia"
+        }
+      ],
+      "ko": {
+        "place": "우크라이나 키이우",
+        "short": "전쟁 중 최대 포로 교환",
+        "headline": "우크라이나·러시아, 전쟁 이후 최대 규모 포로 교환 합의",
+        "points": [
+          "트럼프 대통령과 젤렌스키 대통령은 양쪽에서 1,702명씩, 모두 3,404명이 집으로 돌아온다고 발표했다.",
+          "젤렌스키는 성탄절과 새해 무렵 휴전하자는 미국 안도 지지했다.",
+          "전투는 계속되고 있다. 젤렌스키는 하루에 탄도미사일 28발과 순항미사일 30여 발이 날아온 날도 있었다고 밝혔다."
+        ],
+        "context": "전체 평화 협상은 멈춰 있다. 젤렌스키는 푸틴이 봄까지는 협상할 준비가 안 됐을 수 있다고 말했다.",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/ukraine_swap.jpg",
+        "user": "Engin_Akyurt",
+        "page": "https://pixabay.com/photos/peace-symbol-petals-ukraine-7043225/"
+      }
+    },
+    {
       "id": "ebola",
       "layer": "society",
       "place": "Eastern DR Congo",
@@ -803,6 +1253,126 @@
       }
     },
     {
+      "id": "ai_hacking",
+      "layer": "tech",
+      "place": "Langley, Virginia, US",
+      "lat": 38.95,
+      "lon": -77.15,
+      "zoom": 4,
+      "countries": [
+        "840",
+        "156"
+      ],
+      "flags": [
+        "us",
+        "cn"
+      ],
+      "thumbQuery": "hacker computer code",
+      "dates": "Dec 5 – 11",
+      "short": "AI-powered hacking hits US agencies",
+      "headline": "AI-powered hacking hits the US government",
+      "points": [
+        "US officials link breaches of systems used by the CIA, the FBI and the Agriculture Department to China-linked hackers using an AI tool called Artex; it is not yet known whether sensitive data was taken.",
+        "On Dec 6 the FBI warned of AI-powered hacking campaigns targeting critical infrastructure worldwide.",
+        "AI-linked attacks also hit unemployment systems in at least 17 US states; Maryland declared a state of emergency."
+      ],
+      "context": "Security firm CrowdStrike says AI-assisted intrusions have risen nearly 100-fold since July.",
+      "sources": [
+        {
+          "name": "The Next Web (NYT)",
+          "url": "https://thenextweb.com/news/artex-hackers-china-cia-fbi-breaches-nyt"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/"
+        },
+        {
+          "name": "KRDO (CNN)",
+          "url": "https://krdo.com/news/national-world/cnn-national/2026/12/11/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
+        },
+        {
+          "name": "IBTimes",
+          "url": "https://ibtimes.com/ai-assisted-cyberattacks-overwhelm-security-firms-3810744"
+        }
+      ],
+      "ko": {
+        "place": "미국 버지니아주 랭글리",
+        "short": "AI 해킹, 미국 정부 기관 뚫었다",
+        "headline": "AI를 쓴 해킹, 미국 정부를 덮쳤다",
+        "points": [
+          "미국 당국은 CIA, FBI, 농무부가 쓰는 시스템 침입을 'Artex'라는 AI 도구를 쓴 중국 연계 해커들의 소행으로 보고 있다. 민감한 정보가 빠져나갔는지는 아직 모른다.",
+          "FBI는 12월 6일 전 세계 핵심 기반시설을 노리는 AI 해킹 공격을 경고했다.",
+          "미국 최소 17개 주의 실업수당 시스템도 AI 연계 공격을 받았고, 메릴랜드주는 비상사태를 선포했다."
+        ],
+        "context": "보안업체 크라우드스트라이크는 7월 이후 AI를 활용한 침입이 거의 100배 늘었다고 밝혔다.",
+        "dates": "12월 5~11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/ai_hacking.jpg",
+        "user": "iAmMrRob",
+        "page": "https://pixabay.com/photos/hacking-cyber-blackandwhite-crime-2903156/"
+      }
+    },
+    {
+      "id": "nemesiis",
+      "layer": "tech",
+      "place": "Redmond, Washington, US",
+      "lat": 47.64,
+      "lon": -122.13,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "cyber security lock code",
+      "dates": "Dec 8",
+      "short": "Microsoft server flaw hit within hours",
+      "headline": "Hackers exploit a critical Microsoft server flaw within hours of the fix",
+      "points": [
+        "Microsoft fixed 'NemesIIS', a flaw in its IIS web server software that lets an attacker take over a server with a single request.",
+        "Security firms saw attacks begin within hours of the patch; it was rated 9.8 out of 10 for severity.",
+        "Forbes reports the AI hacking tool Artex is being used to exploit the bug at scale."
+      ],
+      "context": "IIS runs many corporate and government websites; admins are urged to patch immediately.",
+      "sources": [
+        {
+          "name": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+        },
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/microsoft-nemesiis-bug-another-patch-tuesday-record"
+        },
+        {
+          "name": "Forbes",
+          "url": "https://forbes.com/sites/thomasbrewster/2026/12/10/ai-cyberattacks-using-china-tech"
+        }
+      ],
+      "ko": {
+        "place": "미국 워싱턴주 레드먼드",
+        "short": "MS 서버 결함, 몇 시간 만에 공격",
+        "headline": "마이크로소프트 서버 치명적 결함, 패치 몇 시간 만에 해킹 공격",
+        "points": [
+          "마이크로소프트가 웹서버 프로그램 IIS의 결함 'NemesIIS'를 고쳤다. 요청 한 번으로 서버를 장악할 수 있는 결함이다.",
+          "보안업체들은 패치 몇 시간 만에 공격이 시작됐다고 밝혔다. 위험도는 10점 만점에 9.8점이다.",
+          "포브스는 AI 해킹 도구 'Artex'가 이 결함을 대규모로 노리는 데 쓰이고 있다고 보도했다."
+        ],
+        "context": "IIS는 많은 기업과 정부 웹사이트를 돌린다. 관리자들에게 즉시 패치하라는 권고가 나왔다.",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/nemesiis.jpg",
+        "user": "geralt",
+        "page": "https://pixabay.com/photos/matrix-binary-security-private-2883623/"
+      }
+    },
+    {
       "id": "broadcom",
       "layer": "tech",
       "place": "Palo Alto, California, US",
@@ -851,6 +1421,63 @@
         "src": "assets/thumbs/broadcom.jpg",
         "user": "blickpixel",
         "page": "https://pixabay.com/photos/board-electronics-computer-453758/"
+      }
+    },
+    {
+      "id": "nvidia_10q",
+      "layer": "tech",
+      "place": "Santa Clara, California, US",
+      "lat": 37.37,
+      "lon": -121.96,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "graphics card gpu",
+      "dates": "Dec 4 – 9",
+      "short": "Nvidia flags weak financial controls",
+      "headline": "Nvidia delays its quarterly report and admits 'material weaknesses'",
+      "points": [
+        "Nvidia said it could not file its quarterly report on time and found 'material weaknesses' in its financial controls.",
+        "It linked them to the board's investigation of CEO Jensen Huang over an undisclosed relationship with a former executive of Singapore's Megaspeed.",
+        "Nvidia says past results are not affected; its shares fell sharply after the news."
+      ],
+      "context": "It is the company's first late filing in two decades; US agencies are also investigating.",
+      "sources": [
+        {
+          "name": "Accounting Today",
+          "url": "https://www.accountingtoday.com/external-article/nvidia-delays-sec-report-adding-new-dimension-to-huang-scandal"
+        },
+        {
+          "name": "Finimize",
+          "url": "https://finimize.com/content/nvidia-missed-its-10-q-deadline-and-flagged-control-weaknesses"
+        },
+        {
+          "name": "Stock Analysis",
+          "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 샌타클래라",
+        "short": "엔비디아, 회계관리 '중대한 결함'",
+        "headline": "엔비디아, 분기 보고서 늦추고 회계관리 '중대한 결함' 인정",
+        "points": [
+          "엔비디아가 분기 보고서를 제때 내지 못한다며, 재무 보고 통제에 '중대한 결함'이 있다고 밝혔다.",
+          "젠슨 황 CEO가 싱가포르 메가스피드 전 임원과의 관계를 알리지 않은 문제를 두고 이사회가 벌인 조사와 연결된 결함이다.",
+          "엔비디아는 이미 낸 실적에는 영향이 없다고 했지만, 소식이 나온 뒤 주가가 크게 떨어졌다."
+        ],
+        "context": "약 20년 만의 첫 보고서 지연이다. 미국 정부 기관들도 조사하고 있다.",
+        "dates": "12월 4~9일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/nvidia_10q.jpg",
+        "user": "Coolcaesar",
+        "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
       }
     },
     {
@@ -1125,15 +1752,16 @@
     {
       "id": "megaspeed",
       "layer": "tech",
-      "place": "New York, US",
-      "lat": 40.71,
-      "lon": -74.01,
+      "place": "Singapore (Megaspeed)",
+      "lat": 1.29,
+      "lon": 103.85,
       "zoom": 4,
       "countries": [
-        "840"
+        "702",
+        "156"
       ],
       "flags": [
-        "us",
+        "sg",
         "cn"
       ],
       "thumbQuery": "server room data center",
@@ -1161,7 +1789,7 @@
         }
       ],
       "ko": {
-        "place": "미국 뉴욕",
+        "place": "싱가포르 (메가스피드)",
         "short": "25억 달러 엔비디아 서버 밀반출 기소",
         "headline": "미국, 엔비디아 서버 25억 달러어치 中 반출 혐의로 중국인 CEO 기소",
         "points": [
@@ -1178,6 +1806,63 @@
         "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_H100_(%E6%9E%81%E5%AE%A2%E6%B9%BEGeekerwan)_025.png",
         "source": "Wikimedia Commons",
         "license": "CC BY 3.0"
+      }
+    },
+    {
+      "id": "nano_banana3",
+      "layer": "tech",
+      "place": "Mountain View, California, US",
+      "lat": 37.42,
+      "lon": -122.08,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "digital art painting tablet",
+      "dates": "Dec 8",
+      "short": "Google launches Nano Banana 3",
+      "headline": "Google launches Nano Banana 3, its new image AI",
+      "points": [
+        "The new model lets users select single objects in a picture and change their colour or size.",
+        "It can split images into separate layers, make transparent backgrounds, and upscale to 4K or 8K.",
+        "It is available to Gemini users aged 18 and over; images carry an invisible SynthID watermark."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+        },
+        {
+          "name": "9to5Google",
+          "url": "https://9to5google.com/2026/12/08/nano-banana-3-launch/"
+        },
+        {
+          "name": "PCWorld",
+          "url": "https://www.pcworld.com/article/3309990/nano-banana-3-googles-new-image-ai-gives-you-greater-control-over-the-results.html"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 마운틴뷰",
+        "short": "구글 '나노 바나나 3' 출시",
+        "headline": "구글, 새 이미지 AI '나노 바나나 3' 출시",
+        "points": [
+          "그림 속 물체 하나만 골라 색이나 크기를 바꿀 수 있다.",
+          "이미지를 여러 레이어로 나누고, 배경을 투명하게 만들고, 4K·8K로 키울 수 있다.",
+          "18세 이상 제미나이 사용자가 쓸 수 있고, 만든 이미지에는 보이지 않는 워터마크(SynthID)가 들어간다."
+        ],
+        "context": "",
+        "dates": "12월 8일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/nano_banana3.jpg",
+        "user": "Asoundd",
+        "page": "https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY-SA 4.0"
       }
     },
     {
@@ -1339,6 +2024,63 @@
         "src": "assets/thumbs/game_awards.jpg",
         "user": "InspiredImages",
         "page": "https://pixabay.com/photos/ps4-playstation-playstation-4-2326616/"
+      }
+    },
+    {
+      "id": "time_poy",
+      "layer": "culture",
+      "place": "San Francisco, California, US (Anthropic)",
+      "lat": 37.79,
+      "lon": -122.4,
+      "zoom": 4,
+      "countries": [
+        "840"
+      ],
+      "flags": [
+        "us"
+      ],
+      "thumbQuery": "magazine cover newsstand",
+      "dates": "Dec 10",
+      "short": "TIME names Dario Amodei Person of the Year",
+      "headline": "TIME names Anthropic CEO Dario Amodei its Person of the Year",
+      "points": [
+        "TIME picked Dario Amodei, co-founder and CEO of AI company Anthropic, as its 2026 Person of the Year.",
+        "He is the first person chosen alone for AI, a year after TIME named the 'Architects of AI' as a group.",
+        "TIME's editor called him 'the author of this dizzying moment'."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "TIME",
+          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/US/anthropics-dario-amodei-named-times-2026-person-year/story?id=138815382"
+        },
+        {
+          "name": "The Hollywood Reporter",
+          "url": "https://www.hollywoodreporter.com/news/general-news/time-2026-person-of-the-year-anthropic-ceo-dario-amodei-1236773743/"
+        }
+      ],
+      "ko": {
+        "place": "미국 캘리포니아주 샌프란시스코 (앤트로픽)",
+        "short": "타임 올해의 인물, 다리오 아모데이",
+        "headline": "타임 '올해의 인물'에 앤트로픽 CEO 다리오 아모데이",
+        "points": [
+          "타임이 AI 기업 앤트로픽의 공동창업자이자 CEO인 다리오 아모데이를 2026년 올해의 인물로 뽑았다.",
+          "AI 분야에서 한 사람만 단독으로 뽑힌 건 처음이다. 지난해에는 'AI 설계자들'이 단체로 선정됐다.",
+          "타임 편집장은 그를 '이 어지러운 순간의 저자'라고 불렀다."
+        ],
+        "context": "",
+        "dates": "12월 10일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/time_poy.jpg",
+        "user": "TechCrunch",
+        "page": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_06.jpg",
+        "source": "Wikimedia Commons",
+        "license": "CC BY 2.0"
       }
     },
     {
@@ -1610,6 +2352,65 @@
         "src": "assets/thumbs/malaysia_myanmar.jpg",
         "user": "Walkerssk",
         "page": "https://pixabay.com/photos/kuala-lumpur-petronas-twin-towers-1820944/"
+      }
+    },
+    {
+      "id": "sudan_ethiopia",
+      "layer": "society",
+      "place": "Gedaref, Sudan (Ethiopian border)",
+      "lat": 14.03,
+      "lon": 35.38,
+      "zoom": 4,
+      "countries": [
+        "729",
+        "231",
+        "818"
+      ],
+      "flags": [
+        "sd",
+        "et",
+        "eg"
+      ],
+      "thumbQuery": "sahara desert sand dunes",
+      "dates": "Dec 8 – 11",
+      "short": "Sudan war threatens to spread",
+      "headline": "Sudan's war threatens to spill over the Ethiopian border",
+      "points": [
+        "Sudan says the RSF paramilitary is massing forces in Ethiopia's Amhara region ahead of a possible attack on Gedaref state.",
+        "Sudan alerted the UN human rights chief, and Egypt warned Ethiopia of 'grave consequences' if it attacks Sudan.",
+        "Ethiopia denies backing the RSF and accuses Sudan and Egypt of supporting its armed opponents."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "The National",
+          "url": "https://www.thenationalnews.com/news/mena/2026/12/08/egypt-issues-warning-after-reports-of-ethiopian-military-build-up-on-sudan-border/"
+        },
+        {
+          "name": "Sudan Tribune",
+          "url": "https://sudantribune.com/article/322188"
+        },
+        {
+          "name": "Sudan Tribune",
+          "url": "https://sudantribune.com/article/322222"
+        }
+      ],
+      "ko": {
+        "place": "수단 게다레프 (에티오피아 국경)",
+        "short": "수단 내전, 국경 너머로 번지나",
+        "headline": "수단 내전, 에티오피아 국경 너머로 번질 위기",
+        "points": [
+          "수단 정부는 준군사조직 RSF가 에티오피아 암하라 지역에 병력을 모아 게다레프주 공격을 준비하고 있다고 밝혔다.",
+          "수단은 유엔 인권최고대표에게 이를 알렸고, 이집트는 에티오피아가 수단을 공격하면 '중대한 결과'가 있을 것이라고 경고했다.",
+          "에티오피아는 RSF 지원을 부인하며, 오히려 수단과 이집트가 자국 반군을 돕는다고 주장한다."
+        ],
+        "context": "",
+        "dates": "12월 8~11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/sudan_ethiopia.jpg",
+        "user": "GregMontani",
+        "page": "https://pixabay.com/photos/desert-morocco-dunes-sand-2435404/"
       }
     },
     {
@@ -1926,6 +2727,61 @@
         "src": "assets/thumbs/pokopia_xmas.jpg",
         "user": "Alexas_Fotos",
         "page": "https://pixabay.com/photos/christmas-santa-claus-993304/"
+      }
+    },
+    {
+      "id": "tantara",
+      "layer": "culture",
+      "place": "Seoul, South Korea",
+      "lat": 37.57,
+      "lon": 126.98,
+      "zoom": 4,
+      "countries": [
+        "410"
+      ],
+      "flags": [
+        "kr"
+      ],
+      "thumbQuery": "retro microphone",
+      "dates": "Dec 11",
+      "short": "Netflix's 'Tantara' premieres",
+      "headline": "Netflix premieres 'Tantara', starring Song Hye-kyo and Gong Yoo",
+      "points": [
+        "The Korean series follows two childhood friends from poor families chasing fame in Korea's music industry from the 1960s to the 1980s.",
+        "It is written by Noh Hee-kyung and directed by Lee Yoon-jung.",
+        "Netflix is releasing it in three parts: Dec 11, Dec 18 and Dec 25."
+      ],
+      "context": "",
+      "sources": [
+        {
+          "name": "Netflix",
+          "url": "https://about.netflix.com/news/tantara-date-announcement"
+        },
+        {
+          "name": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/entertainment/shows-dramas/20261203/song-hye-kyo-gong-yoo-to-star-in-netflix-drama-on-koreas-music-industry"
+        },
+        {
+          "name": "Korea JoongAng Daily",
+          "url": "https://www.koreajoongangdaily.com/entertainment/gong-yoo-song-hyekyo-dive-into-the-korean-music-industrys-gritty-past-in-netflixs-tantara/13004089"
+        }
+      ],
+      "ko": {
+        "place": "서울",
+        "short": "넷플릭스 '탄타라' 공개",
+        "headline": "송혜교·공유의 넷플릭스 '탄타라' 공개",
+        "points": [
+          "가난한 집에서 자란 두 소꿉친구가 1960~80년대 한국 연예계에서 성공을 꿈꾸는 이야기다.",
+          "노희경 작가가 쓰고 이윤정 감독이 연출했다.",
+          "넷플릭스는 12월 11일, 18일, 25일 세 번에 나눠 공개한다."
+        ],
+        "context": "",
+        "dates": "12월 11일"
+      },
+      "thumb": {
+        "src": "assets/thumbs/tantara.jpg",
+        "user": "x_OI",
+        "page": "https://pixabay.com/photos/microphone-vintage-cromatic-mic-5340340/"
       }
     }
   ]
