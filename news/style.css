@@ -47,6 +47,8 @@ svg { position: absolute; inset: 0; display: block; }
   transition: opacity 0.45s, transform 0.45s; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 .callout.show { opacity: 1; transform: none; }
+/* hidden callouts (e.g. while a story card is open) must not catch clicks on the map */
+.callout:not(.show) { pointer-events: none; }
 .callout .img { position: relative; height: 118px; background: #1A263D center / cover no-repeat; }
 .callout .flag {
   position: absolute; left: 10px; bottom: -18px; width: 40px; height: 40px; border-radius: 50%;
