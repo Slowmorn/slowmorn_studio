@@ -345,39 +345,38 @@
         "724"
       ],
       "flags": [
-        "de",
         "eu"
       ],
       "thumbQuery": "frankfurt skyline",
       "dates": "Dec 11",
-      "short": "European stocks end the week lower",
-      "headline": "European stocks slide as the AI sell-off spreads",
+      "short": "European stocks hit a two-week low",
+      "headline": "European stocks fall to a two-week low as energy and banks slide",
       "points": [
-        "Germany's DAX fell 1.1% on Friday, the weakest of Europe's main indexes.",
-        "Every major European index ended the week below the previous Friday; Spain's IBEX lost about 2.2% on the week.",
-        "Chip-linked stocks led the falls as global risk appetite dropped."
+        "The pan-European STOXX 600 fell 0.64% on Friday to 643.67, its lowest in two weeks, and lost 2% on the week, ending a two-week winning streak.",
+        "Energy shares led the falls, down 4.3%, as oil hit its lowest since August; banks dropped about 2%.",
+        "A hot US inflation reading and hawkish Fed comments weighed; the European Central Bank is expected to raise rates by 0.25 points next week."
       ],
-      "context": "",
+      "context": "Britain's FTSE 100 fell 0.8% after data showed zero economic growth in October.",
       "sources": [
+        {
+          "name": "Reuters (via AOL)",
+          "url": "https://www.aol.com/articles/european-shares-head-weekly-loss-083043000.html"
+        },
         {
           "name": "Saxo",
           "url": "https://www.home.saxo/content/articles/macro/market-quick-take---nosedive-in-global-risk-sentiment-continues---11-december-2026-11122026"
-        },
-        {
-          "name": "Edge Consultancy",
-          "url": "https://edgeconsultancykw.com/europe-market-wrap-11-december-2026/"
         }
       ],
       "ko": {
         "place": "독일 프랑크푸르트",
-        "short": "유럽 증시도 주간 하락",
-        "headline": "AI 매도세 번지며 유럽 증시도 하락",
+        "short": "유럽 증시, 2주 만에 최저",
+        "headline": "에너지·은행주 급락에 유럽 증시 2주 만에 최저",
         "points": [
-          "독일 DAX지수가 금요일 1.1% 떨어져 유럽 주요 지수 중 가장 약했다.",
-          "유럽 주요 지수는 모두 지난주 금요일보다 낮게 한 주를 마쳤다. 스페인 IBEX는 한 주 동안 약 2.2% 내렸다.",
-          "전 세계 투자 심리가 얼어붙으면서 반도체 관련주가 하락을 이끌었다."
+          "유럽 전체를 아우르는 STOXX 600 지수가 금요일 0.64% 내린 643.67로 2주 만에 가장 낮았고, 한 주 동안 2% 떨어져 2주 연속 상승을 마감했다.",
+          "유가가 8월 이후 최저로 떨어지면서 에너지주가 4.3% 급락해 하락을 이끌었고, 은행주도 약 2% 내렸다.",
+          "미국의 높은 물가 지표와 연준의 매파적 발언이 부담이 됐다. 유럽중앙은행은 다음 주 금리를 0.25%포인트 올릴 것으로 예상된다."
         ],
-        "context": "",
+        "context": "영국 FTSE 100은 10월 경제성장률이 0%로 나오면서 0.8% 내렸다.",
         "dates": "12월 11일"
       },
       "thumb": {
@@ -1273,8 +1272,7 @@
       "headline": "AI-powered hacking hits the US government",
       "points": [
         "US officials link breaches of systems used by the CIA, the FBI and the Agriculture Department to China-linked hackers using an AI tool called Artex; it is not yet known whether sensitive data was taken.",
-        "On Dec 6 the FBI warned of AI-powered hacking campaigns targeting critical infrastructure worldwide.",
-        "AI-linked attacks also hit unemployment systems in at least 17 US states; Maryland declared a state of emergency."
+        "On Dec 6 the FBI warned of AI-powered hacking campaigns targeting critical infrastructure worldwide."
       ],
       "context": "Security firm CrowdStrike says AI-assisted intrusions have risen nearly 100-fold since July.",
       "sources": [
@@ -1287,10 +1285,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/"
         },
         {
-          "name": "KRDO (CNN)",
-          "url": "https://krdo.com/news/national-world/cnn-national/2026/12/11/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
-        },
-        {
           "name": "IBTimes",
           "url": "https://ibtimes.com/ai-assisted-cyberattacks-overwhelm-security-firms-3810744"
         }
@@ -1301,8 +1295,7 @@
         "headline": "AI를 쓴 해킹, 미국 정부를 덮쳤다",
         "points": [
           "미국 당국은 CIA, FBI, 농무부가 쓰는 시스템 침입을 'Artex'라는 AI 도구를 쓴 중국 연계 해커들의 소행으로 보고 있다. 민감한 정보가 빠져나갔는지는 아직 모른다.",
-          "FBI는 12월 6일 전 세계 핵심 기반시설을 노리는 AI 해킹 공격을 경고했다.",
-          "미국 최소 17개 주의 실업수당 시스템도 AI 연계 공격을 받았고, 메릴랜드주는 비상사태를 선포했다."
+          "FBI는 12월 6일 전 세계 핵심 기반시설을 노리는 AI 해킹 공격을 경고했다."
         ],
         "context": "보안업체 크라우드스트라이크는 7월 이후 AI를 활용한 침입이 거의 100배 늘었다고 밝혔다.",
         "dates": "12월 5~11일"
@@ -2242,63 +2235,6 @@
         "page": "https://commons.wikimedia.org/wiki/File:Pelantikan_Andi_Amran_Sulaiman_sebagai_Wakil_Presiden_RI_(2026).jpg",
         "source": "Wikimedia Commons",
         "license": "Public domain"
-      }
-    },
-    {
-      "id": "thai_censure",
-      "layer": "society",
-      "place": "Bangkok, Thailand",
-      "lat": 13.76,
-      "lon": 100.5,
-      "zoom": 4,
-      "countries": [
-        "764"
-      ],
-      "flags": [
-        "th"
-      ],
-      "thumbQuery": "bangkok city",
-      "dates": "Dec 7 – 11",
-      "short": "Thai PM survives no-confidence vote",
-      "headline": "Thailand's Prime Minister Anutin survives a no-confidence vote",
-      "points": [
-        "After a four-day debate, Prime Minister Anutin Charnvirakul won the vote 346 to 148.",
-        "The opposition had targeted him and 17 ministers over corruption and the economy.",
-        "His coalition has held a comfortable majority since a snap election in February."
-      ],
-      "context": "",
-      "sources": [
-        {
-          "name": "Al Jazeera",
-          "url": "https://www.aljazeera.com/news/2026/12/7/thailand-pm-anutin-charnvirakul-faces-no-confidence-debate-in-parliament"
-        },
-        {
-          "name": "The Thaiger",
-          "url": "https://thethaiger.com/"
-        },
-        {
-          "name": "SCMP",
-          "url": "https://scmp.com/week-asia/politics/article/3377109/thai-pm-faces-no-confidence-debate-over-corruption-and-economy"
-        }
-      ],
-      "ko": {
-        "place": "태국 방콕",
-        "short": "태국 총리, 불신임 표결 통과",
-        "headline": "태국 아누틴 총리, 불신임 표결 넘었다",
-        "points": [
-          "나흘간의 토론 끝에 아누틴 찬위라꾼 총리가 346 대 148로 표결을 통과했다.",
-          "야당은 부패와 경제 문제를 들어 총리와 장관 17명을 불신임 대상으로 삼았다.",
-          "연립정부는 2월 조기 총선 이후 안정적인 과반을 유지하고 있다."
-        ],
-        "context": "",
-        "dates": "12월 7~11일"
-      },
-      "thumb": {
-        "src": "assets/thumbs/thai_censure.jpg",
-        "user": "Supanut Arunoprayote",
-        "page": "https://commons.wikimedia.org/wiki/File:Sappaya-Sapasathan_(I).jpg",
-        "source": "Wikimedia Commons",
-        "license": "CC BY 4.0"
       }
     },
     {
